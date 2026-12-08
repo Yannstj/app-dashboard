@@ -2,8 +2,16 @@
 	import CaretLeft from 'phosphor-svelte/lib/CaretLeft';
 	import CaretRight from 'phosphor-svelte/lib/CaretRight';
 	import Plus from 'phosphor-svelte/lib/Plus';
-	import { createHabit, fetchHabits, fetchMonthEntries, setEntry } from '#lib/api.ts';
+	import {
+		archiveHabit,
+		createHabit,
+		fetchHabits,
+		fetchMonthEntries,
+		renameHabit,
+		setEntry
+	} from '#lib/api.ts';
 	import HabitCheckbox from '#lib/components/HabitCheckbox.svelte';
+	import HabitHeader from '#lib/components/HabitHeader.svelte';
 	import {
 		currentMonth,
 		daysInMonth,
@@ -63,6 +71,26 @@
 			await setEntry(habit.id, date, done);
 		} catch (cause) {
 			doneByKey[key] = previous;
+			error = messageOf(cause);
+		}
+	}
+
+	async function rename(habit: Habit, name: string) {
+		try {
+			await renameHabit(habit.id, name);
+			habit.name = name;
+			error = null;
+		} catch (cause) {
+			error = messageOf(cause);
+		}
+	}
+
+	async function archive(habit: Habit) {
+		try {
+			await archiveHabit(habit.id);
+			habits = habits.filter((candidate) => candidate.id !== habit.id);
+			error = null;
+		} catch (cause) {
 			error = messageOf(cause);
 		}
 	}
@@ -141,7 +169,13 @@
 					<tr>
 						<th class="px-3 py-2 text-left font-medium text-slate-600">Jour</th>
 						{#each habits as habit (habit.id)}
-							<th class="px-3 py-2 text-center font-medium text-slate-900">{habit.name}</th>
+							<th class="px-3 py-2 text-center font-medium text-slate-900">
+								<HabitHeader
+									name={habit.name}
+									onrename={(name) => rename(habit, name)}
+									onarchive={() => archive(habit)}
+								/>
+							</th>
 						{/each}
 					</tr>
 				</thead>

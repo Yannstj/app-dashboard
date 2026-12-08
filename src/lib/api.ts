@@ -41,6 +41,14 @@ export function createHabit(name: string, position: number): Promise<{ id: strin
 	return request('/habits', { method: 'POST', ...jsonBody({ name, position }) });
 }
 
+export function renameHabit(habitId: string, name: string): Promise<void> {
+	return request(`/habits/${habitId}/name`, { method: 'PUT', ...jsonBody({ name }) });
+}
+
+export function archiveHabit(habitId: string): Promise<void> {
+	return request(`/habits/${habitId}/archive`, { method: 'POST' });
+}
+
 export function setEntry(habitId: string, date: string, done: boolean): Promise<void> {
 	return request(`/habits/${habitId}/entries/${date}`, { method: 'PUT', ...jsonBody({ done }) });
 }
