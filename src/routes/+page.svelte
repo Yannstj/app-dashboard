@@ -112,10 +112,6 @@
 	}
 </script>
 
-<svelte:head>
-	<title>Suivi des habitudes</title>
-</svelte:head>
-
 <main class="mx-auto max-w-5xl p-6">
 	<header class="mb-6 flex flex-wrap items-center justify-between gap-4">
 		<h1 class="text-2xl font-semibold text-slate-900">Suivi des habitudes</h1>
