@@ -1,7 +1,7 @@
 <script lang="ts">
-	import CaretLeft from 'phosphor-svelte/lib/CaretLeft';
-	import CaretRight from 'phosphor-svelte/lib/CaretRight';
-	import Plus from 'phosphor-svelte/lib/Plus';
+	import CaretLeftIcon from 'phosphor-svelte/lib/CaretLeftIcon';
+	import CaretRightIcon from 'phosphor-svelte/lib/CaretRightIcon';
+	import PlusIcon from 'phosphor-svelte/lib/PlusIcon';
 	import {
 		archiveHabit,
 		createHabit,
@@ -123,7 +123,7 @@
 				aria-label="Mois précédent"
 				class="rounded-md border border-slate-300 p-2 hover:bg-slate-100"
 			>
-				<CaretLeft class="size-4" />
+				<CaretLeftIcon class="size-4" />
 			</button>
 			<span class="min-w-40 text-center font-medium capitalize">{monthLabel(month)}</span>
 			<button
@@ -132,7 +132,7 @@
 				aria-label="Mois suivant"
 				class="rounded-md border border-slate-300 p-2 hover:bg-slate-100"
 			>
-				<CaretRight class="size-4" />
+				<CaretRightIcon class="size-4" />
 			</button>
 		</div>
 	</header>
@@ -149,7 +149,7 @@
 			type="submit"
 			class="flex items-center gap-1 rounded-md bg-emerald-600 px-3 py-2 text-white hover:bg-emerald-700"
 		>
-			<Plus weight="bold" class="size-4" />
+			<PlusIcon weight="bold" class="size-4" />
 			Ajouter
 		</button>
 	</form>

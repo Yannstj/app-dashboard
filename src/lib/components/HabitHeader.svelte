@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { DropdownMenu } from 'bits-ui';
-	import Archive from 'phosphor-svelte/lib/Archive';
-	import DotsThree from 'phosphor-svelte/lib/DotsThree';
-	import PencilSimple from 'phosphor-svelte/lib/PencilSimple';
+	import ArchiveIcon from 'phosphor-svelte/lib/ArchiveIcon';
+	import DotsThreeIcon from 'phosphor-svelte/lib/DotsThreeIcon';
+	import PencilSimpleIcon from 'phosphor-svelte/lib/PencilSimpleIcon';
 
 	type Props = {
 		name: string;
@@ -60,7 +60,7 @@
 			aria-label={`Actions pour ${name}`}
 			class="rounded p-1 text-slate-500 hover:bg-slate-200"
 		>
-			<DotsThree weight="bold" class="size-4" />
+			<DotsThreeIcon weight="bold" class="size-4" />
 		</DropdownMenu.Trigger>
 		<DropdownMenu.Portal>
 			<DropdownMenu.Content
@@ -71,11 +71,11 @@
 				class="z-10 min-w-36 rounded-md border border-slate-200 bg-white p-1 shadow-md"
 			>
 				<DropdownMenu.Item onSelect={startEditing} class={itemClass}>
-					<PencilSimple class="size-4" />
+					<PencilSimpleIcon class="size-4" />
 					Renommer
 				</DropdownMenu.Item>
 				<DropdownMenu.Item onSelect={onarchive} class={`${itemClass} text-red-700`}>
-					<Archive class="size-4" />
+					<ArchiveIcon class="size-4" />
 					Archiver
 				</DropdownMenu.Item>
 			</DropdownMenu.Content>

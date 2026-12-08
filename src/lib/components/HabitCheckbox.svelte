@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Checkbox } from 'bits-ui';
-	import Check from 'phosphor-svelte/lib/Check';
+	import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
 
 	type Props = {
 		checked: boolean;
@@ -19,7 +19,7 @@
 >
 	{#snippet children({ checked })}
 		{#if checked}
-			<Check weight="bold" class="size-4" />
+			<CheckIcon weight="bold" class="size-4" />
 		{/if}
 	{/snippet}
 </Checkbox.Root>
