@@ -32,3 +32,5 @@ coverage/
 *.log
 
 .vitest
+
+CLAUDE.local.md

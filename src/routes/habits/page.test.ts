@@ -9,8 +9,8 @@ const respond = (status: number, body?: unknown) =>
 	new Response(body === undefined ? null : JSON.stringify(body), { status });
 
 const habits = [
-	{ id: 'a', name: 'Sport', position: 1 },
-	{ id: 'b', name: 'Lecture', position: 2 }
+	{ id: 'a', name: 'Sport', position: 1, category: 'tracker' },
+	{ id: 'b', name: 'Lecture', position: 2, category: 'tracker' }
 ];
 
 // Simule le backend : chaque route renvoie une réponse prévue, les écritures renvoient 204
@@ -91,7 +91,7 @@ describe('page des habitudes', () => {
 
 		await waitFor(() => {
 			const post = fetchStub.mock.calls.find(([, init]) => init?.method === 'POST');
-			expect(JSON.parse(post![1].body)).toEqual({ name: 'Yoga', position: 3 });
+			expect(JSON.parse(post![1].body)).toEqual({ name: 'Yoga', position: 3, category: 'tracker' });
 		});
 	});
 

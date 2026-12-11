@@ -45,7 +45,10 @@
 		loading = true;
 		error = null;
 
-		Promise.all([fetchHabits(controller.signal), fetchMonthEntries(requested, controller.signal)])
+		Promise.all([
+			fetchHabits('tracker', controller.signal),
+			fetchMonthEntries(requested, controller.signal)
+		])
 			.then(([loadedHabits, entries]) => {
 				habits = loadedHabits;
 				doneByKey = Object.fromEntries(
@@ -102,8 +105,8 @@
 
 		const nextPosition = Math.max(0, ...habits.map((habit) => habit.position)) + 1;
 		try {
-			await createHabit(name, nextPosition);
-			habits = await fetchHabits();
+			await createHabit(name, nextPosition, 'tracker');
+			habits = await fetchHabits('tracker');
 			newHabitName = '';
 			error = null;
 		} catch (cause) {

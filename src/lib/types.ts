@@ -1,7 +1,20 @@
+// 'tracker' : la grille des habitudes ; 'morning' / 'evening' : les checklists du Daily Check-In
+export type HabitCategory = 'tracker' | 'morning' | 'evening';
+
 export type Habit = {
 	id: string;
 	name: string;
 	position: number;
+	category: HabitCategory;
+};
+
+export type DailyCheckIn = {
+	gratitude: string;
+	affirmation: string;
+	breakfast: string;
+	lunch: string;
+	dinner: string;
+	snacks: string;
 };
 
 export type HabitEntry = {
@@ -14,3 +27,15 @@ export type YearMonth = {
 	year: number;
 	month: number;
 };
+
+export type EventStatus = 'in_progress' | 'done' | 'planned' | 'not_started';
+
+export type CalendarEvent = {
+	id: string;
+	date: string;
+	title: string;
+	status: EventStatus;
+	comment: string | null;
+};
+
+export type CalendarEventDraft = Pick<CalendarEvent, 'title' | 'status' | 'comment'>;
