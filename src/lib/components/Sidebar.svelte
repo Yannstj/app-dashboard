@@ -1,0 +1,105 @@
+<script lang="ts">
+	import { Collapsible } from 'bits-ui';
+	import CaretDownIcon from 'phosphor-svelte/lib/CaretDownIcon';
+	import HouseIcon from 'phosphor-svelte/lib/HouseIcon';
+	import { navigationSections, type NavigationItem } from '#lib/navigation.ts';
+
+	let { currentPath }: { currentPath: string } = $props();
+
+	let collapsed = $state(false);
+	// Survol du bord gauche quand le menu est replié : il s'ouvre le temps du survol
+	let peeking = $state(false);
+	const open = $derived(!collapsed || peeking);
+
+	function toggle() {
+		collapsed = !collapsed;
+		peeking = false;
+	}
+
+	const itemClass = 'flex items-center gap-3 rounded-lg px-3 py-2 text-sm';
+	const linkClass = (href: string) => [
+		itemClass,
+		currentPath === href
+			? 'bg-slate-100 font-medium text-slate-900'
+			: 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+	];
+</script>
+
+{#snippet entry(item: NavigationItem)}
+	{@const Icon = item.icon}
+	{#if item.href}
+		<a
+			href={item.href}
+			aria-current={currentPath === item.href ? 'page' : undefined}
+			class={linkClass(item.href)}
+		>
+			<Icon class="size-5 shrink-0" />
+			{item.label}
+		</a>
+	{:else}
+		<span aria-disabled="true" class={[itemClass, 'cursor-default text-slate-600 opacity-40']}>
+			<Icon class="size-5 shrink-0" />
+			{item.label}
+		</span>
+	{/if}
+{/snippet}
+
+{#if collapsed && !peeking}
+	<div
+		aria-hidden="true"
+		class="fixed top-0 left-0 z-30 h-full w-3"
+		onmouseenter={() => (peeking = true)}
+	></div>
+{/if}
+
+<!-- Le menu est posé par-dessus la page (fixed) : il ne la décale pas quand il s'ouvre -->
+<aside
+	onmouseleave={() => (peeking = false)}
+	class={[
+		'fixed top-0 left-0 z-40 h-screen border-r border-slate-200 bg-white transition-[width] duration-300',
+		open ? 'w-60' : 'w-0'
+	]}
+>
+	<button
+		type="button"
+		onclick={toggle}
+		aria-label={collapsed ? 'Ouvrir le menu' : 'Réduire le menu'}
+		class="absolute top-1/2 right-0 z-10 flex h-12 w-4 translate-x-full -translate-y-1/2 flex-col items-center justify-center gap-1 rounded-r-md border border-l-0 border-slate-200 bg-white shadow-sm hover:bg-slate-50"
+	>
+		<span class="block h-3 w-0.5 rounded-full bg-slate-300"></span>
+		<span class="block h-3 w-0.5 rounded-full bg-slate-300"></span>
+	</button>
+
+	<!-- overflow-hidden : le contenu garde sa largeur et se dévoile avec le conteneur, sans déborder pendant l'animation -->
+	<div class="h-full overflow-hidden">
+		<nav
+			aria-label="Navigation principale"
+			class={['h-full w-60 overflow-y-auto p-3', !open && 'invisible']}
+		>
+			<a href="/" aria-current={currentPath === '/' ? 'page' : undefined} class={linkClass('/')}>
+				<HouseIcon class="size-5 shrink-0" />
+				Home
+			</a>
+
+			<hr class="my-3 border-slate-100" />
+
+			{#each navigationSections as section (section.title)}
+				<Collapsible.Root open class="mb-2">
+					<Collapsible.Trigger
+						class="group flex w-full items-center justify-between px-3 py-2 text-xs font-bold tracking-widest text-slate-400 uppercase hover:text-slate-600"
+					>
+						{section.title}
+						<CaretDownIcon
+							class="size-3 transition-transform group-data-[state=closed]:-rotate-90"
+						/>
+					</Collapsible.Trigger>
+					<Collapsible.Content>
+						{#each section.items as item (item.label)}
+							{@render entry(item)}
+						{/each}
+					</Collapsible.Content>
+				</Collapsible.Root>
+			{/each}
+		</nav>
+	</div>
+</aside>

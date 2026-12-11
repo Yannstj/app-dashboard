@@ -1,0 +1,59 @@
+import AirplaneTiltIcon from 'phosphor-svelte/lib/AirplaneTiltIcon';
+import AvocadoIcon from 'phosphor-svelte/lib/AvocadoIcon';
+import BarbellIcon from 'phosphor-svelte/lib/BarbellIcon';
+import BookOpenIcon from 'phosphor-svelte/lib/BookOpenIcon';
+import BookOpenTextIcon from 'phosphor-svelte/lib/BookOpenTextIcon';
+import CheckCircleIcon from 'phosphor-svelte/lib/CheckCircleIcon';
+import CookieIcon from 'phosphor-svelte/lib/CookieIcon';
+import FilmSlateIcon from 'phosphor-svelte/lib/FilmSlateIcon';
+import NotePencilIcon from 'phosphor-svelte/lib/NotePencilIcon';
+import PaperclipIcon from 'phosphor-svelte/lib/PaperclipIcon';
+import RepeatIcon from 'phosphor-svelte/lib/RepeatIcon';
+import SparkleIcon from 'phosphor-svelte/lib/SparkleIcon';
+
+export type NavigationItem = {
+	label: string;
+	icon: typeof PaperclipIcon;
+	// Sans href, la page n'existe pas encore : l'entrée est affichée grisée
+	href?: string;
+};
+
+export type NavigationSection = {
+	title: string;
+	items: NavigationItem[];
+};
+
+export const navigationSections: NavigationSection[] = [
+	{
+		title: 'Daily',
+		items: [
+			{ label: 'My Planner', icon: PaperclipIcon, href: '/planner' },
+			{ label: 'Habit Tracker', icon: CheckCircleIcon, href: '/habits' },
+			{ label: 'Journal', icon: BookOpenTextIcon }
+		]
+	},
+	{
+		title: 'Goals',
+		items: [
+			{ label: 'Goals & Vision Boards', icon: SparkleIcon },
+			{ label: 'Routines', icon: RepeatIcon },
+			{ label: 'Note to Self', icon: NotePencilIcon }
+		]
+	},
+	{
+		title: 'Wellness',
+		items: [
+			{ label: 'Workouts', icon: BarbellIcon },
+			{ label: 'Meals & Groceries', icon: AvocadoIcon },
+			{ label: 'My Recipes', icon: CookieIcon }
+		]
+	},
+	{
+		title: 'Personal',
+		items: [
+			{ label: 'Book', icon: BookOpenIcon },
+			{ label: 'TV/Movies', icon: FilmSlateIcon },
+			{ label: 'Travel Plans', icon: AirplaneTiltIcon }
+		]
+	}
+];
