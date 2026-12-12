@@ -1,7 +1,8 @@
-import { render, screen, waitFor } from '@testing-library/svelte';
+import { render, screen, waitFor, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { todayIso } from '#lib/dates.ts';
+import { user } from '#lib/testing/open-menu.ts';
 import RoutineChecklist from './RoutineChecklist.svelte';
 
 const fetchStub = vi.fn();
@@ -108,5 +109,33 @@ describe('RoutineChecklist', () => {
 		await userEvent.click(screen.getByRole('button', { name: 'Archiver Méditer' }));
 
 		await waitFor(() => expect(screen.queryByDisplayValue('Méditer')).not.toBeInTheDocument());
+	});
+
+	it('supprime une tâche seulement après confirmation', async () => {
+		stubBackend();
+		render(RoutineChecklist, { title: 'Morning', category: 'morning' });
+		await screen.findByDisplayValue('Méditer');
+
+		await user.click(screen.getByRole('button', { name: 'Supprimer Méditer' }));
+		const dialog = await screen.findByRole('alertdialog');
+		expect(requestsOf('DELETE')).toHaveLength(0);
+		await user.click(within(dialog).getByRole('button', { name: 'Supprimer' }));
+
+		await waitFor(() => expect(requestsOf('DELETE')[0][0]).toBe('http://api.test/habits/a'));
+		await waitFor(() => expect(screen.queryByDisplayValue('Méditer')).not.toBeInTheDocument());
+	});
+
+	it('annule la suppression sans appeler le backend', async () => {
+		stubBackend();
+		render(RoutineChecklist, { title: 'Morning', category: 'morning' });
+		await screen.findByDisplayValue('Méditer');
+
+		await user.click(screen.getByRole('button', { name: 'Supprimer Méditer' }));
+		await user.click(
+			within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Annuler' })
+		);
+
+		expect(requestsOf('DELETE')).toHaveLength(0);
+		expect(screen.getByDisplayValue('Méditer')).toBeInTheDocument();
 	});
 });

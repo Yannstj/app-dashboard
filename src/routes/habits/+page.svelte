@@ -5,6 +5,7 @@
 	import {
 		archiveHabit,
 		createHabit,
+		deleteHabit,
 		fetchHabits,
 		fetchMonthEntries,
 		renameHabit,
@@ -98,6 +99,16 @@
 		}
 	}
 
+	async function remove(habit: Habit) {
+		try {
+			await deleteHabit(habit.id);
+			habits = habits.filter((candidate) => candidate.id !== habit.id);
+			error = null;
+		} catch (cause) {
+			error = messageOf(cause);
+		}
+	}
+
 	async function addHabit(event: SubmitEvent) {
 		event.preventDefault();
 		const name = newHabitName.trim();
@@ -177,6 +188,7 @@
 									name={habit.name}
 									onrename={(name) => rename(habit, name)}
 									onarchive={() => archive(habit)}
+									ondelete={() => remove(habit)}
 								/>
 							</th>
 						{/each}

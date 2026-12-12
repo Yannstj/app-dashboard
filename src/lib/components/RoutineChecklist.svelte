@@ -2,9 +2,11 @@
 	import { onMount } from 'svelte';
 	import ArchiveIcon from 'phosphor-svelte/lib/ArchiveIcon';
 	import PlusIcon from 'phosphor-svelte/lib/PlusIcon';
+	import TrashIcon from 'phosphor-svelte/lib/TrashIcon';
 	import {
 		archiveHabit,
 		createHabit,
+		deleteHabit,
 		fetchHabits,
 		fetchMonthEntries,
 		renameHabit,
@@ -12,6 +14,7 @@
 	} from '#lib/api.ts';
 	import { currentMonth, todayIso } from '#lib/dates.ts';
 	import type { Habit, HabitCategory } from '#lib/types.ts';
+	import ConfirmDeleteDialog from './ConfirmDeleteDialog.svelte';
 	import HabitCheckbox from './HabitCheckbox.svelte';
 
 	let { title, category }: { title: string; category: Exclude<HabitCategory, 'tracker'> } =
@@ -22,6 +25,7 @@
 	let habits = $state<Habit[]>([]);
 	let doneById = $state<Record<string, boolean>>({});
 	let error = $state<string | null>(null);
+	let habitToDelete = $state<Habit | null>(null);
 
 	const messageOf = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
 
@@ -80,6 +84,13 @@
 		});
 	}
 
+	async function remove(habit: Habit) {
+		await run(async () => {
+			await deleteHabit(habit.id);
+			habits = habits.filter((candidate) => candidate.id !== habit.id);
+		});
+	}
+
 	async function add() {
 		const nextPosition = Math.max(0, ...habits.map((habit) => habit.position)) + 1;
 		await run(async () => {
@@ -94,7 +105,7 @@
 
 	<ul class="mb-3 flex flex-col gap-1">
 		{#each habits as habit (habit.id)}
-			<li class="group flex items-center gap-2 text-sm">
+			<li class="flex items-center gap-2 text-sm">
 				<HabitCheckbox
 					checked={doneById[habit.id] ?? false}
 					label={habit.name}
@@ -114,9 +125,19 @@
 					type="button"
 					onclick={() => archive(habit)}
 					aria-label={`Archiver ${habit.name}`}
-					class="rounded p-1 text-slate-400 opacity-0 group-hover:opacity-100 hover:bg-slate-100 focus-visible:opacity-100"
+					title="Archiver (masquer en gardant l'historique)"
+					class="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
 				>
 					<ArchiveIcon class="size-4" />
+				</button>
+				<button
+					type="button"
+					onclick={() => (habitToDelete = habit)}
+					aria-label={`Supprimer ${habit.name}`}
+					title="Supprimer définitivement"
+					class="rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600"
+				>
+					<TrashIcon class="size-4" />
 				</button>
 			</li>
 		{/each}
@@ -135,3 +156,9 @@
 		<p role="alert" class="mt-2 text-xs text-red-700">{error}</p>
 	{/if}
 </div>
+
+<ConfirmDeleteDialog
+	bind:open={() => habitToDelete !== null, () => (habitToDelete = null)}
+	habitName={habitToDelete?.name ?? ''}
+	onconfirm={() => habitToDelete && remove(habitToDelete)}
+/>

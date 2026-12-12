@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/svelte';
+import { render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { currentMonth, toIsoDate } from '#lib/dates.ts';
 import { menuItem, openHabitMenu, user } from '#lib/testing/open-menu.ts';
@@ -132,5 +132,23 @@ describe('page des habitudes', () => {
 		await user.type(input, 'Course{Enter}');
 
 		expect(await screen.findByText('Course')).toBeInTheDocument();
+	});
+
+	it('supprime une habitude après confirmation et retire sa colonne', async () => {
+		stubBackend();
+		render(Page);
+		await screen.findByText('Sport');
+
+		await openHabitMenu('Sport');
+		await user.click(await menuItem('Supprimer'));
+		await user.click(
+			within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Supprimer' })
+		);
+
+		await waitFor(() => expect(screen.queryByText('Sport')).not.toBeInTheDocument());
+		expect(fetchStub).toHaveBeenCalledWith(
+			'http://api.test/habits/a',
+			expect.objectContaining({ method: 'DELETE' })
+		);
 	});
 });

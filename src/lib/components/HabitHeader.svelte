@@ -3,17 +3,21 @@
 	import ArchiveIcon from 'phosphor-svelte/lib/ArchiveIcon';
 	import DotsThreeIcon from 'phosphor-svelte/lib/DotsThreeIcon';
 	import PencilSimpleIcon from 'phosphor-svelte/lib/PencilSimpleIcon';
+	import TrashIcon from 'phosphor-svelte/lib/TrashIcon';
+	import ConfirmDeleteDialog from './ConfirmDeleteDialog.svelte';
 
 	type Props = {
 		name: string;
 		onrename: (name: string) => void;
 		onarchive: () => void;
+		ondelete: () => void;
 	};
 
-	let { name, onrename, onarchive }: Props = $props();
+	let { name, onrename, onarchive, ondelete }: Props = $props();
 
 	let editing = $state(false);
 	let draft = $state('');
+	let confirmingDelete = $state(false);
 
 	function startEditing() {
 		draft = name;
@@ -78,7 +82,16 @@
 					<ArchiveIcon class="size-4" />
 					Archiver
 				</DropdownMenu.Item>
+				<DropdownMenu.Item
+					onSelect={() => (confirmingDelete = true)}
+					class={`${itemClass} text-red-700`}
+				>
+					<TrashIcon class="size-4" />
+					Supprimer
+				</DropdownMenu.Item>
 			</DropdownMenu.Content>
 		</DropdownMenu.Portal>
 	</DropdownMenu.Root>
 </div>
+
+<ConfirmDeleteDialog bind:open={confirmingDelete} habitName={name} onconfirm={ondelete} />
