@@ -147,3 +147,21 @@ export type Recipe = RecipeSummary & {
 	ingredients: string;
 	instructions: string;
 };
+
+export type ReadingList = 'current' | 'up_next';
+
+export type ReadingListItem = EmojiNote & { list: ReadingList };
+
+export type BookDraft = {
+	title: string;
+	author: string;
+	coverUrl: string;
+	genre: string;
+	// 0 : pas de note
+	rating: number;
+	// Jour de fin de lecture (AAAA-MM-JJ), null tant que le livre n'est pas lu
+	finishedOn: string | null;
+	review: string;
+};
+
+export type Book = BookDraft & { id: string };

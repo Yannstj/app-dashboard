@@ -1,5 +1,7 @@
 import { toMonthParam } from './dates';
 import type {
+	Book,
+	BookDraft,
 	CalendarEvent,
 	CalendarEventDraft,
 	CalendarKind,
@@ -18,6 +20,8 @@ import type {
 	MealType,
 	PlannerDay,
 	PriorityHabit,
+	ReadingList,
+	ReadingListItem,
 	Recipe,
 	RecipeSummary,
 	VisionBoardImage,
@@ -316,4 +320,36 @@ export function saveRecipe(recipe: Recipe): Promise<void> {
 
 export function deleteRecipe(recipeId: string): Promise<void> {
 	return request(`/recipes/${recipeId}`, { method: 'DELETE' });
+}
+
+export function fetchBooks(signal?: AbortSignal): Promise<Book[]> {
+	return request('/books', { signal });
+}
+
+export function createBook(draft: BookDraft): Promise<{ id: string }> {
+	return request('/books', { method: 'POST', ...jsonBody(draft) });
+}
+
+export function updateBook(bookId: string, draft: BookDraft): Promise<void> {
+	return request(`/books/${bookId}`, { method: 'PUT', ...jsonBody(draft) });
+}
+
+export function deleteBook(bookId: string): Promise<void> {
+	return request(`/books/${bookId}`, { method: 'DELETE' });
+}
+
+export function fetchReadingListItems(signal?: AbortSignal): Promise<ReadingListItem[]> {
+	return request('/reading-list-items', { signal });
+}
+
+export function createReadingListItem(list: ReadingList, emoji: string): Promise<{ id: string }> {
+	return request('/reading-list-items', { method: 'POST', ...jsonBody({ list, emoji, text: '' }) });
+}
+
+export function updateReadingListItem(itemId: string, emoji: string, text: string): Promise<void> {
+	return request(`/reading-list-items/${itemId}`, { method: 'PUT', ...jsonBody({ emoji, text }) });
+}
+
+export function deleteReadingListItem(itemId: string): Promise<void> {
+	return request(`/reading-list-items/${itemId}`, { method: 'DELETE' });
 }
