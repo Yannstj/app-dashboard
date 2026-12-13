@@ -31,8 +31,11 @@ export type YearMonth = {
 
 export type EventStatus = 'in_progress' | 'done' | 'planned' | 'not_started';
 
+export type CalendarKind = 'general' | 'workouts';
+
 export type CalendarEvent = {
 	id: string;
+	calendar: CalendarKind;
 	date: string;
 	title: string;
 	status: EventStatus;
@@ -100,4 +103,13 @@ export type Goal = GoalDraft & { id: string };
 export type VisionBoardImage = {
 	id: string;
 	imageUrl: string;
+};
+
+export type WeekDay =
+	'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday';
+
+export type WorkoutDay = {
+	day: WeekDay;
+	emoji: string;
+	text: string;
 };

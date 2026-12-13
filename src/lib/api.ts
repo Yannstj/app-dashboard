@@ -2,6 +2,7 @@ import { toMonthParam } from './dates';
 import type {
 	CalendarEvent,
 	CalendarEventDraft,
+	CalendarKind,
 	DailyCheckIn,
 	Goal,
 	GoalDraft,
@@ -14,7 +15,9 @@ import type {
 	PlannerDay,
 	PriorityHabit,
 	VisionBoardImage,
+	WeekDay,
 	WeekPlan,
+	WorkoutDay,
 	YearMonth
 } from './types';
 
@@ -86,12 +89,23 @@ export function saveCheckIn(date: string, checkIn: DailyCheckIn): Promise<void> 
 	return request(`/check-ins/${date}`, { method: 'PUT', ...jsonBody(checkIn) });
 }
 
-export function fetchEvents(month: YearMonth, signal?: AbortSignal): Promise<CalendarEvent[]> {
-	return request(`/calendar-events?month=${toMonthParam(month)}`, { signal });
+export function fetchEvents(
+	calendar: CalendarKind,
+	month: YearMonth,
+	signal?: AbortSignal
+): Promise<CalendarEvent[]> {
+	return request(`/calendar-events?calendar=${calendar}&month=${toMonthParam(month)}`, { signal });
 }
 
-export function createEvent(date: string, draft: CalendarEventDraft): Promise<{ id: string }> {
-	return request('/calendar-events', { method: 'POST', ...jsonBody({ date, ...draft }) });
+export function createEvent(
+	calendar: CalendarKind,
+	date: string,
+	draft: CalendarEventDraft
+): Promise<{ id: string }> {
+	return request('/calendar-events', {
+		method: 'POST',
+		...jsonBody({ calendar, date, ...draft })
+	});
 }
 
 export function updateEvent(eventId: string, draft: CalendarEventDraft): Promise<void> {
@@ -232,4 +246,12 @@ export function addVisionBoardImage(imageUrl: string): Promise<{ id: string }> {
 
 export function removeVisionBoardImage(imageId: string): Promise<void> {
 	return request(`/vision-board-images/${imageId}`, { method: 'DELETE' });
+}
+
+export function fetchWorkoutRoutine(signal?: AbortSignal): Promise<WorkoutDay[]> {
+	return request('/workout-routine', { signal });
+}
+
+export function saveWorkoutDay(day: WeekDay, emoji: string, text: string): Promise<void> {
+	return request(`/workout-routine/${day}`, { method: 'PUT', ...jsonBody({ emoji, text }) });
 }

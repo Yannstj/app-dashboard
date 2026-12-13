@@ -48,7 +48,15 @@ describe('MonthlyOverview', () => {
 		render(MonthlyOverview);
 
 		expect(await screen.findByRole('button', { name: 'Dentiste' })).toBeInTheDocument();
-		expect(fetchStub.mock.calls[0][0]).toContain('/calendar-events?month=2026-12');
+		expect(fetchStub.mock.calls[0][0]).toContain('/calendar-events?calendar=general&month=2026-12');
+	});
+
+	it('charge le calendrier demandé et affiche son titre', async () => {
+		stubBackend();
+		render(MonthlyOverview, { calendar: 'workouts', title: 'Workouts' });
+
+		expect(await screen.findByRole('heading', { name: 'Workouts' })).toBeInTheDocument();
+		expect(fetchStub.mock.calls[0][0]).toContain('calendar=workouts');
 	});
 
 	it('recharge au changement de mois', async () => {
@@ -59,7 +67,9 @@ describe('MonthlyOverview', () => {
 		await userEvent.click(screen.getByRole('button', { name: 'Mois suivant' }));
 
 		await waitFor(() =>
-			expect(fetchStub.mock.calls.at(-1)![0]).toContain('/calendar-events?month=2027-01')
+			expect(fetchStub.mock.calls.at(-1)![0]).toContain(
+				'/calendar-events?calendar=general&month=2027-01'
+			)
 		);
 	});
 
@@ -76,6 +86,7 @@ describe('MonthlyOverview', () => {
 
 		await waitFor(() =>
 			expect(JSON.parse(requestsOf('POST')[0][1].body)).toEqual({
+				calendar: 'general',
 				date: '2026-12-20',
 				title: 'Yoga',
 				status: 'done',

@@ -5,9 +5,14 @@
 	import CaretRightIcon from 'phosphor-svelte/lib/CaretRightIcon';
 	import { createEvent, deleteEvent, fetchEvents, updateEvent } from '#lib/api.ts';
 	import { chipClassOf } from '#lib/event-status.ts';
-	import type { CalendarEvent, CalendarEventDraft } from '#lib/types.ts';
+	import type { CalendarEvent, CalendarEventDraft, CalendarKind } from '#lib/types.ts';
 	import EventDialog from './EventDialog.svelte';
 	import QuoteGarland from './QuoteGarland.svelte';
+
+	let {
+		calendar = 'general',
+		title = 'Monthly Overview'
+	}: { calendar?: CalendarKind; title?: string } = $props();
 
 	const timeZone = getLocalTimeZone();
 
@@ -23,7 +28,7 @@
 
 	async function load(signal?: AbortSignal) {
 		try {
-			events = await fetchEvents(month, signal);
+			events = await fetchEvents(calendar, month, signal);
 			error = null;
 		} catch (cause) {
 			if (!signal?.aborted) error = messageOf(cause);
@@ -51,7 +56,7 @@
 	const save = (draft: CalendarEventDraft) => {
 		const { date, event } = dialog!;
 		return write(() =>
-			event ? updateEvent(event.id, draft) : createEvent(date.toString(), draft)
+			event ? updateEvent(event.id, draft) : createEvent(calendar, date.toString(), draft)
 		);
 	};
 	const remove = () => {
@@ -81,7 +86,7 @@
 			<Calendar.Header
 				class="flex items-center justify-between border-b border-slate-200 px-6 py-4"
 			>
-				<h2 class="text-xl font-bold">Monthly Overview</h2>
+				<h2 class="text-xl font-bold">{title}</h2>
 				<div class="flex items-center gap-3">
 					<Calendar.PrevButton>
 						{#snippet child({ props })}
