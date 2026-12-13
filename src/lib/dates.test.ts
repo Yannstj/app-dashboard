@@ -2,12 +2,15 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
 	currentMonth,
 	daysInMonth,
+	mondayOf,
 	monthLabel,
 	shiftMonth,
+	shiftWeek,
 	todayIso,
 	toIsoDate,
 	toMonthParam,
-	weekdayLabel
+	weekdayLabel,
+	weekLabel
 } from './dates';
 
 afterEach(() => vi.useRealTimers());
@@ -59,5 +62,22 @@ describe('libellés français', () => {
 		expect(monthLabel({ year: 2026, month: 3 })).toBe('mars 2026');
 		// Le 1er janvier 2026 est un jeudi
 		expect(weekdayLabel({ year: 2026, month: 1 }, 1)).toMatch(/^jeu/);
+	});
+});
+
+describe('semaines du Planner', () => {
+	it('trouve le lundi de la semaine, dimanche compris', () => {
+		expect(mondayOf(new Date(2026, 11, 9))).toBe('2026-12-07');
+		expect(mondayOf(new Date(2026, 11, 7))).toBe('2026-12-07');
+		expect(mondayOf(new Date(2026, 11, 13))).toBe('2026-12-07');
+	});
+
+	it('change de semaine en traversant les mois et les années', () => {
+		expect(shiftWeek('2026-12-28', 1)).toBe('2027-01-04');
+		expect(shiftWeek('2026-12-07', -1)).toBe('2026-11-30');
+	});
+
+	it('affiche la plage de la semaine', () => {
+		expect(weekLabel('2026-12-07')).toBe('7 déc. – 13 déc.');
 	});
 });
