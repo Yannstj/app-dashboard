@@ -44,7 +44,7 @@ export const navigationSections: NavigationSection[] = [
 		title: 'Wellness',
 		items: [
 			{ label: 'Workouts', icon: BarbellIcon, href: '/workouts' },
-			{ label: 'Meals & Groceries', icon: AvocadoIcon },
+			{ label: 'Meals & Groceries', icon: AvocadoIcon, href: '/meals-groceries' },
 			{ label: 'My Recipes', icon: CookieIcon }
 		]
 	},

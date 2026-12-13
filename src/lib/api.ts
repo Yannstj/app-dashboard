@@ -8,10 +8,14 @@ import type {
 	GoalDraft,
 	Habit,
 	HabitCategory,
+	GroceryCategory,
+	GroceryItem,
 	HabitEntry,
 	JournalEntry,
 	JournalEntrySummary,
 	MasterTodo,
+	MealIdea,
+	MealType,
 	PlannerDay,
 	PriorityHabit,
 	VisionBoardImage,
@@ -254,4 +258,39 @@ export function fetchWorkoutRoutine(signal?: AbortSignal): Promise<WorkoutDay[]>
 
 export function saveWorkoutDay(day: WeekDay, emoji: string, text: string): Promise<void> {
 	return request(`/workout-routine/${day}`, { method: 'PUT', ...jsonBody({ emoji, text }) });
+}
+
+export function fetchMealIdeas(signal?: AbortSignal): Promise<MealIdea[]> {
+	return request('/meal-ideas', { signal });
+}
+
+export function createMealIdea(mealType: MealType, name: string): Promise<{ id: string }> {
+	return request('/meal-ideas', { method: 'POST', ...jsonBody({ mealType, name }) });
+}
+
+export function renameMealIdea(mealIdeaId: string, name: string): Promise<void> {
+	return request(`/meal-ideas/${mealIdeaId}`, { method: 'PUT', ...jsonBody({ name }) });
+}
+
+export function deleteMealIdea(mealIdeaId: string): Promise<void> {
+	return request(`/meal-ideas/${mealIdeaId}`, { method: 'DELETE' });
+}
+
+export function fetchGroceryItems(signal?: AbortSignal): Promise<GroceryItem[]> {
+	return request('/grocery-items', { signal });
+}
+
+export function createGroceryItem(
+	category: GroceryCategory,
+	label: string
+): Promise<{ id: string }> {
+	return request('/grocery-items', { method: 'POST', ...jsonBody({ category, label }) });
+}
+
+export function updateGroceryItem(itemId: string, label: string, done: boolean): Promise<void> {
+	return request(`/grocery-items/${itemId}`, { method: 'PUT', ...jsonBody({ label, done }) });
+}
+
+export function deleteGroceryItem(itemId: string): Promise<void> {
+	return request(`/grocery-items/${itemId}`, { method: 'DELETE' });
 }

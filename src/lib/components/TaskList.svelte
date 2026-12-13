@@ -1,18 +1,19 @@
-<script lang="ts">
+<script lang="ts" generics="T extends MasterTodo">
 	import PlusIcon from 'phosphor-svelte/lib/PlusIcon';
 	import TrashIcon from 'phosphor-svelte/lib/TrashIcon';
 	import type { MasterTodo } from '#lib/types.ts';
 	import HabitCheckbox from './HabitCheckbox.svelte';
 
 	type Props = {
-		tasks: MasterTodo[];
+		tasks: T[];
 		onadd: () => void;
-		ontoggle: (task: MasterTodo, done: boolean) => void;
-		onrename: (task: MasterTodo, label: string) => void;
-		onremove: (task: MasterTodo) => void;
+		ontoggle: (task: T, done: boolean) => void;
+		onrename: (task: T, label: string) => void;
+		onremove: (task: T) => void;
+		addLabel?: string;
 	};
 
-	let { tasks, onadd, ontoggle, onrename, onremove }: Props = $props();
+	let { tasks, onadd, ontoggle, onrename, onremove, addLabel = 'Add Task' }: Props = $props();
 </script>
 
 <ul class="mb-3 flex flex-col gap-1">
@@ -49,5 +50,5 @@
 	class="flex items-center gap-1 rounded border border-slate-300 px-3 py-1 text-sm hover:bg-slate-100"
 >
 	<PlusIcon class="size-4" />
-	Add Task
+	{addLabel}
 </button>
