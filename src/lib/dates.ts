@@ -1,4 +1,4 @@
-import type { YearMonth } from '#lib/types.ts';
+import type { PlannerDay, WeekDay, YearMonth } from '#lib/types.ts';
 
 // All these functions work in local time: never use toISOString(),
 // which converts to UTC and can shift the day around midnight.
@@ -72,4 +72,22 @@ export function dayLabel(isoDay: string): string {
 		month: 'long',
 		year: 'numeric'
 	});
+}
+
+const WEEK_DAYS: WeekDay[] = [
+	'sunday',
+	'monday',
+	'tuesday',
+	'wednesday',
+	'thursday',
+	'friday',
+	'saturday'
+];
+
+export const weekDayOf = (date: Date = new Date()): WeekDay => WEEK_DAYS[date.getDay()];
+
+// The Planner groups Saturday and Sunday in a single "weekend" card
+export function plannerDayOf(date: Date = new Date()): PlannerDay {
+	const day = weekDayOf(date);
+	return day === 'saturday' || day === 'sunday' ? 'weekend' : day;
 }
