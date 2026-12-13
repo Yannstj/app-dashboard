@@ -1,7 +1,7 @@
 <script lang="ts">
-	import PageBanner from '#lib/components/PageBanner.svelte';
-	import RoutineChecklist from '#lib/components/RoutineChecklist.svelte';
-	import type { HabitCategory } from '#lib/types.ts';
+	import PageBanner from '#lib/layout/PageBanner.svelte';
+	import RoutineChecklist from '#lib/habit/RoutineChecklist.svelte';
+	import type { HabitCategory } from '#lib/habit/types.ts';
 
 	const routines: { title: string; category: Exclude<HabitCategory, 'tracker'> }[] = [
 		{ title: 'Morning Routine', category: 'morning' },

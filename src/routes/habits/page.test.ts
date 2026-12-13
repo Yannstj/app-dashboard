@@ -1,7 +1,7 @@
 import { render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { currentMonth, toIsoDate } from '#lib/dates.ts';
-import { menuItem, openHabitMenu, user } from '#lib/testing/bits-ui.ts';
+import { currentMonth, toIsoDate } from '#lib/shared/dates.ts';
+import { menuItem, openHabitMenu, user } from '#lib/shared/testing/bits-ui.ts';
 import Page from './+page.svelte';
 
 const fetchStub = vi.fn();

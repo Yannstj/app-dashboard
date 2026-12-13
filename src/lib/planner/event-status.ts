@@ -1,0 +1,12 @@
+import type { EventStatus } from '#lib/planner/types.ts';
+
+// Classes are written out in full: Tailwind does not detect dynamically built ones
+export const eventStatuses: { value: EventStatus; label: string; chipClass: string }[] = [
+	{ value: 'planned', label: 'Planned', chipClass: 'bg-blue-100 text-blue-700' },
+	{ value: 'in_progress', label: 'In progress', chipClass: 'bg-orange-100 text-amber-700' },
+	{ value: 'done', label: 'Done', chipClass: 'bg-green-100 text-green-800' },
+	{ value: 'not_started', label: 'Not started', chipClass: 'bg-red-100 text-red-700' }
+];
+
+export const chipClassOf = (status: EventStatus) =>
+	eventStatuses.find((candidate) => candidate.value === status)?.chipClass ?? '';

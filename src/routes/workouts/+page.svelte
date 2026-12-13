@@ -1,8 +1,8 @@
 <script lang="ts">
-	import MonthlyOverview from '#lib/components/MonthlyOverview.svelte';
-	import PageBanner from '#lib/components/PageBanner.svelte';
-	import SpotifyEmbed from '#lib/components/SpotifyEmbed.svelte';
-	import WorkoutRoutine from '#lib/components/WorkoutRoutine.svelte';
+	import MonthlyOverview from '#lib/planner/MonthlyOverview.svelte';
+	import PageBanner from '#lib/layout/PageBanner.svelte';
+	import SpotifyEmbed from '#lib/layout/SpotifyEmbed.svelte';
+	import WorkoutRoutine from '#lib/workout/WorkoutRoutine.svelte';
 </script>
 
 <PageBanner title="Workouts" />

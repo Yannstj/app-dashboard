@@ -1,17 +1,17 @@
 <script lang="ts">
-	import { createRunner } from '#lib/errors.svelte.ts';
+	import { createRunner } from '#lib/shared/errors.svelte.ts';
 	import { onMount } from 'svelte';
 	import CaretLeftIcon from 'phosphor-svelte/lib/CaretLeftIcon';
 	import CaretRightIcon from 'phosphor-svelte/lib/CaretRightIcon';
-	import { createBook, deleteBook, fetchBooks, updateBook } from '#lib/api.ts';
-	import BookDialog from '#lib/components/BookDialog.svelte';
-	import BookReviews from '#lib/components/BookReviews.svelte';
-	import ConfirmDeleteDialog from '#lib/components/ConfirmDeleteDialog.svelte';
-	import MonthlyReads from '#lib/components/MonthlyReads.svelte';
-	import PageBanner from '#lib/components/PageBanner.svelte';
-	import ReadingLists from '#lib/components/ReadingLists.svelte';
-	import SpotifyEmbed from '#lib/components/SpotifyEmbed.svelte';
-	import type { Book, BookDraft } from '#lib/types.ts';
+	import { createBook, deleteBook, fetchBooks, updateBook } from '#lib/media/api.ts';
+	import BookDialog from '#lib/media/BookDialog.svelte';
+	import BookReviews from '#lib/media/BookReviews.svelte';
+	import ConfirmDeleteDialog from '#lib/shared/ConfirmDeleteDialog.svelte';
+	import MonthlyReads from '#lib/media/MonthlyReads.svelte';
+	import PageBanner from '#lib/layout/PageBanner.svelte';
+	import ReadingLists from '#lib/media/ReadingLists.svelte';
+	import SpotifyEmbed from '#lib/layout/SpotifyEmbed.svelte';
+	import type { Book, BookDraft } from '#lib/media/types.ts';
 
 	let books = $state<Book[]>([]);
 	let year = $state(new Date().getFullYear());

@@ -1,11 +1,11 @@
 <script lang="ts">
 	import CaretLeftIcon from 'phosphor-svelte/lib/CaretLeftIcon';
 	import CaretRightIcon from 'phosphor-svelte/lib/CaretRightIcon';
-	import PageBanner from '#lib/components/PageBanner.svelte';
-	import StatsBooks from '#lib/components/StatsBooks.svelte';
-	import StatsHabits from '#lib/components/StatsHabits.svelte';
-	import StatsMedia from '#lib/components/StatsMedia.svelte';
-	import StatsPlanner from '#lib/components/StatsPlanner.svelte';
+	import PageBanner from '#lib/layout/PageBanner.svelte';
+	import StatsBooks from '#lib/stats/StatsBooks.svelte';
+	import StatsHabits from '#lib/stats/StatsHabits.svelte';
+	import StatsMedia from '#lib/stats/StatsMedia.svelte';
+	import StatsPlanner from '#lib/stats/StatsPlanner.svelte';
 
 	let year = $state(new Date().getFullYear());
 

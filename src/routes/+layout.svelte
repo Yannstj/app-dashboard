@@ -1,19 +1,36 @@
 <script lang="ts">
 	import './layout.css';
+	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import favicon from '#lib/assets/favicon.svg';
-	import Sidebar from '#lib/components/Sidebar.svelte';
+	import { auth, init, signIn } from '#lib/shared/auth.svelte.ts';
+	import Sidebar from '#lib/layout/Sidebar.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+
+	onMount(init);
 </script>
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<Sidebar currentPath={page.url.pathname} />
-<!-- Recreates the page when the URL changes, even on a dynamic route (journal/[id] to another id) -->
-{#key page.url.pathname}
-	{@render children()}
-{/key}
+{#if auth.status === 'authenticated'}
+	<Sidebar currentPath={page.url.pathname} />
+	<!-- Recreates the page when the URL changes, even on a dynamic route (journal/[id] to another id) -->
+	{#key page.url.pathname}
+		{@render children()}
+	{/key}
+{:else if auth.status === 'anonymous'}
+	<main class="flex h-screen flex-col items-center justify-center gap-3 text-slate-500">
+		<p>Sign-in failed.</p>
+		<button type="button" onclick={signIn} class="rounded-lg border border-slate-200 px-4 py-2">
+			Try again
+		</button>
+	</main>
+{:else}
+	<main class="flex h-screen items-center justify-center text-slate-500">
+		<p>Signing in…</p>
+	</main>
+{/if}

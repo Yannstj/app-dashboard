@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { createAutosave } from '#lib/autosave.svelte.ts';
-	import { messageOf } from '#lib/errors.svelte.ts';
+	import { createAutosave } from '#lib/shared/autosave.svelte.ts';
+	import { messageOf } from '#lib/shared/errors.svelte.ts';
 	import { onMount } from 'svelte';
-	import { fetchNoteToSelf, saveNoteToSelf } from '#lib/api.ts';
-	import PageBanner from '#lib/components/PageBanner.svelte';
+	import { fetchNoteToSelf, saveNoteToSelf } from '#lib/journal/api.ts';
+	import PageBanner from '#lib/layout/PageBanner.svelte';
 
 	// null until the note is loaded: prevents overwriting the existing note with empty text
 	let content = $state<string | null>(null);

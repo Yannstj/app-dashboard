@@ -1,17 +1,17 @@
 <script lang="ts">
-	import { messageOf } from '#lib/errors.svelte.ts';
+	import { messageOf } from '#lib/shared/errors.svelte.ts';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
 	import FileTextIcon from 'phosphor-svelte/lib/FileTextIcon';
 	import PlusIcon from 'phosphor-svelte/lib/PlusIcon';
-	import { createJournalEntry, fetchJournalEntries } from '#lib/api.ts';
+	import { createJournalEntry, fetchJournalEntries } from '#lib/journal/api.ts';
 	import firstPhoto from '#lib/assets/journal-1.jpg';
 	import secondPhoto from '#lib/assets/journal-2.jpg';
 	import thirdPhoto from '#lib/assets/journal-3.jpg';
-	import PageBanner from '#lib/components/PageBanner.svelte';
-	import SpotifyEmbed from '#lib/components/SpotifyEmbed.svelte';
-	import type { JournalEntrySummary } from '#lib/types.ts';
+	import PageBanner from '#lib/layout/PageBanner.svelte';
+	import SpotifyEmbed from '#lib/layout/SpotifyEmbed.svelte';
+	import type { JournalEntrySummary } from '#lib/journal/types.ts';
 
 	const photos = [firstPhoto, secondPhoto, thirdPhoto];
 

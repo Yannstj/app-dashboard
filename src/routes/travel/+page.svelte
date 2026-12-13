@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { createRunner } from '#lib/errors.svelte.ts';
+	import { createRunner } from '#lib/shared/errors.svelte.ts';
 	import { onMount } from 'svelte';
-	import { createTrip, deleteTrip, fetchTrips, updateTrip } from '#lib/api.ts';
-	import BucketList from '#lib/components/BucketList.svelte';
-	import ConfirmDeleteDialog from '#lib/components/ConfirmDeleteDialog.svelte';
-	import PackingList from '#lib/components/PackingList.svelte';
-	import PageBanner from '#lib/components/PageBanner.svelte';
-	import TripDialog from '#lib/components/TripDialog.svelte';
-	import TripGallery from '#lib/components/TripGallery.svelte';
-	import { todayIso } from '#lib/dates.ts';
-	import type { Trip, TripDraft } from '#lib/types.ts';
+	import { createTrip, deleteTrip, fetchTrips, updateTrip } from '#lib/travel/api.ts';
+	import BucketList from '#lib/travel/BucketList.svelte';
+	import ConfirmDeleteDialog from '#lib/shared/ConfirmDeleteDialog.svelte';
+	import PackingList from '#lib/travel/PackingList.svelte';
+	import PageBanner from '#lib/layout/PageBanner.svelte';
+	import TripDialog from '#lib/travel/TripDialog.svelte';
+	import TripGallery from '#lib/travel/TripGallery.svelte';
+	import { todayIso } from '#lib/shared/dates.ts';
+	import type { Trip, TripDraft } from '#lib/travel/types.ts';
 
 	let trips = $state<Trip[]>([]);
 	// editing = null: dialog closed; editing.trip = null: creation

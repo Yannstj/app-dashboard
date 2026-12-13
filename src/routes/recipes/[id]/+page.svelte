@@ -1,17 +1,17 @@
 <script lang="ts">
-	import { fieldClass } from '#lib/field-class.ts';
-	import { createAutosave } from '#lib/autosave.svelte.ts';
-	import { messageOf } from '#lib/errors.svelte.ts';
+	import { fieldClass } from '#lib/shared/field-class.ts';
+	import { createAutosave } from '#lib/shared/autosave.svelte.ts';
+	import { messageOf } from '#lib/shared/errors.svelte.ts';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
 	import ArrowLeftIcon from 'phosphor-svelte/lib/ArrowLeftIcon';
 	import TrashIcon from 'phosphor-svelte/lib/TrashIcon';
-	import { deleteRecipe, fetchRecipe, saveRecipe } from '#lib/api.ts';
-	import ConfirmDeleteDialog from '#lib/components/ConfirmDeleteDialog.svelte';
-	import { mealTypes } from '#lib/meal-types.ts';
-	import type { Recipe } from '#lib/types.ts';
+	import { deleteRecipe, fetchRecipe, saveRecipe } from '#lib/food/api.ts';
+	import ConfirmDeleteDialog from '#lib/shared/ConfirmDeleteDialog.svelte';
+	import { mealTypes } from '#lib/food/meal-type.ts';
+	import type { Recipe } from '#lib/food/types.ts';
 
 	const recipeId = page.params.id!;
 

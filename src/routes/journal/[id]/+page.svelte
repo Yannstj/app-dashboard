@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { createAutosave } from '#lib/autosave.svelte.ts';
-	import { messageOf } from '#lib/errors.svelte.ts';
+	import { createAutosave } from '#lib/shared/autosave.svelte.ts';
+	import { messageOf } from '#lib/shared/errors.svelte.ts';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
 	import ArrowLeftIcon from 'phosphor-svelte/lib/ArrowLeftIcon';
 	import TrashIcon from 'phosphor-svelte/lib/TrashIcon';
-	import { deleteJournalEntry, fetchJournalEntry, saveJournalEntry } from '#lib/api.ts';
-	import ConfirmDeleteDialog from '#lib/components/ConfirmDeleteDialog.svelte';
-	import type { JournalEntry } from '#lib/types.ts';
+	import { deleteJournalEntry, fetchJournalEntry, saveJournalEntry } from '#lib/journal/api.ts';
+	import ConfirmDeleteDialog from '#lib/shared/ConfirmDeleteDialog.svelte';
+	import type { JournalEntry } from '#lib/journal/types.ts';
 
 	const entryId = page.params.id!;
 

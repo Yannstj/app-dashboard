@@ -49,6 +49,7 @@
 	"dependencies": {
 		"@internationalized/date": "^3.12.4",
 		"bits-ui": "^2.19.5",
+		"oidc-client-ts": "^3.5.0",
 		"phosphor-svelte": "^3.1.1"
 	}
 }

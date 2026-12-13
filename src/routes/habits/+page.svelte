@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { messageOf } from '#lib/errors.svelte.ts';
+	import { messageOf } from '#lib/shared/errors.svelte.ts';
 	import CaretLeftIcon from 'phosphor-svelte/lib/CaretLeftIcon';
 	import CaretRightIcon from 'phosphor-svelte/lib/CaretRightIcon';
 	import PlusIcon from 'phosphor-svelte/lib/PlusIcon';
@@ -11,12 +11,12 @@
 		fetchMonthEntries,
 		renameHabit,
 		setEntry
-	} from '#lib/api.ts';
-	import HabitCheckbox from '#lib/components/HabitCheckbox.svelte';
-	import HabitHeader from '#lib/components/HabitHeader.svelte';
-	import HabitTiles from '#lib/components/HabitTiles.svelte';
-	import PageBanner from '#lib/components/PageBanner.svelte';
-	import PriorityHabits from '#lib/components/PriorityHabits.svelte';
+	} from '#lib/habit/api.ts';
+	import HabitCheckbox from '#lib/shared/HabitCheckbox.svelte';
+	import HabitHeader from '#lib/habit/HabitHeader.svelte';
+	import HabitTiles from '#lib/habit/HabitTiles.svelte';
+	import PageBanner from '#lib/layout/PageBanner.svelte';
+	import PriorityHabits from '#lib/habit/PriorityHabits.svelte';
 	import {
 		currentMonth,
 		daysInMonth,
@@ -25,8 +25,8 @@
 		todayIso,
 		toIsoDate,
 		weekdayLabel
-	} from '#lib/dates.ts';
-	import type { Habit } from '#lib/types.ts';
+	} from '#lib/shared/dates.ts';
+	import type { Habit } from '#lib/habit/types.ts';
 
 	let month = $state(currentMonth());
 	let habits = $state<Habit[]>([]);

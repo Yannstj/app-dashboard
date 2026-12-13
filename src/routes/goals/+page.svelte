@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { goalHorizonLabel } from '#lib/goal-horizon.ts';
-	import { createRunner } from '#lib/errors.svelte.ts';
+	import { goalHorizonLabel } from '#lib/goal/goal-horizon.ts';
+	import { createRunner } from '#lib/shared/errors.svelte.ts';
 	import { onMount } from 'svelte';
-	import { createGoal, deleteGoal, fetchGoals, updateGoal } from '#lib/api.ts';
-	import ConfirmDeleteDialog from '#lib/components/ConfirmDeleteDialog.svelte';
-	import GoalDialog from '#lib/components/GoalDialog.svelte';
-	import GoalGallery from '#lib/components/GoalGallery.svelte';
-	import PageBanner from '#lib/components/PageBanner.svelte';
-	import VisionBoard from '#lib/components/VisionBoard.svelte';
-	import type { Goal, GoalDraft, GoalHorizon } from '#lib/types.ts';
+	import { createGoal, deleteGoal, fetchGoals, updateGoal } from '#lib/goal/api.ts';
+	import ConfirmDeleteDialog from '#lib/shared/ConfirmDeleteDialog.svelte';
+	import GoalDialog from '#lib/goal/GoalDialog.svelte';
+	import GoalGallery from '#lib/goal/GoalGallery.svelte';
+	import PageBanner from '#lib/layout/PageBanner.svelte';
+	import VisionBoard from '#lib/goal/VisionBoard.svelte';
+	import type { Goal, GoalDraft, GoalHorizon } from '#lib/goal/types.ts';
 
 	type Editing = { goal: Goal | null; horizon: GoalHorizon };
 

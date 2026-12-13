@@ -1,13 +1,13 @@
 <script lang="ts">
 	import CaretLeftIcon from 'phosphor-svelte/lib/CaretLeftIcon';
 	import CaretRightIcon from 'phosphor-svelte/lib/CaretRightIcon';
-	import { mondayOf, shiftWeek, weekLabel } from '#lib/dates.ts';
-	import MasterTodoList from '#lib/components/MasterTodoList.svelte';
-	import MonthlyOverview from '#lib/components/MonthlyOverview.svelte';
-	import PageBanner from '#lib/components/PageBanner.svelte';
-	import PlannerClock from '#lib/components/PlannerClock.svelte';
-	import SpotifyEmbed from '#lib/components/SpotifyEmbed.svelte';
-	import WeekPlanner from '#lib/components/WeekPlanner.svelte';
+	import { mondayOf, shiftWeek, weekLabel } from '#lib/shared/dates.ts';
+	import MasterTodoList from '#lib/planner/MasterTodoList.svelte';
+	import MonthlyOverview from '#lib/planner/MonthlyOverview.svelte';
+	import PageBanner from '#lib/layout/PageBanner.svelte';
+	import PlannerClock from '#lib/planner/PlannerClock.svelte';
+	import SpotifyEmbed from '#lib/layout/SpotifyEmbed.svelte';
+	import WeekPlanner from '#lib/planner/WeekPlanner.svelte';
 
 	const thisWeek = mondayOf();
 	let weekStart = $state(thisWeek);

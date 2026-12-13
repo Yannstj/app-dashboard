@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { createRunner } from '#lib/errors.svelte.ts';
+	import { createRunner } from '#lib/shared/errors.svelte.ts';
 	import { onMount } from 'svelte';
-	import { createMedia, deleteMedia, fetchMedia, updateMedia } from '#lib/api.ts';
-	import ConfirmDeleteDialog from '#lib/components/ConfirmDeleteDialog.svelte';
-	import MediaDialog from '#lib/components/MediaDialog.svelte';
-	import MediaGallery from '#lib/components/MediaGallery.svelte';
-	import MediaQueue from '#lib/components/MediaQueue.svelte';
-	import MediaWatchList from '#lib/components/MediaWatchList.svelte';
-	import PageBanner from '#lib/components/PageBanner.svelte';
-	import { todayIso } from '#lib/dates.ts';
-	import type { Media, MediaDraft, MediaKind, WatchStatus } from '#lib/types.ts';
+	import { createMedia, deleteMedia, fetchMedia, updateMedia } from '#lib/media/api.ts';
+	import ConfirmDeleteDialog from '#lib/shared/ConfirmDeleteDialog.svelte';
+	import MediaDialog from '#lib/media/MediaDialog.svelte';
+	import MediaGallery from '#lib/media/MediaGallery.svelte';
+	import MediaQueue from '#lib/media/MediaQueue.svelte';
+	import MediaWatchList from '#lib/media/MediaWatchList.svelte';
+	import PageBanner from '#lib/layout/PageBanner.svelte';
+	import { todayIso } from '#lib/shared/dates.ts';
+	import type { Media, MediaDraft, MediaKind, WatchStatus } from '#lib/media/types.ts';
 
 	type Editing = { media: Media | null; kind: MediaKind; status: WatchStatus };
 

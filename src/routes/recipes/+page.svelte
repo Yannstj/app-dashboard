@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { messageOf } from '#lib/errors.svelte.ts';
+	import { messageOf } from '#lib/shared/errors.svelte.ts';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
 	import ForkKnifeIcon from 'phosphor-svelte/lib/ForkKnifeIcon';
 	import PlusIcon from 'phosphor-svelte/lib/PlusIcon';
-	import { createRecipe, fetchRecipes } from '#lib/api.ts';
-	import { mealTypeLabelOf } from '#lib/meal-types.ts';
-	import PageBanner from '#lib/components/PageBanner.svelte';
-	import SpotifyEmbed from '#lib/components/SpotifyEmbed.svelte';
-	import type { RecipeSummary } from '#lib/types.ts';
+	import { createRecipe, fetchRecipes } from '#lib/food/api.ts';
+	import { mealTypeLabelOf } from '#lib/food/meal-type.ts';
+	import PageBanner from '#lib/layout/PageBanner.svelte';
+	import SpotifyEmbed from '#lib/layout/SpotifyEmbed.svelte';
+	import type { RecipeSummary } from '#lib/food/types.ts';
 
 	let recipes = $state<RecipeSummary[]>([]);
 	let error = $state<string | null>(null);
