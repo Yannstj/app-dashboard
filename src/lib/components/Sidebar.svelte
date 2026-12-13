@@ -22,6 +22,14 @@
 		peeking = false;
 	}
 
+	// Cmd+K (Mac) / Ctrl+K toggles the menu, even while typing in a field
+	function onkeydown(event: KeyboardEvent) {
+		if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+			event.preventDefault();
+			toggle();
+		}
+	}
+
 	const itemClass = 'flex items-center gap-3 rounded-lg px-3 py-2 text-sm';
 	const linkClass = (href: string) => [
 		itemClass,
@@ -30,6 +38,8 @@
 			: 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
 	];
 </script>
+
+<svelte:window {onkeydown} />
 
 {#snippet entry(item: NavigationItem)}
 	{@const Icon = item.icon}
@@ -70,6 +80,7 @@
 		type="button"
 		onclick={toggle}
 		aria-label={collapsed ? 'Open menu' : 'Collapse menu'}
+		aria-keyshortcuts="Meta+K Control+K"
 		class="absolute top-1/2 right-0 z-10 flex h-12 w-4 translate-x-full -translate-y-1/2 flex-col items-center justify-center gap-1 rounded-r-md border border-l-0 border-slate-200 bg-white shadow-sm hover:bg-slate-50"
 	>
 		<span class="block h-3 w-0.5 rounded-full bg-slate-300"></span>

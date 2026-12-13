@@ -36,4 +36,22 @@ describe('Sidebar', () => {
 
 		expect(screen.getByRole('button', { name: 'Open menu' })).toBeInTheDocument();
 	});
+
+	it('toggles the menu with Cmd+K and Ctrl+K', async () => {
+		render(Sidebar, { currentPath: '/' });
+
+		await userEvent.keyboard('{Meta>}k{/Meta}');
+		expect(screen.getByRole('button', { name: 'Open menu' })).toBeInTheDocument();
+
+		await userEvent.keyboard('{Control>}k{/Control}');
+		expect(screen.getByRole('button', { name: 'Collapse menu' })).toBeInTheDocument();
+	});
+
+	it('ignores K without a modifier key', async () => {
+		render(Sidebar, { currentPath: '/' });
+
+		await userEvent.keyboard('k');
+
+		expect(screen.getByRole('button', { name: 'Collapse menu' })).toBeInTheDocument();
+	});
 });
