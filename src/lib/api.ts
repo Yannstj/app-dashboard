@@ -18,6 +18,8 @@ import type {
 	MealType,
 	PlannerDay,
 	PriorityHabit,
+	Recipe,
+	RecipeSummary,
 	VisionBoardImage,
 	WeekDay,
 	WeekPlan,
@@ -293,4 +295,25 @@ export function updateGroceryItem(itemId: string, label: string, done: boolean):
 
 export function deleteGroceryItem(itemId: string): Promise<void> {
 	return request(`/grocery-items/${itemId}`, { method: 'DELETE' });
+}
+
+export function fetchRecipes(signal?: AbortSignal): Promise<RecipeSummary[]> {
+	return request('/recipes', { signal });
+}
+
+export function fetchRecipe(recipeId: string, signal?: AbortSignal): Promise<Recipe> {
+	return request(`/recipes/${recipeId}`, { signal });
+}
+
+export function createRecipe(recipe: Omit<Recipe, 'id'>): Promise<{ id: string }> {
+	return request('/recipes', { method: 'POST', ...jsonBody(recipe) });
+}
+
+export function saveRecipe(recipe: Recipe): Promise<void> {
+	const { id, ...fields } = recipe;
+	return request(`/recipes/${id}`, { method: 'PUT', ...jsonBody(fields) });
+}
+
+export function deleteRecipe(recipeId: string): Promise<void> {
+	return request(`/recipes/${recipeId}`, { method: 'DELETE' });
 }

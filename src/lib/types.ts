@@ -134,3 +134,16 @@ export type GroceryCategory =
 	| 'misc';
 
 export type GroceryItem = MasterTodo & { category: GroceryCategory };
+
+export type RecipeSummary = {
+	id: string;
+	title: string;
+	mealType: MealType;
+	imageUrl: string;
+};
+
+export type Recipe = RecipeSummary & {
+	// Un ingrédient par ligne
+	ingredients: string;
+	instructions: string;
+};
