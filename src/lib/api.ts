@@ -6,6 +6,8 @@ import type {
 	Habit,
 	HabitCategory,
 	HabitEntry,
+	JournalEntry,
+	JournalEntrySummary,
 	MasterTodo,
 	PlannerDay,
 	WeekPlan,
@@ -151,4 +153,27 @@ export function updateHighlight(highlightId: string, emoji: string, text: string
 
 export function deleteHighlight(highlightId: string): Promise<void> {
 	return request(`/planner/highlights/${highlightId}`, { method: 'DELETE' });
+}
+
+export function fetchJournalEntries(signal?: AbortSignal): Promise<JournalEntrySummary[]> {
+	return request('/journal-entries', { signal });
+}
+
+export function fetchJournalEntry(entryId: string, signal?: AbortSignal): Promise<JournalEntry> {
+	return request(`/journal-entries/${entryId}`, { signal });
+}
+
+export function createJournalEntry(title: string, content: string): Promise<{ id: string }> {
+	return request('/journal-entries', { method: 'POST', ...jsonBody({ title, content }) });
+}
+
+export function saveJournalEntry(entryId: string, title: string, content: string): Promise<void> {
+	return request(`/journal-entries/${entryId}`, {
+		method: 'PUT',
+		...jsonBody({ title, content })
+	});
+}
+
+export function deleteJournalEntry(entryId: string): Promise<void> {
+	return request(`/journal-entries/${entryId}`, { method: 'DELETE' });
 }

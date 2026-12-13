@@ -159,6 +159,7 @@
 
 <ConfirmDeleteDialog
 	bind:open={() => habitToDelete !== null, () => (habitToDelete = null)}
-	habitName={habitToDelete?.name ?? ''}
+	title={`Supprimer « ${habitToDelete?.name ?? ''} » ?`}
+	description="L'habitude et tout son historique seront supprimés définitivement. Pour la masquer en gardant les données, utilise plutôt Archiver."
 	onconfirm={() => habitToDelete && remove(habitToDelete)}
 />

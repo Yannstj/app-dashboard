@@ -62,3 +62,12 @@ export type WeekPlan = {
 	tasks: PlannerTask[];
 	highlights: PlannerHighlight[];
 };
+
+export type JournalEntrySummary = {
+	id: string;
+	title: string;
+	createdAt: string;
+	updatedAt: string;
+};
+
+export type JournalEntry = JournalEntrySummary & { content: string };

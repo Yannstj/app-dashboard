@@ -6,6 +6,7 @@
 	import MonthlyOverview from '#lib/components/MonthlyOverview.svelte';
 	import PageBanner from '#lib/components/PageBanner.svelte';
 	import PlannerClock from '#lib/components/PlannerClock.svelte';
+	import SpotifyEmbed from '#lib/components/SpotifyEmbed.svelte';
 	import WeekPlanner from '#lib/components/WeekPlanner.svelte';
 
 	const thisWeek = mondayOf();
@@ -16,8 +17,12 @@
 
 <PageBanner title="My Planner" />
 
-<div class="mx-6 mt-8 flex justify-start">
+<div class="mx-6 mt-8 grid items-center gap-8 lg:grid-cols-[auto_1fr]">
 	<PlannerClock />
+	<SpotifyEmbed
+		playlistId={import.meta.env.VITE_SPOTIFY_PLANNER_PLAYLIST_ID}
+		title="Playlist Spotify du planner"
+	/>
 </div>
 
 <hr class="mx-6 my-8 border-slate-200" />

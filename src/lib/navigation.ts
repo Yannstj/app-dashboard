@@ -29,7 +29,7 @@ export const navigationSections: NavigationSection[] = [
 		items: [
 			{ label: 'My Planner', icon: PaperclipIcon, href: '/planner' },
 			{ label: 'Habit Tracker', icon: CheckCircleIcon, href: '/habits' },
-			{ label: 'Journal', icon: BookOpenTextIcon }
+			{ label: 'Journal', icon: BookOpenTextIcon, href: '/journal' }
 		]
 	},
 	{

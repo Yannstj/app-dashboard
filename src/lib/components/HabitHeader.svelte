@@ -94,4 +94,9 @@
 	</DropdownMenu.Root>
 </div>
 
-<ConfirmDeleteDialog bind:open={confirmingDelete} habitName={name} onconfirm={ondelete} />
+<ConfirmDeleteDialog
+	bind:open={confirmingDelete}
+	title={`Supprimer « ${name} » ?`}
+	description="L'habitude et tout son historique seront supprimés définitivement. Pour la masquer en gardant les données, utilise plutôt Archiver."
+	onconfirm={ondelete}
+/>
