@@ -165,3 +165,22 @@ export type BookDraft = {
 };
 
 export type Book = BookDraft & { id: string };
+
+export type MediaKind = 'tv' | 'movie';
+
+// watchlist : à voir un jour ; up_next : prochain ; watching : en cours ; watched : vu, avec sa critique
+export type WatchStatus = 'watchlist' | 'up_next' | 'watching' | 'watched';
+
+export type MediaDraft = {
+	title: string;
+	posterUrl: string;
+	genre: string;
+	// En demi-étoiles : 0 = pas de note, 10 = 5 étoiles
+	rating: number;
+	status: WatchStatus;
+	// Jour où le titre a été vu (AAAA-MM-JJ), null sinon
+	watchedOn: string | null;
+	review: string;
+};
+
+export type Media = MediaDraft & { id: string; kind: MediaKind };

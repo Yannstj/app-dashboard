@@ -16,6 +16,9 @@ import type {
 	JournalEntry,
 	JournalEntrySummary,
 	MasterTodo,
+	Media,
+	MediaDraft,
+	MediaKind,
 	MealIdea,
 	MealType,
 	PlannerDay,
@@ -352,4 +355,20 @@ export function updateReadingListItem(itemId: string, emoji: string, text: strin
 
 export function deleteReadingListItem(itemId: string): Promise<void> {
 	return request(`/reading-list-items/${itemId}`, { method: 'DELETE' });
+}
+
+export function fetchMedia(signal?: AbortSignal): Promise<Media[]> {
+	return request('/media', { signal });
+}
+
+export function createMedia(kind: MediaKind, draft: MediaDraft): Promise<{ id: string }> {
+	return request('/media', { method: 'POST', ...jsonBody({ kind, ...draft }) });
+}
+
+export function updateMedia(mediaId: string, draft: MediaDraft): Promise<void> {
+	return request(`/media/${mediaId}`, { method: 'PUT', ...jsonBody(draft) });
+}
+
+export function deleteMedia(mediaId: string): Promise<void> {
+	return request(`/media/${mediaId}`, { method: 'DELETE' });
 }

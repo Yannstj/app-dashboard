@@ -23,8 +23,8 @@ describe('Sidebar', () => {
 	it('affiche les pages à venir sans en faire des liens', () => {
 		render(Sidebar, { currentPath: '/' });
 
-		expect(screen.getByText('TV/Movies')).toHaveAttribute('aria-disabled', 'true');
-		expect(screen.queryByRole('link', { name: 'TV/Movies' })).not.toBeInTheDocument();
+		expect(screen.getByText('Travel Plans')).toHaveAttribute('aria-disabled', 'true');
+		expect(screen.queryByRole('link', { name: 'Travel Plans' })).not.toBeInTheDocument();
 	});
 
 	it('réduit et rouvre le menu', async () => {
