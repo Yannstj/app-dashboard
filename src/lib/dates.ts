@@ -91,3 +91,7 @@ export function plannerDayOf(date: Date = new Date()): PlannerDay {
 	const day = weekDayOf(date);
 	return day === 'saturday' || day === 'sunday' ? 'weekend' : day;
 }
+
+export const MONTH_LABELS = Array.from({ length: 12 }, (_, index) =>
+	new Date(2000, index).toLocaleDateString('en-US', { month: 'short' })
+);

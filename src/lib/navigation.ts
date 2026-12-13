@@ -4,6 +4,7 @@ import BarbellIcon from 'phosphor-svelte/lib/BarbellIcon';
 import BookOpenIcon from 'phosphor-svelte/lib/BookOpenIcon';
 import BookOpenTextIcon from 'phosphor-svelte/lib/BookOpenTextIcon';
 import CheckCircleIcon from 'phosphor-svelte/lib/CheckCircleIcon';
+import ChartBarIcon from 'phosphor-svelte/lib/ChartBarIcon';
 import CookieIcon from 'phosphor-svelte/lib/CookieIcon';
 import FilmSlateIcon from 'phosphor-svelte/lib/FilmSlateIcon';
 import NotePencilIcon from 'phosphor-svelte/lib/NotePencilIcon';
@@ -29,7 +30,8 @@ export const navigationSections: NavigationSection[] = [
 		items: [
 			{ label: 'My Planner', icon: PaperclipIcon, href: '/planner' },
 			{ label: 'Habit Tracker', icon: CheckCircleIcon, href: '/habits' },
-			{ label: 'Journal', icon: BookOpenTextIcon, href: '/journal' }
+			{ label: 'Journal', icon: BookOpenTextIcon, href: '/journal' },
+			{ label: 'Stats', icon: ChartBarIcon, href: '/stats' }
 		]
 	},
 	{

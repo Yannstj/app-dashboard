@@ -11,7 +11,7 @@ Front end of a personal planner / life tracker. Companion API: [repository-dashb
 
 ## Pages
 
-Home (check-in + calendar), Habits, Routines, Planner, Journal, Note to Self, Goals & Vision Board, Workouts, Meals & Groceries, My Recipes, Books, TV/Movies, Travel Plans.
+Home (check-in + calendar), Habits, Routines, Planner, Journal, Note to Self, Goals & Vision Board, Workouts, Meals & Groceries, My Recipes, Books, TV/Movies, Travel Plans, Stats.
 
 ## Prerequisites
 
