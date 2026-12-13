@@ -20,6 +20,7 @@ function stubBackend(overrides: Record<string, () => Response> = {}) {
 		const handlers: Record<string, () => Response> = {
 			'GET /habits': () => respond(200, habits),
 			'GET /habits/entries': () => respond(200, []),
+			'GET /priority-habits': () => respond(200, []),
 			...overrides
 		};
 		return (handlers[route] ?? (() => respond(204)))();

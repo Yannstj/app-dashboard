@@ -13,6 +13,9 @@
 	} from '#lib/api.ts';
 	import HabitCheckbox from '#lib/components/HabitCheckbox.svelte';
 	import HabitHeader from '#lib/components/HabitHeader.svelte';
+	import HabitTiles from '#lib/components/HabitTiles.svelte';
+	import PageBanner from '#lib/components/PageBanner.svelte';
+	import PriorityHabits from '#lib/components/PriorityHabits.svelte';
 	import {
 		currentMonth,
 		daysInMonth,
@@ -126,97 +129,115 @@
 	}
 </script>
 
-<main class="mx-auto max-w-5xl p-6">
-	<header class="mb-6 flex flex-wrap items-center justify-between gap-4">
-		<h1 class="text-2xl font-semibold text-slate-900">Suivi des habitudes</h1>
+<PageBanner title="Habit Tracker" />
 
-		<div class="flex items-center gap-2">
-			<button
-				type="button"
-				onclick={() => (month = shiftMonth(month, -1))}
-				aria-label="Mois précédent"
-				class="rounded-md border border-slate-300 p-2 hover:bg-slate-100"
-			>
-				<CaretLeftIcon class="size-4" />
-			</button>
-			<span class="min-w-40 text-center font-medium capitalize">{monthLabel(month)}</span>
-			<button
-				type="button"
-				onclick={() => (month = shiftMonth(month, 1))}
-				aria-label="Mois suivant"
-				class="rounded-md border border-slate-300 p-2 hover:bg-slate-100"
-			>
-				<CaretRightIcon class="size-4" />
-			</button>
-		</div>
-	</header>
+<div class="mx-6 mt-8">
+	<HabitTiles />
+</div>
 
-	<form onsubmit={addHabit} class="mb-6 flex gap-2">
-		<input
-			bind:value={newHabitName}
-			maxlength="50"
-			placeholder="Nouvelle habitude"
-			aria-label="Nom de la nouvelle habitude"
-			class="w-64 rounded-md border border-slate-300 px-3 py-2"
-		/>
-		<button
-			type="submit"
-			class="flex items-center gap-1 rounded-md bg-emerald-600 px-3 py-2 text-white hover:bg-emerald-700"
+<div class="mx-6 mt-10 grid items-start gap-10 lg:grid-cols-[20rem_1fr]">
+	<div class="flex flex-col gap-10">
+		<PriorityHabits />
+		<div
+			class="flex aspect-[4/3] items-end rounded bg-[#5d5454] p-6 font-serif text-2xl leading-tight text-white"
 		>
-			<PlusIcon weight="bold" class="size-4" />
-			Ajouter
-		</button>
-	</form>
+			Little things make big things happen
+		</div>
+	</div>
 
-	{#if error}
-		<p role="alert" class="mb-4 rounded-md bg-red-50 px-3 py-2 text-red-700">{error}</p>
-	{/if}
+	<section class="min-w-0">
+		<header class="mb-4 flex flex-wrap items-center justify-between gap-4">
+			<h2 class="text-3xl font-bold">Track</h2>
 
-	{#if loading}
-		<p class="text-slate-500">Chargement…</p>
-	{:else if habits.length === 0}
-		<p class="text-slate-500">Aucune habitude pour le moment : ajoute-en une ci-dessus.</p>
-	{:else}
-		<div class="overflow-x-auto rounded-lg border border-slate-200">
-			<table class="w-full border-collapse text-sm">
-				<thead class="bg-slate-50">
-					<tr>
-						<th class="px-3 py-2 text-left font-medium text-slate-600">Jour</th>
-						{#each habits as habit (habit.id)}
-							<th class="px-3 py-2 text-center font-medium text-slate-900">
-								<HabitHeader
-									name={habit.name}
-									onrename={(name) => rename(habit, name)}
-									onarchive={() => archive(habit)}
-									ondelete={() => remove(habit)}
-								/>
-							</th>
-						{/each}
-					</tr>
-				</thead>
-				<tbody>
-					{#each days as day (day)}
-						{@const date = toIsoDate(month, day)}
-						<tr class={['border-t border-slate-100', date === today && 'bg-emerald-50']}>
-							<th scope="row" class="px-3 py-1.5 text-left font-normal text-slate-600">
-								<span class="inline-block w-6 font-medium text-slate-900">{day}</span>
-								{weekdayLabel(month, day)}
-							</th>
+			<div class="flex items-center gap-2">
+				<button
+					type="button"
+					onclick={() => (month = shiftMonth(month, -1))}
+					aria-label="Mois précédent"
+					class="rounded-md border border-slate-300 p-2 hover:bg-slate-100"
+				>
+					<CaretLeftIcon class="size-4" />
+				</button>
+				<span class="min-w-40 text-center font-medium capitalize">{monthLabel(month)}</span>
+				<button
+					type="button"
+					onclick={() => (month = shiftMonth(month, 1))}
+					aria-label="Mois suivant"
+					class="rounded-md border border-slate-300 p-2 hover:bg-slate-100"
+				>
+					<CaretRightIcon class="size-4" />
+				</button>
+			</div>
+		</header>
+
+		<form onsubmit={addHabit} class="mb-4 flex gap-2">
+			<input
+				bind:value={newHabitName}
+				maxlength="50"
+				placeholder="Nouvelle habitude"
+				aria-label="Nom de la nouvelle habitude"
+				class="w-64 rounded-md border border-slate-300 px-3 py-2"
+			/>
+			<button
+				type="submit"
+				class="flex items-center gap-1 rounded-md bg-blue-600 px-3 py-2 text-white hover:bg-blue-700"
+			>
+				<PlusIcon weight="bold" class="size-4" />
+				Ajouter
+			</button>
+		</form>
+
+		{#if error}
+			<p role="alert" class="mb-4 rounded-md bg-red-50 px-3 py-2 text-red-700">{error}</p>
+		{/if}
+
+		{#if loading}
+			<p class="text-slate-500">Chargement…</p>
+		{:else if habits.length === 0}
+			<p class="text-slate-500">Aucune habitude pour le moment : ajoute-en une ci-dessus.</p>
+		{:else}
+			<div class="overflow-x-auto">
+				<table class="w-full border-collapse text-sm">
+					<thead>
+						<tr class="border-b border-slate-200">
+							<th class="px-3 py-2 text-left font-normal text-slate-500">Date</th>
 							{#each habits as habit (habit.id)}
-								<td class="px-3 py-1.5">
-									<div class="flex justify-center">
-										<HabitCheckbox
-											checked={doneByKey[entryKey(habit.id, date)] ?? false}
-											label={`${habit.name}, ${date}`}
-											onchange={(done) => toggle(habit, date, done)}
-										/>
-									</div>
-								</td>
+								<th class="px-3 py-2 text-center font-normal text-slate-700">
+									<HabitHeader
+										name={habit.name}
+										onrename={(name) => rename(habit, name)}
+										onarchive={() => archive(habit)}
+										ondelete={() => remove(habit)}
+									/>
+								</th>
 							{/each}
 						</tr>
-					{/each}
-				</tbody>
-			</table>
-		</div>
-	{/if}
-</main>
+					</thead>
+					<tbody>
+						{#each days as day (day)}
+							{@const date = toIsoDate(month, day)}
+							<tr class={['border-b border-slate-100', date === today && 'bg-blue-50']}>
+								<th scope="row" class="px-3 py-1.5 text-left font-normal text-slate-600">
+									<span class="inline-block w-6 font-medium text-slate-900">{day}</span>
+									{weekdayLabel(month, day)}
+								</th>
+								{#each habits as habit (habit.id)}
+									<td class="px-3 py-1.5">
+										<div class="flex justify-center">
+											<HabitCheckbox
+												checked={doneByKey[entryKey(habit.id, date)] ?? false}
+												label={`${habit.name}, ${date}`}
+												onchange={(done) => toggle(habit, date, done)}
+											/>
+										</div>
+									</td>
+								{/each}
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
+		{/if}
+	</section>
+</div>
+<div class="h-8"></div>

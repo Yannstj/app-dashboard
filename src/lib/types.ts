@@ -51,12 +51,16 @@ export type PlannerDay = 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'frid
 
 export type PlannerTask = MasterTodo & { day: PlannerDay };
 
-export type PlannerHighlight = {
+// Une phrase précédée d'un emoji, affichée en carte (temps forts du Planner, habitudes prioritaires)
+export type EmojiNote = {
 	id: string;
-	day: PlannerDay;
 	emoji: string;
 	text: string;
 };
+
+export type PlannerHighlight = EmojiNote & { day: PlannerDay };
+
+export type PriorityHabit = EmojiNote;
 
 export type WeekPlan = {
 	tasks: PlannerTask[];

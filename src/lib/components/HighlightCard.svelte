@@ -1,11 +1,11 @@
-<script lang="ts">
+<script lang="ts" generics="T extends EmojiNote">
 	import XIcon from 'phosphor-svelte/lib/XIcon';
-	import type { PlannerHighlight } from '#lib/types.ts';
+	import type { EmojiNote } from '#lib/types.ts';
 
 	type Props = {
-		highlight: PlannerHighlight;
-		onchange: (highlight: PlannerHighlight, emoji: string, text: string) => void;
-		onremove: (highlight: PlannerHighlight) => void;
+		highlight: T;
+		onchange: (highlight: T, emoji: string, text: string) => void;
+		onremove: (highlight: T) => void;
 	};
 
 	let { highlight, onchange, onremove }: Props = $props();

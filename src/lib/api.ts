@@ -10,6 +10,7 @@ import type {
 	JournalEntrySummary,
 	MasterTodo,
 	PlannerDay,
+	PriorityHabit,
 	WeekPlan,
 	YearMonth
 } from './types';
@@ -176,4 +177,20 @@ export function saveJournalEntry(entryId: string, title: string, content: string
 
 export function deleteJournalEntry(entryId: string): Promise<void> {
 	return request(`/journal-entries/${entryId}`, { method: 'DELETE' });
+}
+
+export function fetchPriorityHabits(signal?: AbortSignal): Promise<PriorityHabit[]> {
+	return request('/priority-habits', { signal });
+}
+
+export function createPriorityHabit(emoji: string): Promise<{ id: string }> {
+	return request('/priority-habits', { method: 'POST', ...jsonBody({ emoji, text: '' }) });
+}
+
+export function updatePriorityHabit(habitId: string, emoji: string, text: string): Promise<void> {
+	return request(`/priority-habits/${habitId}`, { method: 'PUT', ...jsonBody({ emoji, text }) });
+}
+
+export function deletePriorityHabit(habitId: string): Promise<void> {
+	return request(`/priority-habits/${habitId}`, { method: 'DELETE' });
 }
