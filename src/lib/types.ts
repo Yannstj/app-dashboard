@@ -1,5 +1,6 @@
 // 'tracker' : la grille des habitudes ; 'morning' / 'evening' : les checklists du Daily Check-In
-export type HabitCategory = 'tracker' | 'morning' | 'evening';
+export type HabitCategory =
+	'tracker' | 'morning' | 'afternoon' | 'evening' | 'self_care' | 'supplement';
 
 export type Habit = {
 	id: string;

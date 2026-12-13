@@ -194,3 +194,11 @@ export function updatePriorityHabit(habitId: string, emoji: string, text: string
 export function deletePriorityHabit(habitId: string): Promise<void> {
 	return request(`/priority-habits/${habitId}`, { method: 'DELETE' });
 }
+
+export function fetchNoteToSelf(signal?: AbortSignal): Promise<string> {
+	return request<{ content: string }>('/note-to-self', { signal }).then((note) => note.content);
+}
+
+export function saveNoteToSelf(content: string): Promise<void> {
+	return request('/note-to-self', { method: 'PUT', ...jsonBody({ content }) });
+}

@@ -36,8 +36,8 @@ export const navigationSections: NavigationSection[] = [
 		title: 'Goals',
 		items: [
 			{ label: 'Goals & Vision Boards', icon: SparkleIcon },
-			{ label: 'Routines', icon: RepeatIcon },
-			{ label: 'Note to Self', icon: NotePencilIcon }
+			{ label: 'Routines', icon: RepeatIcon, href: '/routines' },
+			{ label: 'Note to Self', icon: NotePencilIcon, href: '/note-to-self' }
 		]
 	},
 	{
