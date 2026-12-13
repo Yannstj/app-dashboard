@@ -11,14 +11,14 @@ const LABELS: Record<SaveStatus, string> = {
 	error: 'Save failed'
 };
 
-// Sauvegarde automatique 1 s après la dernière frappe, au blur (save) et quand on quitte la page.
-// `read` renvoie le contenu surveillé sous forme de texte, ou null tant qu'il n'est pas chargé
-// (évite d'écraser les données existantes par du vide). `write` l'envoie à l'API.
-// À appeler à l'initialisation d'un composant (utilise $effect et onDestroy).
+// Autosaves 1 s after the last keystroke, on blur (save) and when leaving the page.
+// `read` returns the watched content as text, or null until it is loaded
+// (avoids overwriting existing data with nothing). `write` sends it to the API.
+// Call during component initialization (uses $effect and onDestroy).
 export function createAutosave(read: () => string | null, write: () => Promise<void>) {
 	let status = $state<SaveStatus>('saved');
 	let error = $state<string | null>(null);
-	// Dernier contenu enregistré : évite de réécrire ce qui n'a pas changé
+	// Last saved content: avoids rewriting what has not changed
 	let lastSaved: string | null = null;
 	let saving = false;
 	let paused = false;
@@ -38,11 +38,11 @@ export function createAutosave(read: () => string | null, write: () => Promise<v
 		} finally {
 			saving = false;
 		}
-		// Le contenu a encore changé pendant l'envoi
+		// The content changed again while sending
 		if (status === 'pending') await save();
 	}
 
-	// Relancé (et minuteur annulé) à chaque modification du contenu
+	// Re-run (and timer cancelled) on every content change
 	$effect(() => {
 		const current = read();
 		if (current === null || current === lastSaved) return;
@@ -61,12 +61,12 @@ export function createAutosave(read: () => string | null, write: () => Promise<v
 			return error;
 		},
 		save,
-		// Appelé juste après le chargement : le contenu chargé est déjà enregistré
+		// Called right after loading: the loaded content is already saved
 		markLoaded() {
 			lastSaved = read();
 			status = 'saved';
 		},
-		// Suspend les envois, par exemple pendant la suppression de l'élément
+		// Suspends sending, e.g. while the item is being deleted
 		pause() {
 			paused = true;
 		},

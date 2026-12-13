@@ -1,7 +1,7 @@
 export const messageOf = (cause: unknown) =>
 	cause instanceof Error ? cause.message : String(cause);
 
-// Exécute une action et garde le message de la dernière erreur (null si elle a réussi)
+// Runs an action and keeps the last error message (null if it succeeded)
 export function createRunner() {
 	let error = $state<string | null>(null);
 

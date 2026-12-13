@@ -1,5 +1,5 @@
 <script lang="ts">
-	// L'identifiant se trouve dans l'URL d'une playlist Spotify : open.spotify.com/playlist/<identifiant>
+	// The id is in a Spotify playlist URL: open.spotify.com/playlist/<id>
 	let { playlistId, title }: { playlistId: string | undefined; title: string } = $props();
 </script>
 

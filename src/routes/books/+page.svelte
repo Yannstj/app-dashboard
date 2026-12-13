@@ -15,11 +15,11 @@
 
 	let books = $state<Book[]>([]);
 	let year = $state(new Date().getFullYear());
-	// null : fermé ; { book: null } : création
+	// null: closed; { book: null }: creation
 	let editing = $state<{ book: Book | null } | null>(null);
 	let bookToDelete = $state<Book | null>(null);
 
-	// « Books Read » : les livres terminés dans l'année affichée
+	// "Books Read": books finished in the displayed year
 	const booksReadCount = $derived(
 		books.filter((book) => book.finishedOn?.startsWith(`${year}-`)).length
 	);

@@ -50,7 +50,7 @@ const gallery = (title: string) => screen.getByRole('heading', { name: title }).
 
 beforeEach(() => {
 	vi.stubGlobal('fetch', fetchStub);
-	// Seule la date est figée : les promesses et les timers restent réels
+	// Only the date is frozen: promises and timers stay real
 	vi.useFakeTimers({ toFake: ['Date'] });
 	vi.setSystemTime(new Date(2024, 5, 15, 12));
 });

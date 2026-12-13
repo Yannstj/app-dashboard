@@ -4,7 +4,7 @@
 	import { fetchWorkoutRoutine, saveWorkoutDay } from '#lib/api.ts';
 	import type { WeekDay, WorkoutDay } from '#lib/types.ts';
 
-	// Les classes sont écrites en entier : Tailwind ne détecte pas celles construites dynamiquement
+	// Classes are written out in full: Tailwind does not detect dynamically built ones
 	const DAYS: { day: WeekDay; title: string; cardClass: string }[] = [
 		{ day: 'monday', title: 'Monday', cardClass: 'bg-red-100' },
 		{ day: 'tuesday', title: 'Tuesday', cardClass: 'bg-orange-100' },
@@ -47,7 +47,7 @@
 			{@const { title, cardClass } = DAYS.find((candidate) => candidate.day === workoutDay.day)!}
 			<li class={['flex flex-col gap-2 rounded-xl p-4', cardClass]}>
 				<h3 class="font-semibold">{title}</h3>
-				<!-- Un champ texte suffit pour l'emoji : le sélecteur d'emojis du système l'alimente -->
+				<!-- A text field is enough for the emoji: the system emoji picker fills it -->
 				<input
 					value={workoutDay.emoji}
 					maxlength="16"

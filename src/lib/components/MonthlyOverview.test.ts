@@ -30,7 +30,7 @@ function stubBackend(overrides: Record<string, () => Response> = {}) {
 const requestsOf = (method: string) =>
 	fetchStub.mock.calls.filter(([, init]) => init?.method === method);
 
-// Le mois affiché dépend de la date du jour : on la fige sans toucher aux autres timers
+// The displayed month depends on today's date: freeze it without touching the other timers
 beforeEach(() => {
 	vi.useFakeTimers({ toFake: ['Date'] });
 	vi.setSystemTime(new Date(2026, 11, 15));

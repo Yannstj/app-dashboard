@@ -5,7 +5,7 @@
 
 	type Props = {
 		title: string;
-		// Les titres déjà vus de ce type
+		// Already watched titles of this type
 		items: Media[];
 		onadd: () => void;
 		onselect: (media: Media) => void;

@@ -1,4 +1,4 @@
-// 'tracker' : la grille des habitudes ; les autres : les routines (morning et evening alimentent aussi le Daily Check-In)
+// 'tracker': the habit grid; the others: routines (morning and evening also feed the Daily Check-In)
 export type HabitCategory =
 	'tracker' | 'morning' | 'afternoon' | 'evening' | 'self_care' | 'supplement';
 
@@ -50,12 +50,12 @@ export type MasterTodo = {
 	done: boolean;
 };
 
-// Les cases du Planner : du lundi au vendredi, puis le week-end regroupé
+// Planner slots: Monday to Friday, then the weekend grouped
 export type PlannerDay = 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'weekend';
 
 export type PlannerTask = MasterTodo & { day: PlannerDay };
 
-// Une phrase précédée d'un emoji, affichée en carte (temps forts du Planner, habitudes prioritaires)
+// A sentence preceded by an emoji, shown as a card (Planner highlights, priority habits)
 export type EmojiNote = {
 	id: string;
 	emoji: string;
@@ -157,9 +157,9 @@ export type BookDraft = {
 	author: string;
 	coverUrl: string;
 	genre: string;
-	// 0 : pas de note
+	// 0: no rating
 	rating: number;
-	// Jour de fin de lecture (AAAA-MM-JJ), null tant que le livre n'est pas lu
+	// Day reading finished (YYYY-MM-DD), null until the book is read
 	finishedOn: string | null;
 	review: string;
 };
@@ -168,17 +168,17 @@ export type Book = BookDraft & { id: string };
 
 export type MediaKind = 'tv' | 'movie';
 
-// watchlist : à voir un jour ; up_next : prochain ; watching : en cours ; watched : vu, avec sa critique
+// watchlist: to watch someday; up_next: next; watching: in progress; watched: seen, with its review
 export type WatchStatus = 'watchlist' | 'up_next' | 'watching' | 'watched';
 
 export type MediaDraft = {
 	title: string;
 	posterUrl: string;
 	genre: string;
-	// En demi-étoiles : 0 = pas de note, 10 = 5 étoiles
+	// In half-stars: 0 = no rating, 10 = 5 stars
 	rating: number;
 	status: WatchStatus;
-	// Jour où le titre a été vu (AAAA-MM-JJ), null sinon
+	// Day the title was watched (YYYY-MM-DD), null otherwise
 	watchedOn: string | null;
 	review: string;
 };
@@ -190,7 +190,7 @@ export type TripTag = 'family' | 'work';
 export type TripDraft = {
 	title: string;
 	imageUrl: string;
-	// Jours de début et de fin (AAAA-MM-JJ)
+	// Start and end days (YYYY-MM-DD)
 	startDate: string;
 	endDate: string;
 	tag: TripTag;

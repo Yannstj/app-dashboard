@@ -42,7 +42,7 @@
 		});
 	}
 
-	// Enregistrement au blur ; la valeur n'est mémorisée dans la ligne qu'après le succès
+	// Saved on blur; the value is stored in the row only after success
 	const edit = (item: PackingItem, field: 'label' | 'notes', value: string) => {
 		if (value === item[field]) return;
 		return run(async () => {

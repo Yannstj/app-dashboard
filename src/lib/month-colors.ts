@@ -1,4 +1,4 @@
-// Couleur d'en-tête de chaque mois (janvier en premier), reprise du modèle Notion
+// Header color of each month (January first), taken from the Notion template
 export const monthColors = [
 	'#C8A0A8',
 	'#E1C6B6',

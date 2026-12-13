@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # Sonar a besoin de l'historique complet pour détecter le code nouveau
+          # Sonar needs the full history to detect new code
           fetch-depth: 0
 
       - uses: actions/setup-node@v4
@@ -23,7 +23,7 @@ jobs:
       - run: npm run lint
       - run: npm run check
       - run: npm run build
-      # Génère aussi coverage/lcov.info, lu par Sonar
+      # Also generates coverage/lcov.info, read by Sonar
       - run: npm run test:coverage
 
       - uses: SonarSource/sonarqube-scan-action@v6

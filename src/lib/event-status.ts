@@ -1,6 +1,6 @@
 import type { EventStatus } from '#lib/types.ts';
 
-// Les classes sont écrites en entier : Tailwind ne détecte pas celles construites dynamiquement
+// Classes are written out in full: Tailwind does not detect dynamically built ones
 export const eventStatuses: { value: EventStatus; label: string; chipClass: string }[] = [
 	{ value: 'planned', label: 'Planned', chipClass: 'bg-blue-100 text-blue-700' },
 	{ value: 'in_progress', label: 'In progress', chipClass: 'bg-orange-100 text-amber-700' },

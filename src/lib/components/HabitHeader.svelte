@@ -28,11 +28,11 @@
 		event.preventDefault();
 		const trimmed = draft.trim();
 		editing = false;
-		// Rien à envoyer si le nom est vide ou inchangé
+		// Nothing to send if the name is empty or unchanged
 		if (trimmed && trimmed !== name) onrename(trimmed);
 	}
 
-	// Place le focus dans le champ dès son apparition
+	// Focuses the field as soon as it appears
 	function focusOnMount(node: HTMLInputElement) {
 		node.focus();
 		node.select();
@@ -69,8 +69,8 @@
 		<DropdownMenu.Portal>
 			<DropdownMenu.Content
 				sideOffset={4}
-				// Sans ça, Bits rend le focus au bouton à la fermeture : le champ de renommage perd le focus
-				// et son onblur annule l'édition aussitôt
+				// Without this, Bits returns focus to the button on close: the rename field loses focus
+				// and its onblur cancels the edit immediately
 				onCloseAutoFocus={(event) => event.preventDefault()}
 				class="z-10 min-w-36 rounded-md border border-slate-200 bg-white p-1 shadow-md"
 			>

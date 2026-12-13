@@ -5,7 +5,7 @@ import { todayIso } from '#lib/dates.ts';
 import DailyCheckIn from './DailyCheckIn.svelte';
 
 const fetchStub = vi.fn();
-// advanceTimers : user-event attend des délais internes que les faux timers bloqueraient sinon
+// advanceTimers: user-event waits on internal delays that fake timers would otherwise block
 const user = userEvent.setup({ advanceTimers: (ms) => vi.advanceTimersByTime(ms) });
 const respond = (status: number, body?: unknown) =>
 	new Response(body === undefined ? null : JSON.stringify(body), { status });

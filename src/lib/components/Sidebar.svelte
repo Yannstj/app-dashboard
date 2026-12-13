@@ -13,7 +13,7 @@
 	let { currentPath, sections = navigationSections }: Props = $props();
 
 	let collapsed = $state(false);
-	// Survol du bord gauche quand le menu est replié : il s'ouvre le temps du survol
+	// Hovering the left edge while the menu is collapsed: it opens for the duration of the hover
 	let peeking = $state(false);
 	const open = $derived(!collapsed || peeking);
 
@@ -58,7 +58,7 @@
 	></div>
 {/if}
 
-<!-- Le menu est posé par-dessus la page (fixed) : il ne la décale pas quand il s'ouvre -->
+<!-- The menu sits over the page (fixed): it does not shift the page when it opens -->
 <aside
 	onmouseleave={() => (peeking = false)}
 	class={[
@@ -76,7 +76,7 @@
 		<span class="block h-3 w-0.5 rounded-full bg-slate-300"></span>
 	</button>
 
-	<!-- overflow-hidden : le contenu garde sa largeur et se dévoile avec le conteneur, sans déborder pendant l'animation -->
+	<!-- overflow-hidden: the content keeps its width and is revealed with the container, without overflowing during the animation -->
 	<div class="h-full overflow-hidden">
 		<nav
 			aria-label="Main navigation"

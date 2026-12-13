@@ -6,9 +6,9 @@
 	import type { Goal, GoalDraft, GoalHorizon, GoalStatus } from '#lib/types.ts';
 
 	type Props = {
-		// null : création d'un nouvel objectif
+		// null: creating a new goal
 		goal: Goal | null;
-		// Horizon proposé par défaut à un nouvel objectif ; un objectif existant garde le sien
+		// Default horizon for a new goal; an existing goal keeps its own
 		horizon: GoalHorizon;
 		onsave: (draft: GoalDraft) => void;
 		ondelete: () => void;
@@ -17,7 +17,7 @@
 
 	let { goal, horizon, onsave, ondelete, onclose }: Props = $props();
 
-	// Le composant est recréé à chaque ouverture : les valeurs initiales sont voulues
+	// The component is recreated on each open: the initial values are intended
 	/* svelte-ignore state_referenced_locally */
 	let selectedHorizon = $state<GoalHorizon>(goal?.horizon ?? horizon);
 	/* svelte-ignore state_referenced_locally */

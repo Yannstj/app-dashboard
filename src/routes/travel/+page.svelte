@@ -12,11 +12,11 @@
 	import type { Trip, TripDraft } from '#lib/types.ts';
 
 	let trips = $state<Trip[]>([]);
-	// editing = null : dialog fermé ; editing.trip = null : création
+	// editing = null: dialog closed; editing.trip = null: creation
 	let editing = $state<{ trip: Trip | null } | null>(null);
 	let tripToDelete = $state<Trip | null>(null);
 
-	// Un voyage est un « recap » dès que sa date de fin est passée (jour local)
+	// A trip is a "recap" once its end date has passed (local day)
 	const today = todayIso();
 	const upcomingTrips = $derived(trips.filter((trip) => trip.endDate >= today));
 	const recapTrips = $derived(trips.filter((trip) => trip.endDate < today));

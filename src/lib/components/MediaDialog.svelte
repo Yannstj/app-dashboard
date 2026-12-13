@@ -6,9 +6,9 @@
 	import { watchStatuses } from '#lib/watch-status.ts';
 
 	type Props = {
-		// null : création d'un nouveau titre
+		// null: creating a new title
 		media: Media | null;
-		// Type et statut proposés à un nouveau titre ; un titre existant garde son type
+		// Type and status offered for a new title; an existing title keeps its type
 		kind: MediaKind;
 		status: WatchStatus;
 		onsave: (kind: MediaKind, draft: MediaDraft) => void;
@@ -18,7 +18,7 @@
 
 	let { media, kind, status, onsave, ondelete, onclose }: Props = $props();
 
-	// Le composant est recréé à chaque ouverture : les valeurs initiales sont voulues
+	// The component is recreated on each open: the initial values are intended
 	/* svelte-ignore state_referenced_locally */
 	let selectedKind = $state<MediaKind>(media?.kind ?? kind);
 	/* svelte-ignore state_referenced_locally */

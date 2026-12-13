@@ -1,2 +1,2 @@
-// Application 100 % côté navigateur : elle appelle l'API, aucun rendu serveur
+// 100% client-side application: it calls the API, no server rendering
 export const ssr = false;

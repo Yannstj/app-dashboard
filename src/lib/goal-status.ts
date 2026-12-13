@@ -1,6 +1,6 @@
 import type { GoalStatus } from '#lib/types.ts';
 
-// Les classes sont écrites en entier : Tailwind ne détecte pas celles construites dynamiquement
+// Classes are written out in full: Tailwind does not detect dynamically built ones
 export const goalStatuses: { value: GoalStatus; label: string; chipClass: string }[] = [
 	{ value: 'not_started', label: 'Not Started', chipClass: 'bg-red-100 text-red-700' },
 	{ value: 'getting_started', label: 'Getting Started', chipClass: 'bg-pink-100 text-pink-700' },

@@ -7,7 +7,7 @@
 		title: string;
 		description?: string;
 		onsubmit: (submitEvent: SubmitEvent) => void;
-		// Absent à la création : le bouton Supprimer n'est pas affiché
+		// Absent on creation: the Delete button is not shown
 		ondelete?: () => void;
 		onclose: () => void;
 		children: Snippet;

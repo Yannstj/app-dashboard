@@ -6,7 +6,7 @@
 	import FormDialog from './FormDialog.svelte';
 
 	type Props = {
-		// null : création d'un nouveau voyage
+		// null: creating a new trip
 		trip: Trip | null;
 		onsave: (draft: TripDraft) => void;
 		ondelete: () => void;
@@ -15,7 +15,7 @@
 
 	let { trip, onsave, ondelete, onclose }: Props = $props();
 
-	// Le composant est recréé à chaque ouverture : les valeurs initiales sont voulues
+	// The component is recreated on each open: the initial values are intended
 	/* svelte-ignore state_referenced_locally */
 	let title = $state(trip?.title ?? '');
 	/* svelte-ignore state_referenced_locally */

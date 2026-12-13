@@ -53,12 +53,12 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 	const response = await fetch(`${API_URL}${path}`, init);
 
 	if (!response.ok) {
-		// Le backend renvoie un ProblemDetail ({ detail }) pour les erreurs métier
+		// The backend returns a ProblemDetail ({ detail }) for business errors
 		const problem = await response.json().catch(() => null);
 		throw new ApiError(response.status, problem?.detail ?? `Error ${response.status}`);
 	}
 
-	// Les réponses 204 n'ont pas de corps
+	// 204 responses have no body
 	const body = await response.text();
 	return (body ? JSON.parse(body) : undefined) as T;
 }

@@ -32,7 +32,7 @@
 	const runner = createRunner();
 	const run = runner.run;
 
-	// Se relance à chaque changement de semaine ; annule la requête précédente
+	// Re-runs on every week change; cancels the previous request
 	$effect(() => {
 		const controller = new AbortController();
 		fetchWeek(weekStart, controller.signal).then(

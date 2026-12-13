@@ -14,7 +14,7 @@ import SparkleIcon from 'phosphor-svelte/lib/SparkleIcon';
 export type NavigationItem = {
 	label: string;
 	icon: typeof PaperclipIcon;
-	// Sans href, la page n'existe pas encore : l'entrée est affichée grisée
+	// Without href the page does not exist yet: the entry is shown greyed out
 	href?: string;
 };
 

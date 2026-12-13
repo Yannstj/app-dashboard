@@ -17,11 +17,11 @@
 
 	const timeZone = getLocalTimeZone();
 
-	// Mois affiché : Bits UI le pilote via ce "placeholder" (n'importe quel jour du mois visible)
+	// Displayed month: Bits UI drives it through this "placeholder" (any day of the visible month)
 	let placeholder = $state<DateValue>(today(timeZone));
 	let events = $state<CalendarEvent[]>([]);
 	let error = $state<string | null>(null);
-	// Incrémenté après chaque écriture pour recharger le mois par l'effet ci-dessous
+	// Incremented after each write to reload the month via the effect below
 	let reloads = $state(0);
 	let dialog = $state<{ date: DateValue; event: CalendarEvent | null } | null>(null);
 
@@ -36,7 +36,7 @@
 		}
 	}
 
-	// Se relance à chaque changement de mois ou écriture ; annule la requête précédente
+	// Re-runs on every month change or write; cancels the previous request
 	$effect(() => {
 		void reloads;
 		const controller = new AbortController();
@@ -143,7 +143,7 @@
 										month={visibleMonth.value}
 										class="relative h-28 border-r border-b border-slate-100 p-0 align-top"
 									>
-										<!-- La case entière est cliquable ; les pastilles d'événements passent au-dessus -->
+										<!-- The whole cell is clickable; event badges sit on top -->
 										<Calendar.Day
 											onclick={() => (dialog = { date, event: null })}
 											class="group absolute inset-0 cursor-pointer p-2 text-left text-sm hover:bg-slate-50"

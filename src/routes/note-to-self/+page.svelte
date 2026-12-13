@@ -5,7 +5,7 @@
 	import { fetchNoteToSelf, saveNoteToSelf } from '#lib/api.ts';
 	import PageBanner from '#lib/components/PageBanner.svelte';
 
-	// null tant que la note n'est pas chargée : empêche d'écraser la note existante par un texte vide
+	// null until the note is loaded: prevents overwriting the existing note with empty text
 	let content = $state<string | null>(null);
 	let error = $state<string | null>(null);
 

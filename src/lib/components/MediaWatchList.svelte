@@ -6,11 +6,11 @@
 	type Props = {
 		title: string;
 		addLabel: string;
-		// Les titres à voir de ce type
+		// Titles to watch of this type
 		items: Media[];
 		onadd: () => void;
 		onselect: (media: Media) => void;
-		// Cocher un titre le passe en « vu » : il rejoint les critiques
+		// Checking a title marks it as watched: it joins the reviews
 		onwatched: (media: Media) => void;
 	};
 

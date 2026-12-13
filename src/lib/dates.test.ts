@@ -48,7 +48,7 @@ describe('daysInMonth', () => {
 
 describe('current date', () => {
 	it('uses the local day, without UTC shift', () => {
-		// 23h30 heure locale le 31 décembre : toISOString() donnerait potentiellement le lendemain
+		// 11:30 pm local time on December 31: toISOString() could give the next day
 		vi.useFakeTimers();
 		vi.setSystemTime(new Date(2026, 11, 31, 23, 30));
 
@@ -60,7 +60,7 @@ describe('current date', () => {
 describe('English labels', () => {
 	it('names the month and the weekday', () => {
 		expect(monthLabel({ year: 2026, month: 3 })).toBe('March 2026');
-		// Le 1er janvier 2026 est un jeudi
+		// January 1, 2026 is a Thursday
 		expect(weekdayLabel({ year: 2026, month: 1 }, 1)).toMatch(/^Thu/);
 	});
 });

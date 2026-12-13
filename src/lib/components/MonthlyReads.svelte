@@ -13,7 +13,7 @@
 		name: new Date(2000, index).toLocaleDateString('en-US', { month: 'long' })
 	}));
 
-	// finishedOn est au format AAAA-MM-JJ
+	// finishedOn is in YYYY-MM-DD format
 	const finishedIn = (month: number) =>
 		books.filter((book) =>
 			book.finishedOn?.startsWith(`${year}-${String(month).padStart(2, '0')}`)

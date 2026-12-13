@@ -13,7 +13,7 @@ const habits = [
 	{ id: 'b', name: 'Lecture', position: 2, category: 'tracker' }
 ];
 
-// Simule le backend : chaque route renvoie une réponse prévue, les écritures renvoient 204
+// Simulates the backend: each route returns a canned response, writes return 204
 function stubBackend(overrides: Record<string, () => Response> = {}) {
 	fetchStub.mockImplementation(async (url: string, init?: RequestInit) => {
 		const route = `${init?.method ?? 'GET'} ${new URL(url).pathname}`;

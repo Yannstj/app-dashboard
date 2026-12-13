@@ -15,7 +15,7 @@ export default defineConfig({
 			},
 			adapter: adapter({ fallback: 'index.html' })
 		}),
-		// Fait résoudre Svelte côté navigateur (et non serveur) pendant les tests de composants
+		// Makes Svelte resolve to the browser build (not the server one) during component tests
 		svelteTesting()
 	],
 	test: {
@@ -26,7 +26,7 @@ export default defineConfig({
 		coverage: {
 			provider: 'v8',
 			include: ['src/lib/**', 'src/routes/**'],
-			// lcov est le format lu par Sonar
+			// lcov is the format read by Sonar
 			reporter: ['text', 'lcov']
 		}
 	}

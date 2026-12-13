@@ -6,7 +6,7 @@
 
 	type Props = {
 		dateLabel: string;
-		// null : création d'un nouvel événement
+		// null: creating a new event
 		event: CalendarEvent | null;
 		onsave: (draft: CalendarEventDraft) => void;
 		ondelete: () => void;
@@ -15,7 +15,7 @@
 
 	let { dateLabel, event, onsave, ondelete, onclose }: Props = $props();
 
-	// Le composant est recréé à chaque ouverture : les valeurs initiales sont voulues
+	// The component is recreated on each open: the initial values are intended
 	/* svelte-ignore state_referenced_locally */
 	let title = $state(event?.title ?? '');
 	/* svelte-ignore state_referenced_locally */

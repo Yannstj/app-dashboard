@@ -6,7 +6,7 @@
 	import { createMealIdea, deleteMealIdea, fetchMealIdeas, renameMealIdea } from '#lib/api.ts';
 	import type { MealIdea, MealType } from '#lib/types.ts';
 
-	// Les classes sont écrites en entier : Tailwind ne détecte pas celles construites dynamiquement
+	// Classes are written out in full: Tailwind does not detect dynamically built ones
 	const MEALS: { type: MealType; title: string; addLabel: string; headingClass: string }[] = [
 		{
 			type: 'breakfast',

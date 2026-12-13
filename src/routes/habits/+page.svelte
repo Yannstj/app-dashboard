@@ -39,8 +39,8 @@
 	const days = $derived(Array.from({ length: daysInMonth(month) }, (_, index) => index + 1));
 
 	const entryKey = (habitId: string, date: string) => `${habitId}|${date}`;
-	// Se relance à chaque changement de mois ; annule la requête précédente
-	// pour qu'une réponse lente n'écrase pas celle du mois affiché
+	// Re-runs on every month change; cancels the previous request
+	// so a slow response does not overwrite the one for the displayed month
 	$effect(() => {
 		const controller = new AbortController();
 		const requested = month;

@@ -4,7 +4,7 @@
 	import type { Book, BookDraft } from '#lib/types.ts';
 
 	type Props = {
-		// null : création d'un nouveau livre
+		// null: creating a new book
 		book: Book | null;
 		onsave: (draft: BookDraft) => void;
 		ondelete: () => void;
@@ -13,7 +13,7 @@
 
 	let { book, onsave, ondelete, onclose }: Props = $props();
 
-	// Le composant est recréé à chaque ouverture : les valeurs initiales sont voulues
+	// The component is recreated on each open: the initial values are intended
 	/* svelte-ignore state_referenced_locally */
 	let title = $state(book?.title ?? '');
 	/* svelte-ignore state_referenced_locally */

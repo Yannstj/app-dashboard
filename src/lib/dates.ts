@@ -1,7 +1,7 @@
 import type { YearMonth } from '#lib/types.ts';
 
-// Toutes ces fonctions travaillent en heure locale : on n'utilise jamais toISOString(),
-// qui convertit en UTC et peut décaler le jour autour de minuit.
+// All these functions work in local time: never use toISOString(),
+// which converts to UTC and can shift the day around midnight.
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
@@ -43,7 +43,7 @@ export function weekdayLabel({ year, month }: YearMonth, day: number): string {
 	return new Date(year, month - 1, day).toLocaleDateString('en-US', { weekday: 'short' });
 }
 
-// Une semaine du Planner est identifiée par son lundi, au format AAAA-MM-JJ
+// A Planner week is identified by its Monday, in YYYY-MM-DD format
 export function mondayOf(date: Date = new Date()): string {
 	const sinceMonday = (date.getDay() + 6) % 7;
 	const monday = new Date(date.getFullYear(), date.getMonth(), date.getDate() - sinceMonday);
@@ -64,7 +64,7 @@ export function weekLabel(weekStart: string): string {
 	return `${format(monday)} – ${format(sunday)}`;
 }
 
-// « 8 mai 2024 » à partir d'un jour AAAA-MM-JJ, sans passer par Date.parse (qui lirait en UTC)
+// "8 mai 2024" from a YYYY-MM-DD day, without Date.parse (which would read as UTC)
 export function dayLabel(isoDay: string): string {
 	const [year, month, day] = isoDay.split('-').map(Number);
 	return new Date(year, month - 1, day).toLocaleDateString('en-US', {

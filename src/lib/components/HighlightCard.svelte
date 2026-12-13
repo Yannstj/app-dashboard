@@ -14,7 +14,7 @@
 <div
 	class="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-4 shadow-sm"
 >
-	<!-- Un champ texte suffit pour l'emoji : le sélecteur d'emojis du système l'alimente -->
+	<!-- A text field is enough for the emoji: the system emoji picker fills it -->
 	<input
 		value={highlight.emoji}
 		maxlength="16"
