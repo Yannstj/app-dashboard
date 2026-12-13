@@ -16,17 +16,17 @@ Home (check-in + calendar), Habits, Routines, Planner, Journal, Note to Self, Go
 ## Prerequisites
 
 - Node 24
-- The API running (see the repository-dashboard README), on http://localhost:8080 by default
+- The API running (see the repository-dashboard README), on http://localhost:18080 by default
 
 ## Configuration
 
 Create a `.env` file at the root (ignored by git):
 
 ```properties
-VITE_API_URL=http://localhost:8080
+VITE_API_URL=http://localhost:18080
 
 # Keycloak (public values, no secret)
-VITE_OIDC_AUTHORITY=http://localhost:8081/realms/dashboard
+VITE_OIDC_AUTHORITY=http://localhost:18081/realms/dashboard
 VITE_OIDC_CLIENT_ID=dashboard-front
 
 # Optional: playlist id (end of the Spotify playlist URL). Missing = "not configured" card.
@@ -45,7 +45,7 @@ Keycloak, OIDC Authorization Code + PKCE (public client `dashboard-front`, redir
 2. Tokens are kept in memory only (never in localStorage/sessionStorage) and renewed with the refresh token, so a page reload does a quick round trip to Keycloak.
 3. Every API call sends `Authorization: Bearer <token>`; a 401 restarts the sign-in once. The CSP (built `index.html`, configured in `vite.config.ts`) only allows the API, Keycloak and the Spotify embed.
 
-The front end origin (http://localhost:5173 in dev) must be listed in the API's `CORS_ALLOWED_ORIGINS`.
+The front end origin (http://localhost:15173 for the compose build, http://localhost:5173 in dev) must be listed in the API's `CORS_ALLOWED_ORIGINS`.
 
 ## Run
 
