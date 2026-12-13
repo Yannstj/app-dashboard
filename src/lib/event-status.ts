@@ -1,4 +1,4 @@
-import type { EventStatus } from './types';
+import type { EventStatus } from '#lib/types.ts';
 
 // Les classes sont écrites en entier : Tailwind ne détecte pas celles construites dynamiquement
 export const eventStatuses: { value: EventStatus; label: string; chipClass: string }[] = [

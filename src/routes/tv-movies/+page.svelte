@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { createRunner } from '#lib/errors.svelte.ts';
 	import { onMount } from 'svelte';
 	import { createMedia, deleteMedia, fetchMedia, updateMedia } from '#lib/api.ts';
 	import ConfirmDeleteDialog from '#lib/components/ConfirmDeleteDialog.svelte';
@@ -15,23 +16,14 @@
 	let media = $state<Media[]>([]);
 	let editing = $state<Editing | null>(null);
 	let mediaToDelete = $state<Media | null>(null);
-	let error = $state<string | null>(null);
 
 	const reviewed = (kind: MediaKind) =>
 		media.filter((item) => item.kind === kind && item.status === 'watched');
 	const toWatch = (kind: MediaKind) =>
 		media.filter((item) => item.kind === kind && item.status === 'watchlist');
 
-	const messageOf = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
-
-	async function run(action: () => Promise<void>) {
-		try {
-			await action();
-			error = null;
-		} catch (cause) {
-			error = messageOf(cause);
-		}
-	}
+	const runner = createRunner();
+	const run = runner.run;
 
 	onMount(() =>
 		run(async () => {
@@ -113,8 +105,8 @@
 	</div>
 </div>
 
-{#if error}
-	<p role="alert" class="mx-6 mt-4 text-sm text-red-700">{error}</p>
+{#if runner.error}
+	<p role="alert" class="mx-6 mt-4 text-sm text-red-700">{runner.error}</p>
 {/if}
 <div class="h-8"></div>
 

@@ -1,4 +1,4 @@
-import type { GoalStatus } from './types';
+import type { GoalStatus } from '#lib/types.ts';
 
 // Les classes sont écrites en entier : Tailwind ne détecte pas celles construites dynamiquement
 export const goalStatuses: { value: GoalStatus; label: string; chipClass: string }[] = [

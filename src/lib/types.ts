@@ -9,7 +9,7 @@ export type Habit = {
 	category: HabitCategory;
 };
 
-export type DailyCheckIn = {
+export type DailyCheckInData = {
 	gratitude: string;
 	affirmation: string;
 	breakfast: string;

@@ -62,6 +62,37 @@ describe('page Note to Self', () => {
 		expect(savedBodies()).toHaveLength(0);
 	});
 
+	it('enregistre ce qui est en attente quand on quitte la page', async () => {
+		stubBackend();
+		const typist = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+		const { unmount } = render(Page);
+
+		await typist.type(await screen.findByLabelText('Note to self'), ' vite');
+		unmount();
+
+		await waitFor(() => expect(savedBodies()).toEqual([{ content: 'Pour ma famille vite' }]));
+	});
+
+	it('réessaie au blur après un échec de sauvegarde', async () => {
+		stubBackend();
+		const typist = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+		render(Page);
+		const note = await screen.findByLabelText('Note to self');
+
+		fetchStub.mockImplementation(async (_url: string, init?: RequestInit) =>
+			init?.method === 'PUT' ? respond(500, { detail: 'Base indisponible' }) : respond(200, {})
+		);
+		await typist.type(note, '!');
+		await vi.advanceTimersByTimeAsync(1000);
+		expect(await screen.findByText('Erreur de sauvegarde')).toBeInTheDocument();
+
+		stubBackend();
+		await typist.tab();
+
+		await waitFor(() => expect(savedBodies().at(-1)).toEqual({ content: 'Pour ma famille!' }));
+		expect(await screen.findByText('Sauvegardé')).toBeInTheDocument();
+	});
+
 	it('affiche l’erreur quand le chargement échoue, sans proposer d’écrire', async () => {
 		fetchStub.mockResolvedValue(respond(500, { detail: 'Base indisponible' }));
 		render(Page);

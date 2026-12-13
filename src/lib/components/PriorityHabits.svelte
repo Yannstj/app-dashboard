@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { createRunner } from '#lib/errors.svelte.ts';
 	import { onMount } from 'svelte';
 	import PlusIcon from 'phosphor-svelte/lib/PlusIcon';
 	import {
@@ -13,18 +14,9 @@
 	const DEFAULT_EMOJI = '✨';
 
 	let habits = $state<PriorityHabit[]>([]);
-	let error = $state<string | null>(null);
 
-	const messageOf = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
-
-	async function run(action: () => Promise<void>) {
-		try {
-			await action();
-			error = null;
-		} catch (cause) {
-			error = messageOf(cause);
-		}
-	}
+	const runner = createRunner();
+	const run = runner.run;
 
 	onMount(() =>
 		run(async () => {
@@ -69,7 +61,7 @@
 		<PlusIcon class="size-4" />
 		New Habit
 	</button>
-	{#if error}
-		<p role="alert" class="mt-2 text-xs text-red-700">{error}</p>
+	{#if runner.error}
+		<p role="alert" class="mt-2 text-xs text-red-700">{runner.error}</p>
 	{/if}
 </section>

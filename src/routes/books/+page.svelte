@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { createRunner } from '#lib/errors.svelte.ts';
 	import { onMount } from 'svelte';
 	import CaretLeftIcon from 'phosphor-svelte/lib/CaretLeftIcon';
 	import CaretRightIcon from 'phosphor-svelte/lib/CaretRightIcon';
@@ -17,23 +18,14 @@
 	// null : fermé ; { book: null } : création
 	let editing = $state<{ book: Book | null } | null>(null);
 	let bookToDelete = $state<Book | null>(null);
-	let error = $state<string | null>(null);
 
 	// « Books Read » : les livres terminés dans l'année affichée
 	const booksReadCount = $derived(
 		books.filter((book) => book.finishedOn?.startsWith(`${year}-`)).length
 	);
 
-	const messageOf = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
-
-	async function run(action: () => Promise<void>) {
-		try {
-			await action();
-			error = null;
-		} catch (cause) {
-			error = messageOf(cause);
-		}
-	}
+	const runner = createRunner();
+	const run = runner.run;
 
 	onMount(() =>
 		run(async () => {
@@ -97,8 +89,8 @@
 	/>
 </div>
 
-{#if error}
-	<p role="alert" class="mx-6 mt-4 text-sm text-red-700">{error}</p>
+{#if runner.error}
+	<p role="alert" class="mx-6 mt-4 text-sm text-red-700">{runner.error}</p>
 {/if}
 <div class="h-8"></div>
 

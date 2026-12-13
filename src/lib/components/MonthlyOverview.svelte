@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { messageOf } from '#lib/errors.svelte.ts';
 	import { Calendar } from 'bits-ui';
 	import { getLocalTimeZone, today, type DateValue } from '@internationalized/date';
 	import CaretLeftIcon from 'phosphor-svelte/lib/CaretLeftIcon';
@@ -20,23 +21,24 @@
 	let placeholder = $state<DateValue>(today(timeZone));
 	let events = $state<CalendarEvent[]>([]);
 	let error = $state<string | null>(null);
+	// Incrémenté après chaque écriture pour recharger le mois par l'effet ci-dessous
+	let reloads = $state(0);
 	let dialog = $state<{ date: DateValue; event: CalendarEvent | null } | null>(null);
 
 	const month = $derived({ year: placeholder.year, month: placeholder.month });
 	const eventsByDate = $derived(Map.groupBy(events, (event) => event.date));
-	const messageOf = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
-
-	async function load(signal?: AbortSignal) {
+	async function load(signal: AbortSignal) {
 		try {
 			events = await fetchEvents(calendar, month, signal);
 			error = null;
 		} catch (cause) {
-			if (!signal?.aborted) error = messageOf(cause);
+			if (!signal.aborted) error = messageOf(cause);
 		}
 	}
 
-	// Se relance à chaque changement de mois ; annule la requête précédente
+	// Se relance à chaque changement de mois ou écriture ; annule la requête précédente
 	$effect(() => {
+		void reloads;
 		const controller = new AbortController();
 		load(controller.signal);
 		return () => controller.abort();
@@ -50,7 +52,7 @@
 			error = messageOf(cause);
 			return;
 		}
-		await load();
+		reloads++;
 	}
 
 	const save = (draft: CalendarEventDraft) => {

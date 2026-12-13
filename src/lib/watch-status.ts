@@ -1,4 +1,4 @@
-import type { WatchStatus } from './types';
+import type { WatchStatus } from '#lib/types.ts';
 
 export const watchStatuses: { value: WatchStatus; label: string }[] = [
 	{ value: 'watchlist', label: 'Watch List' },

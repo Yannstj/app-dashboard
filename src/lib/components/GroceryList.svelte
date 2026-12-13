@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { createRunner } from '#lib/errors.svelte.ts';
 	import { onMount } from 'svelte';
 	import {
 		createGroceryItem,
@@ -26,18 +27,9 @@
 	];
 
 	let items = $state<GroceryItem[]>([]);
-	let error = $state<string | null>(null);
 
-	const messageOf = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
-
-	async function run(action: () => Promise<void>) {
-		try {
-			await action();
-			error = null;
-		} catch (cause) {
-			error = messageOf(cause);
-		}
-	}
+	const runner = createRunner();
+	const run = runner.run;
 
 	onMount(() =>
 		run(async () => {
@@ -52,12 +44,13 @@
 		});
 
 	async function toggle(item: GroceryItem, done: boolean) {
+		const wasDone = item.done;
 		item.done = done;
 		await run(async () => {
 			try {
 				await updateGroceryItem(item.id, item.label, done);
 			} catch (cause) {
-				item.done = !done;
+				item.done = wasDone;
 				throw cause;
 			}
 		});
@@ -96,7 +89,7 @@
 		{/each}
 	</div>
 
-	{#if error}
-		<p role="alert" class="mt-2 text-xs text-red-700">{error}</p>
+	{#if runner.error}
+		<p role="alert" class="mt-2 text-xs text-red-700">{runner.error}</p>
 	{/if}
 </section>

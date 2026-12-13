@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { createRunner } from '#lib/errors.svelte.ts';
 	import { onMount } from 'svelte';
 	import {
 		createMasterTodo,
@@ -10,18 +11,9 @@
 	import TaskList from './TaskList.svelte';
 
 	let todos = $state<MasterTodo[]>([]);
-	let error = $state<string | null>(null);
 
-	const messageOf = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
-
-	async function run(action: () => Promise<void>) {
-		try {
-			await action();
-			error = null;
-		} catch (cause) {
-			error = messageOf(cause);
-		}
-	}
+	const runner = createRunner();
+	const run = runner.run;
 
 	onMount(() =>
 		run(async () => {
@@ -36,12 +28,13 @@
 		});
 
 	async function toggle(todo: MasterTodo, done: boolean) {
+		const wasDone = todo.done;
 		todo.done = done;
 		await run(async () => {
 			try {
 				await updateMasterTodo(todo.id, todo.label, done);
 			} catch (cause) {
-				todo.done = !done;
+				todo.done = wasDone;
 				throw cause;
 			}
 		});
@@ -65,7 +58,7 @@
 <section>
 	<h2 class="mb-4 rounded bg-slate-100 px-2 py-1 text-3xl font-bold">Master To Do List :</h2>
 	<TaskList tasks={todos} onadd={add} ontoggle={toggle} onrename={rename} onremove={remove} />
-	{#if error}
-		<p role="alert" class="mt-2 text-xs text-red-700">{error}</p>
+	{#if runner.error}
+		<p role="alert" class="mt-2 text-xs text-red-700">{runner.error}</p>
 	{/if}
 </section>

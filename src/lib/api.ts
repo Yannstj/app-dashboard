@@ -1,11 +1,11 @@
-import { toMonthParam } from './dates';
+import { toMonthParam } from '#lib/dates.ts';
 import type {
 	Book,
 	BookDraft,
 	CalendarEvent,
 	CalendarEventDraft,
 	CalendarKind,
-	DailyCheckIn,
+	DailyCheckInData,
 	Goal,
 	GoalDraft,
 	Habit,
@@ -32,7 +32,7 @@ import type {
 	WeekPlan,
 	WorkoutDay,
 	YearMonth
-} from './types';
+} from '#lib/types.ts';
 
 const API_URL: string = import.meta.env.VITE_API_URL;
 
@@ -54,7 +54,9 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 		throw new ApiError(response.status, problem?.detail ?? `Erreur ${response.status}`);
 	}
 
-	return response.status === 204 ? (undefined as T) : response.json();
+	// Les réponses 204 n'ont pas de corps
+	const body = await response.text();
+	return (body ? JSON.parse(body) : undefined) as T;
 }
 
 const jsonBody = (payload: unknown): RequestInit => ({
@@ -94,11 +96,11 @@ export function setEntry(habitId: string, date: string, done: boolean): Promise<
 	return request(`/habits/${habitId}/entries/${date}`, { method: 'PUT', ...jsonBody({ done }) });
 }
 
-export function fetchCheckIn(date: string, signal?: AbortSignal): Promise<DailyCheckIn> {
+export function fetchCheckIn(date: string, signal?: AbortSignal): Promise<DailyCheckInData> {
 	return request(`/check-ins/${date}`, { signal });
 }
 
-export function saveCheckIn(date: string, checkIn: DailyCheckIn): Promise<void> {
+export function saveCheckIn(date: string, checkIn: DailyCheckInData): Promise<void> {
 	return request(`/check-ins/${date}`, { method: 'PUT', ...jsonBody(checkIn) });
 }
 

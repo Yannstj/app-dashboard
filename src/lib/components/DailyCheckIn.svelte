@@ -2,13 +2,13 @@
 	import { onMount } from 'svelte';
 	import ChatCircleIcon from 'phosphor-svelte/lib/ChatCircleIcon';
 	import FireIcon from 'phosphor-svelte/lib/FireIcon';
+	import { createAutosave } from '#lib/autosave.svelte.ts';
 	import { fetchCheckIn, saveCheckIn } from '#lib/api.ts';
 	import avatar from '#lib/assets/avatar.jpg';
 	import { todayIso } from '#lib/dates.ts';
-	import type { DailyCheckIn } from '#lib/types.ts';
+	import type { DailyCheckInData } from '#lib/types.ts';
 	import RoutineChecklist from './RoutineChecklist.svelte';
 
-	const SAVE_DELAY_MS = 1000;
 	const today = todayIso();
 	const mealRows = [
 		['breakfast', 'Breakfast'],
@@ -17,42 +17,21 @@
 		['snacks', 'Snacks']
 	] as const;
 
-	let checkIn = $state<DailyCheckIn | null>(null);
-	let status = $state<'loading' | 'idle' | 'saving' | 'saved' | 'error'>('loading');
-	// Dernier contenu envoyé : évite de sauvegarder deux fois la même chose
-	let savedSnapshot = '';
+	let checkIn = $state<DailyCheckInData | null>(null);
+	let loadFailed = $state(false);
+
+	const autosave = createAutosave(
+		() => (checkIn ? JSON.stringify(checkIn) : null),
+		() => saveCheckIn(today, checkIn!)
+	);
 
 	onMount(async () => {
 		try {
 			checkIn = await fetchCheckIn(today);
-			savedSnapshot = JSON.stringify(checkIn);
-			status = 'idle';
+			autosave.markLoaded();
 		} catch {
-			status = 'error';
+			loadFailed = true;
 		}
-	});
-
-	async function save() {
-		const snapshot = JSON.stringify(checkIn);
-		if (!checkIn || snapshot === savedSnapshot) return;
-
-		const previous = savedSnapshot;
-		savedSnapshot = snapshot;
-		status = 'saving';
-		try {
-			await saveCheckIn(today, checkIn);
-			status = 'saved';
-		} catch {
-			savedSnapshot = previous;
-			status = 'error';
-		}
-	}
-
-	// Lire tout le contenu relance l'effet à chaque frappe : on ne sauvegarde qu'après un temps de pause
-	$effect(() => {
-		JSON.stringify(checkIn);
-		const timer = setTimeout(save, SAVE_DELAY_MS);
-		return () => clearTimeout(timer);
 	});
 
 	const fieldClass = 'w-full resize-none bg-transparent text-sm outline-none';
@@ -62,10 +41,9 @@
 	<div class="flex items-center justify-between border-b border-slate-200 bg-slate-100 px-4 py-3">
 		<h2 class="text-lg font-bold">Daily Check-In</h2>
 		<span aria-live="polite" class="text-xs text-slate-400">
-			{#if status === 'loading'}Chargement…
-			{:else if status === 'saving'}Sauvegarde…
-			{:else if status === 'saved'}<span class="text-emerald-600">✓ Sauvegardé</span>
-			{:else if status === 'error'}<span class="text-red-700">Erreur de sauvegarde</span>
+			{#if loadFailed}<span class="text-red-700">Erreur de chargement</span>
+			{:else if !checkIn}Chargement…
+			{:else}{autosave.label}
 			{/if}
 		</span>
 	</div>
@@ -81,7 +59,7 @@
 						<FireIcon class="mt-0.5 size-4 shrink-0 text-orange-500" />
 						<textarea
 							bind:value={checkIn.gratitude}
-							onblur={save}
+							onblur={autosave.save}
 							placeholder="Écrivez quelque chose..."
 							rows="2"
 							class={fieldClass}></textarea>
@@ -93,7 +71,7 @@
 						<ChatCircleIcon class="mt-0.5 size-4 shrink-0 text-slate-400" />
 						<textarea
 							bind:value={checkIn.affirmation}
-							onblur={save}
+							onblur={autosave.save}
 							placeholder="Écrivez quelque chose..."
 							rows="2"
 							class={fieldClass}></textarea>
@@ -121,7 +99,7 @@
 								<td class="px-3 py-1">
 									<input
 										bind:value={checkIn[field]}
-										onblur={save}
+										onblur={autosave.save}
 										aria-label={label}
 										class={fieldClass}
 									/>

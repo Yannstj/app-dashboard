@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { messageOf } from '#lib/errors.svelte.ts';
 	import { onMount } from 'svelte';
 	import { fetchWorkoutRoutine, saveWorkoutDay } from '#lib/api.ts';
 	import type { WeekDay, WorkoutDay } from '#lib/types.ts';
@@ -16,8 +17,6 @@
 
 	let workoutDays = $state<WorkoutDay[]>([]);
 	let error = $state<string | null>(null);
-
-	const messageOf = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
 
 	onMount(async () => {
 		try {

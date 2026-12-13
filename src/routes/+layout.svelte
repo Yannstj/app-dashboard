@@ -13,4 +13,7 @@
 </svelte:head>
 
 <Sidebar currentPath={page.url.pathname} />
-{@render children()}
+<!-- Recrée la page quand l'adresse change, même sur une route dynamique (journal/[id] vers un autre id) -->
+{#key page.url.pathname}
+	{@render children()}
+{/key}

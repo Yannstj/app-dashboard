@@ -1,4 +1,4 @@
-import type { YearMonth } from './types';
+import type { YearMonth } from '#lib/types.ts';
 
 // Toutes ces fonctions travaillent en heure locale : on n'utilise jamais toISOString(),
 // qui convertit en UTC et peut décaler le jour autour de minuit.

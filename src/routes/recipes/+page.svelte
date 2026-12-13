@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { messageOf } from '#lib/errors.svelte.ts';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
@@ -12,8 +13,6 @@
 
 	let recipes = $state<RecipeSummary[]>([]);
 	let error = $state<string | null>(null);
-
-	const messageOf = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
 
 	onMount(async () => {
 		try {

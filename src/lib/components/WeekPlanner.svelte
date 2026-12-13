@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { createRunner, messageOf } from '#lib/errors.svelte.ts';
 	import SparkleIcon from 'phosphor-svelte/lib/SparkleIcon';
 	import {
 		addHighlight,
@@ -27,18 +28,9 @@
 
 	let tasks = $state<PlannerTask[]>([]);
 	let highlights = $state<PlannerHighlight[]>([]);
-	let error = $state<string | null>(null);
 
-	const messageOf = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
-
-	async function run(action: () => Promise<void>) {
-		try {
-			await action();
-			error = null;
-		} catch (cause) {
-			error = messageOf(cause);
-		}
-	}
+	const runner = createRunner();
+	const run = runner.run;
 
 	// Se relance à chaque changement de semaine ; annule la requête précédente
 	$effect(() => {
@@ -47,10 +39,10 @@
 			(plan) => {
 				tasks = plan.tasks;
 				highlights = plan.highlights;
-				error = null;
+				runner.error = null;
 			},
 			(cause) => {
-				if (!controller.signal.aborted) error = messageOf(cause);
+				if (!controller.signal.aborted) runner.error = messageOf(cause);
 			}
 		);
 		return () => controller.abort();
@@ -63,12 +55,13 @@
 		});
 
 	async function toggleTask(task: MasterTodo, done: boolean) {
+		const wasDone = task.done;
 		task.done = done;
 		await run(async () => {
 			try {
 				await updateTask(task.id, task.label, done);
 			} catch (cause) {
-				task.done = !done;
+				task.done = wasDone;
 				throw cause;
 			}
 		});
@@ -140,6 +133,6 @@
 	{/each}
 </div>
 
-{#if error}
-	<p role="alert" class="mt-4 text-sm text-red-700">{error}</p>
+{#if runner.error}
+	<p role="alert" class="mt-4 text-sm text-red-700">{runner.error}</p>
 {/if}

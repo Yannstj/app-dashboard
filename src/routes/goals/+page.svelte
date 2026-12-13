@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { goalHorizonLabel } from '#lib/goal-horizon.ts';
+	import { createRunner } from '#lib/errors.svelte.ts';
 	import { onMount } from 'svelte';
 	import { createGoal, deleteGoal, fetchGoals, updateGoal } from '#lib/api.ts';
 	import ConfirmDeleteDialog from '#lib/components/ConfirmDeleteDialog.svelte';
@@ -13,21 +15,12 @@
 	let goals = $state<Goal[]>([]);
 	let editing = $state<Editing | null>(null);
 	let goalToDelete = $state<Goal | null>(null);
-	let error = $state<string | null>(null);
 
 	const shortTermGoals = $derived(goals.filter((goal) => goal.horizon === 'short_term'));
 	const longTermGoals = $derived(goals.filter((goal) => goal.horizon === 'long_term'));
 
-	const messageOf = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
-
-	async function run(action: () => Promise<void>) {
-		try {
-			await action();
-			error = null;
-		} catch (cause) {
-			error = messageOf(cause);
-		}
-	}
+	const runner = createRunner();
+	const run = runner.run;
 
 	onMount(() =>
 		run(async () => {
@@ -57,19 +50,19 @@
 
 <div class="mx-6 mt-8 flex flex-col gap-10">
 	<GoalGallery
-		title="Short-Term Goals"
+		title={goalHorizonLabel('short_term')}
 		goals={shortTermGoals}
 		onadd={() => (editing = { goal: null, horizon: 'short_term' })}
 		onselect={(goal) => (editing = { goal, horizon: goal.horizon })}
 	/>
 	<GoalGallery
-		title="Long-Term Goals"
+		title={goalHorizonLabel('long_term')}
 		goals={longTermGoals}
 		onadd={() => (editing = { goal: null, horizon: 'long_term' })}
 		onselect={(goal) => (editing = { goal, horizon: goal.horizon })}
 	/>
-	{#if error}
-		<p role="alert" class="text-sm text-red-700">{error}</p>
+	{#if runner.error}
+		<p role="alert" class="text-sm text-red-700">{runner.error}</p>
 	{/if}
 
 	<VisionBoard />

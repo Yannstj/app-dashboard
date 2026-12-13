@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { messageOf } from '#lib/errors.svelte.ts';
 	import CaretLeftIcon from 'phosphor-svelte/lib/CaretLeftIcon';
 	import CaretRightIcon from 'phosphor-svelte/lib/CaretRightIcon';
 	import PlusIcon from 'phosphor-svelte/lib/PlusIcon';
@@ -38,8 +39,6 @@
 	const days = $derived(Array.from({ length: daysInMonth(month) }, (_, index) => index + 1));
 
 	const entryKey = (habitId: string, date: string) => `${habitId}|${date}`;
-	const messageOf = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
-
 	// Se relance à chaque changement de mois ; annule la requête précédente
 	// pour qu'une réponse lente n'écrase pas celle du mois affiché
 	$effect(() => {

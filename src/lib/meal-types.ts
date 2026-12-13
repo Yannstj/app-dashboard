@@ -1,4 +1,4 @@
-import type { MealType } from './types';
+import type { MealType } from '#lib/types.ts';
 
 export const mealTypes: { value: MealType; label: string }[] = [
 	{ value: 'breakfast', label: 'Breakfast' },
