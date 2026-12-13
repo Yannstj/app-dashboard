@@ -1,4 +1,4 @@
-// 'tracker' : la grille des habitudes ; 'morning' / 'evening' : les checklists du Daily Check-In
+// 'tracker' : la grille des habitudes ; les autres : les routines (morning et evening alimentent aussi le Daily Check-In)
 export type HabitCategory =
 	'tracker' | 'morning' | 'afternoon' | 'evening' | 'self_care' | 'supplement';
 
@@ -76,3 +76,28 @@ export type JournalEntrySummary = {
 };
 
 export type JournalEntry = JournalEntrySummary & { content: string };
+
+export type GoalHorizon = 'short_term' | 'long_term';
+
+export type GoalStatus =
+	| 'not_started'
+	| 'getting_started'
+	| 'in_process'
+	| 'gaining_momentum'
+	| 'on_hold'
+	| 'accomplished';
+
+export type GoalDraft = {
+	horizon: GoalHorizon;
+	emoji: string;
+	title: string;
+	imageUrl: string;
+	status: GoalStatus;
+};
+
+export type Goal = GoalDraft & { id: string };
+
+export type VisionBoardImage = {
+	id: string;
+	imageUrl: string;
+};
