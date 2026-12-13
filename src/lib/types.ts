@@ -39,3 +39,26 @@ export type CalendarEvent = {
 };
 
 export type CalendarEventDraft = Pick<CalendarEvent, 'title' | 'status' | 'comment'>;
+
+export type MasterTodo = {
+	id: string;
+	label: string;
+	done: boolean;
+};
+
+// Les cases du Planner : du lundi au vendredi, puis le week-end regroupé
+export type PlannerDay = 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'weekend';
+
+export type PlannerTask = MasterTodo & { day: PlannerDay };
+
+export type PlannerHighlight = {
+	id: string;
+	day: PlannerDay;
+	emoji: string;
+	text: string;
+};
+
+export type WeekPlan = {
+	tasks: PlannerTask[];
+	highlights: PlannerHighlight[];
+};

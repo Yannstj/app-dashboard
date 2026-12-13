@@ -42,3 +42,24 @@ export function monthLabel({ year, month }: YearMonth): string {
 export function weekdayLabel({ year, month }: YearMonth, day: number): string {
 	return new Date(year, month - 1, day).toLocaleDateString('fr-FR', { weekday: 'short' });
 }
+
+// Une semaine du Planner est identifiée par son lundi, au format AAAA-MM-JJ
+export function mondayOf(date: Date = new Date()): string {
+	const sinceMonday = (date.getDay() + 6) % 7;
+	const monday = new Date(date.getFullYear(), date.getMonth(), date.getDate() - sinceMonday);
+	return toIsoDate({ year: monday.getFullYear(), month: monday.getMonth() + 1 }, monday.getDate());
+}
+
+export function shiftWeek(weekStart: string, delta: number): string {
+	const [year, month, day] = weekStart.split('-').map(Number);
+	return mondayOf(new Date(year, month - 1, day + delta * 7));
+}
+
+export function weekLabel(weekStart: string): string {
+	const [year, month, day] = weekStart.split('-').map(Number);
+	const monday = new Date(year, month - 1, day);
+	const sunday = new Date(year, month - 1, day + 6);
+	const format = (date: Date) =>
+		date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+	return `${format(monday)} – ${format(sunday)}`;
+}
