@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/svelte';
 import { describe, expect, it, vi } from 'vitest';
 import HabitHeader from './HabitHeader.svelte';
 
-import { menuItem, openHabitMenu, user } from '#lib/testing/open-menu.ts';
+import { menuItem, openHabitMenu, user } from '#lib/testing/bits-ui.ts';
 
 const openMenu = () => openHabitMenu('Sport');
 

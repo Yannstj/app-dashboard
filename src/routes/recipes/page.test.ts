@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { user } from '#lib/testing/open-menu.ts';
+import { user } from '#lib/testing/bits-ui.ts';
 import Page from './+page.svelte';
 
 const navigation = vi.hoisted(() => ({ goto: vi.fn() }));
