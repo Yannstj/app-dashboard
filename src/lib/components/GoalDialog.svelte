@@ -44,7 +44,7 @@
 </script>
 
 <FormDialog
-	title={goal ? 'Modifier l’objectif' : 'Nouvel objectif'}
+	title={goal ? 'Edit goal' : 'New goal'}
 	onsubmit={submit}
 	ondelete={goal ? ondelete : undefined}
 	{onclose}
@@ -64,13 +64,13 @@
 			<input bind:value={emoji} maxlength="16" class={[fieldClass, 'mt-1 text-center']} />
 		</label>
 		<label class="block text-sm font-medium">
-			Titre
+			Title
 			<input bind:value={title} maxlength="100" required class={[fieldClass, 'mt-1']} />
 		</label>
 	</div>
 
 	<label class="block text-sm font-medium">
-		Image (adresse web)
+		Image (web address)
 		<input
 			bind:value={imageUrl}
 			type="url"
@@ -81,7 +81,7 @@
 	</label>
 
 	<label class="block text-sm font-medium">
-		Statut
+		Status
 		<select bind:value={status} class={[fieldClass, 'mt-1']}>
 			{#each goalStatuses as option (option.value)}
 				<option value={option.value}>{option.label}</option>

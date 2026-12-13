@@ -26,7 +26,7 @@
 				<button
 					type="button"
 					onclick={() => onselect(media)}
-					aria-label={`Modifier ${media.title}`}
+					aria-label={`Edit ${media.title}`}
 					class="w-full text-left hover:underline"
 				>
 					{media.title}

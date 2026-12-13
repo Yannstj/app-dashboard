@@ -69,7 +69,7 @@
 	const dateLabel = (date: DateValue) =>
 		date
 			.toDate(timeZone)
-			.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+			.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
 </script>
 
 <section class="mx-6 mt-6 flex gap-4 overflow-hidden rounded-lg border border-slate-200 p-4">
@@ -79,7 +79,7 @@
 		type="single"
 		readonly
 		fixedWeeks
-		locale="fr-FR"
+		locale="en-US"
 		weekdayFormat="short"
 		bind:placeholder
 		class="flex flex-1 flex-col"
@@ -92,7 +92,7 @@
 				<div class="flex items-center gap-3">
 					<Calendar.PrevButton>
 						{#snippet child({ props })}
-							<button {...props} aria-label="Mois précédent" class="rounded p-1 hover:bg-slate-100">
+							<button {...props} aria-label="Previous month" class="rounded p-1 hover:bg-slate-100">
 								<CaretLeftIcon class="size-4" />
 							</button>
 						{/snippet}
@@ -100,7 +100,7 @@
 					<Calendar.Heading class="min-w-36 text-center text-sm font-medium capitalize" />
 					<Calendar.NextButton>
 						{#snippet child({ props })}
-							<button {...props} aria-label="Mois suivant" class="rounded p-1 hover:bg-slate-100">
+							<button {...props} aria-label="Next month" class="rounded p-1 hover:bg-slate-100">
 								<CaretRightIcon class="size-4" />
 							</button>
 						{/snippet}
@@ -110,7 +110,7 @@
 						onclick={() => (placeholder = today(timeZone))}
 						class="ml-2 rounded border border-slate-300 px-3 py-1 text-sm hover:bg-slate-100"
 					>
-						Aujourd'hui
+						Today
 					</button>
 				</div>
 			</Calendar.Header>

@@ -17,8 +17,8 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-describe('page My Recipes', () => {
-	it('liste les recettes avec leur type, un titre par défaut pour celles sans titre', async () => {
+describe('My Recipes page', () => {
+	it('lists recipes with their type, a default title for untitled ones', async () => {
 		fetchStub.mockResolvedValue(
 			respond(200, [
 				{ id: 'a', title: 'Gnocchis', mealType: 'dinner', imageUrl: '' },
@@ -30,19 +30,16 @@ describe('page My Recipes', () => {
 		const gnocchis = await screen.findByRole('link', { name: /Gnocchis/ });
 		expect(gnocchis).toHaveAttribute('href', '/recipes/a');
 		expect(gnocchis).toHaveTextContent('Dinner');
-		expect(screen.getByRole('link', { name: /Nouvelle recette/ })).toHaveAttribute(
-			'href',
-			'/recipes/b'
-		);
+		expect(screen.getByRole('link', { name: /New recipe/ })).toHaveAttribute('href', '/recipes/b');
 	});
 
-	it('crée une recette vide puis ouvre sa page', async () => {
+	it('creates an empty recipe then opens its page', async () => {
 		fetchStub.mockImplementation(async (_url: string, init?: RequestInit) =>
 			init?.method === 'POST' ? respond(201, { id: 'new' }) : respond(200, [])
 		);
 		render(Page);
 
-		await user.click(await screen.findByRole('button', { name: 'Nouvelle recette' }));
+		await user.click(await screen.findByRole('button', { name: 'New recipe' }));
 
 		await waitFor(() => expect(navigation.goto).toHaveBeenCalledWith('/recipes/new'));
 		const post = fetchStub.mock.calls.find(([, init]) => init?.method === 'POST')!;
@@ -55,7 +52,7 @@ describe('page My Recipes', () => {
 		});
 	});
 
-	it('affiche l’erreur du backend quand la liste ne charge pas', async () => {
+	it('shows the backend error when the list fails to load', async () => {
 		fetchStub.mockResolvedValue(respond(500, { detail: 'Panne' }));
 		render(Page);
 

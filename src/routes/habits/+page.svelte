@@ -152,7 +152,7 @@
 				<button
 					type="button"
 					onclick={() => (month = shiftMonth(month, -1))}
-					aria-label="Mois précédent"
+					aria-label="Previous month"
 					class="rounded-md border border-slate-300 p-2 hover:bg-slate-100"
 				>
 					<CaretLeftIcon class="size-4" />
@@ -161,7 +161,7 @@
 				<button
 					type="button"
 					onclick={() => (month = shiftMonth(month, 1))}
-					aria-label="Mois suivant"
+					aria-label="Next month"
 					class="rounded-md border border-slate-300 p-2 hover:bg-slate-100"
 				>
 					<CaretRightIcon class="size-4" />
@@ -173,8 +173,8 @@
 			<input
 				bind:value={newHabitName}
 				maxlength="50"
-				placeholder="Nouvelle habitude"
-				aria-label="Nom de la nouvelle habitude"
+				placeholder="New habit"
+				aria-label="New habit name"
 				class="w-64 rounded-md border border-slate-300 px-3 py-2"
 			/>
 			<button
@@ -182,7 +182,7 @@
 				class="flex items-center gap-1 rounded-md bg-blue-600 px-3 py-2 text-white hover:bg-blue-700"
 			>
 				<PlusIcon weight="bold" class="size-4" />
-				Ajouter
+				Add
 			</button>
 		</form>
 
@@ -191,9 +191,9 @@
 		{/if}
 
 		{#if loading}
-			<p class="text-slate-500">Chargement…</p>
+			<p class="text-slate-500">Loading…</p>
 		{:else if habits.length === 0}
-			<p class="text-slate-500">Aucune habitude pour le moment : ajoute-en une ci-dessus.</p>
+			<p class="text-slate-500">No habits yet: add one above.</p>
 		{:else}
 			<div class="overflow-x-auto">
 				<table class="w-full border-collapse text-sm">

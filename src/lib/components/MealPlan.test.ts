@@ -32,7 +32,7 @@ afterEach(() => {
 });
 
 describe('MealPlan', () => {
-	it('range les repas dans la colonne de leur type', async () => {
+	it('puts meals in the column of their type', async () => {
 		stubBackend();
 		render(MealPlan);
 
@@ -42,7 +42,7 @@ describe('MealPlan', () => {
 		expect(within(columnOf('Lunches:')).queryByRole('textbox')).not.toBeInTheDocument();
 	});
 
-	it('ajoute un repas vide dans la colonne choisie', async () => {
+	it('adds an empty meal to the chosen column', async () => {
 		stubBackend();
 		const user = userEvent.setup();
 		render(MealPlan);
@@ -53,7 +53,7 @@ describe('MealPlan', () => {
 		expect(JSON.parse(requestsOf('POST')[0][1].body)).toEqual({ mealType: 'lunch', name: '' });
 	});
 
-	it('renomme un repas quand on quitte le champ', async () => {
+	it('renames a meal when leaving the field', async () => {
 		stubBackend();
 		const user = userEvent.setup();
 		render(MealPlan);
@@ -67,12 +67,12 @@ describe('MealPlan', () => {
 		expect(JSON.parse(requestsOf('PUT')[0][1].body)).toEqual({ name: 'Gratin de pâtes' });
 	});
 
-	it('supprime un repas', async () => {
+	it('deletes a meal', async () => {
 		stubBackend();
 		const user = userEvent.setup();
 		render(MealPlan);
 
-		await user.click(await screen.findByRole('button', { name: 'Supprimer Smoothie' }));
+		await user.click(await screen.findByRole('button', { name: 'Delete Smoothie' }));
 
 		await waitFor(() => expect(screen.queryByDisplayValue('Smoothie')).not.toBeInTheDocument());
 		expect(requestsOf('DELETE')[0][0]).toContain('/meal-ideas/m1');

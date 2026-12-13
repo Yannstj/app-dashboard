@@ -41,8 +41,8 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-describe('sauvegarde automatique du check-in', () => {
-	it('ne sauvegarde rien tant que rien n’a changé', async () => {
+describe('check-in autosave', () => {
+	it('saves nothing while nothing has changed', async () => {
 		stubBackend();
 		render(DailyCheckIn);
 		await screen.findByLabelText('Breakfast');
@@ -52,7 +52,7 @@ describe('sauvegarde automatique du check-in', () => {
 		expect(saveCalls()).toHaveLength(0);
 	});
 
-	it('sauvegarde une seule fois après une pause de frappe', async () => {
+	it('saves once after a typing pause', async () => {
 		stubBackend();
 		render(DailyCheckIn);
 
@@ -64,10 +64,10 @@ describe('sauvegarde automatique du check-in', () => {
 		const [url, init] = saveCalls()[0];
 		expect(url).toBe(`http://api.test/check-ins/${todayIso()}`);
 		expect(JSON.parse(init.body)).toEqual({ ...emptyCheckIn, breakfast: 'Porridge' });
-		expect(await screen.findByText(/Sauvegardé/)).toBeInTheDocument();
+		expect(await screen.findByText(/Saved/)).toBeInTheDocument();
 	});
 
-	it('sauvegarde tout de suite quand le champ perd le focus', async () => {
+	it('saves immediately when the field loses focus', async () => {
 		stubBackend();
 		render(DailyCheckIn);
 
@@ -77,13 +77,13 @@ describe('sauvegarde automatique du check-in', () => {
 		expect(saveCalls()).toHaveLength(1);
 	});
 
-	it('signale l’erreur de sauvegarde', async () => {
+	it('reports the save error', async () => {
 		stubBackend(500);
 		render(DailyCheckIn);
 
 		await user.type(await screen.findByLabelText('Dinner'), 'Pâtes');
 		await vi.advanceTimersByTimeAsync(1000);
 
-		expect(await screen.findByText('Erreur de sauvegarde')).toBeInTheDocument();
+		expect(await screen.findByText('Save failed')).toBeInTheDocument();
 	});
 });

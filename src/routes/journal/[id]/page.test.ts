@@ -45,21 +45,21 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-describe('page d’une entrée du journal', () => {
-	it('affiche le titre et le texte de la page', async () => {
+describe('journal entry page', () => {
+	it('shows the page title and text', async () => {
 		stubBackend();
 		render(Page);
 
-		expect(await screen.findByLabelText('Titre de la page')).toHaveValue('Dimanche');
-		expect(screen.getByLabelText('Texte de la page')).toHaveValue('Calme');
+		expect(await screen.findByLabelText('Page title')).toHaveValue('Dimanche');
+		expect(screen.getByLabelText('Page text')).toHaveValue('Calme');
 	});
 
-	it('enregistre automatiquement 1 s après la dernière frappe', async () => {
+	it('saves automatically 1 s after the last keystroke', async () => {
 		stubBackend();
 		const typist = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
 		render(Page);
 
-		await typist.type(await screen.findByLabelText('Texte de la page'), ' et lecture');
+		await typist.type(await screen.findByLabelText('Page text'), ' et lecture');
 		expect(requestsOf('PUT')).toHaveLength(0);
 
 		await vi.advanceTimersByTimeAsync(1000);
@@ -70,30 +70,30 @@ describe('page d’une entrée du journal', () => {
 				content: 'Calme et lecture'
 			})
 		);
-		expect(await screen.findByText('Sauvegardé')).toBeInTheDocument();
+		expect(await screen.findByText('Saved')).toBeInTheDocument();
 	});
 
-	it('n’enregistre rien quand la page n’a pas changé', async () => {
+	it('saves nothing when the page has not changed', async () => {
 		stubBackend();
 		const typist = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
 		render(Page);
 
-		await typist.click(await screen.findByLabelText('Texte de la page'));
+		await typist.click(await screen.findByLabelText('Page text'));
 		await typist.tab();
 		await vi.advanceTimersByTimeAsync(2000);
 
 		expect(requestsOf('PUT')).toHaveLength(0);
 	});
 
-	it('supprime la page après confirmation puis revient au journal', async () => {
+	it('deletes the page after confirmation then returns to the journal', async () => {
 		stubBackend();
 		render(Page);
-		await screen.findByLabelText('Titre de la page');
+		await screen.findByLabelText('Page title');
 
-		await user.click(screen.getByRole('button', { name: 'Supprimer la page' }));
+		await user.click(screen.getByRole('button', { name: 'Delete page' }));
 		const dialog = await screen.findByRole('alertdialog');
 		expect(requestsOf('DELETE')).toHaveLength(0);
-		await user.click(within(dialog).getByRole('button', { name: 'Supprimer' }));
+		await user.click(within(dialog).getByRole('button', { name: 'Delete' }));
 
 		await waitFor(() =>
 			expect(requestsOf('DELETE')[0][0]).toBe('http://api.test/journal-entries/e1')
@@ -101,7 +101,7 @@ describe('page d’une entrée du journal', () => {
 		await waitFor(() => expect(navigation.goto).toHaveBeenCalledWith('/journal'));
 	});
 
-	it('affiche l’erreur du backend quand la page est introuvable', async () => {
+	it('shows the backend error when the page is not found', async () => {
 		stubBackend({
 			'GET /journal-entries/e1': () => respond(404, { detail: 'Journal entry not found' })
 		});

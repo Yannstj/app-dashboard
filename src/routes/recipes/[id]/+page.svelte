@@ -60,7 +60,7 @@
 				<button
 					type="button"
 					onclick={() => (confirmingDelete = true)}
-					aria-label="Supprimer la recette"
+					aria-label="Delete recipe"
 					class="rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600"
 				>
 					<TrashIcon class="size-5" />
@@ -74,8 +74,8 @@
 			bind:value={recipe.title}
 			onblur={autosave.save}
 			maxlength="200"
-			placeholder="Nouvelle recette"
-			aria-label="Titre de la recette"
+			placeholder="New recipe"
+			aria-label="Recipe title"
 			class="mb-6 w-full bg-transparent text-4xl font-bold outline-none placeholder:text-slate-300"
 		/>
 
@@ -89,7 +89,7 @@
 				</select>
 			</label>
 			<label class="block text-sm font-medium">
-				Image (adresse web)
+				Image (web address)
 				<input
 					bind:value={recipe.imageUrl}
 					onblur={autosave.save}
@@ -111,8 +111,8 @@
 			onblur={autosave.save}
 			maxlength="5000"
 			rows="6"
-			placeholder="Un ingrédient par ligne"
-			aria-label="Ingrédients"
+			placeholder="One ingredient per line"
+			aria-label="Ingredients"
 			class="mb-8 w-full resize-y bg-transparent leading-relaxed outline-none placeholder:text-slate-300"
 		></textarea>
 
@@ -122,7 +122,7 @@
 			onblur={autosave.save}
 			maxlength="20000"
 			rows="12"
-			placeholder="Écris les étapes ici..."
+			placeholder="Write the steps here..."
 			aria-label="Instructions"
 			class="w-full resize-y bg-transparent leading-relaxed outline-none placeholder:text-slate-300"
 		></textarea>
@@ -135,7 +135,7 @@
 
 <ConfirmDeleteDialog
 	bind:open={confirmingDelete}
-	title={`Supprimer « ${recipe?.title || 'Nouvelle recette'} » ?`}
-	description="La recette, ses ingrédients et ses étapes seront supprimés définitivement."
+	title={`Delete “${recipe?.title || 'New recipe'}”?`}
+	description="The recipe, its ingredients and its steps will be permanently deleted."
 	onconfirm={remove}
 />

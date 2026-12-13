@@ -15,6 +15,6 @@
 	<div
 		class="flex h-48 w-full items-center justify-center rounded-2xl bg-neutral-100 p-6 text-center text-sm text-slate-500"
 	>
-		Playlist Spotify non configurée : ajoute son identifiant dans le fichier .env du front.
+		Spotify playlist not configured: add its ID to the front-end .env file.
 	</div>
 {/if}

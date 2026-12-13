@@ -22,7 +22,7 @@
 				<button
 					type="button"
 					onclick={() => onselect(media)}
-					aria-label={`Modifier ${media.title}`}
+					aria-label={`Edit ${media.title}`}
 					class="block w-full overflow-hidden rounded-lg border border-slate-200 text-left shadow-sm hover:shadow-md"
 				>
 					{#if media.posterUrl}
@@ -34,7 +34,7 @@
 						<span class="font-medium">{media.title}</span>
 						<div class="flex items-center gap-2 text-sm">
 							{#if media.rating}
-								<span aria-label={`${media.rating / 2} sur 5`} class="text-amber-500">
+								<span aria-label={`${media.rating / 2} out of 5`} class="text-amber-500">
 									{starsOf(media.rating)}
 								</span>
 							{/if}
@@ -53,6 +53,6 @@
 		class="mt-3 flex items-center gap-2 rounded px-2 py-2 text-slate-500 hover:bg-slate-100"
 	>
 		<PlusIcon class="size-5" />
-		Nouvelle critique
+		New review
 	</button>
 </section>

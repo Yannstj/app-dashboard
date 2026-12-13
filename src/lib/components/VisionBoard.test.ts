@@ -17,7 +17,7 @@ afterEach(() => {
 });
 
 describe('VisionBoard', () => {
-	it('ajoute une image par son adresse puis recharge la liste', async () => {
+	it('adds an image by its address then reloads the list', async () => {
 		let images: unknown[] = [];
 		fetchStub.mockImplementation(async (_url: string, init?: RequestInit) => {
 			if (init?.method === 'POST') {
@@ -29,10 +29,10 @@ describe('VisionBoard', () => {
 		const { container } = render(VisionBoard);
 
 		await user.type(
-			await screen.findByLabelText('Adresse de l’image à ajouter'),
+			await screen.findByLabelText('Image address to add'),
 			'https://exemple.fr/a.jpg'
 		);
-		await user.click(screen.getByRole('button', { name: 'Ajouter' }));
+		await user.click(screen.getByRole('button', { name: 'Add' }));
 
 		await waitFor(() =>
 			expect(container.querySelector('img')).toHaveAttribute('src', 'https://exemple.fr/a.jpg')
@@ -42,7 +42,7 @@ describe('VisionBoard', () => {
 		});
 	});
 
-	it('retire une image', async () => {
+	it('removes an image', async () => {
 		fetchStub.mockImplementation(async (_url: string, init?: RequestInit) =>
 			init?.method === 'DELETE'
 				? respond(204)
@@ -50,13 +50,13 @@ describe('VisionBoard', () => {
 		);
 		const { container } = render(VisionBoard);
 
-		await user.click(await screen.findByRole('button', { name: 'Retirer l’image' }));
+		await user.click(await screen.findByRole('button', { name: 'Remove image' }));
 
 		await waitFor(() => expect(container.querySelector('img')).not.toBeInTheDocument());
 		expect(requestsOf('DELETE')[0][0]).toContain('/vision-board-images/i1');
 	});
 
-	it('affiche l’erreur du serveur quand l’ajout est refusé', async () => {
+	it('shows the server error when the addition is refused', async () => {
 		fetchStub.mockImplementation(async (_url: string, init?: RequestInit) =>
 			init?.method === 'POST'
 				? respond(400, { detail: 'Image URL must start with http:// or https://' })
@@ -64,8 +64,8 @@ describe('VisionBoard', () => {
 		);
 		render(VisionBoard);
 
-		await user.type(await screen.findByLabelText('Adresse de l’image à ajouter'), 'https://x.fr/a');
-		await user.click(screen.getByRole('button', { name: 'Ajouter' }));
+		await user.type(await screen.findByLabelText('Image address to add'), 'https://x.fr/a');
+		await user.click(screen.getByRole('button', { name: 'Add' }));
 
 		expect(await screen.findByRole('alert')).toHaveTextContent('Image URL must start with');
 	});

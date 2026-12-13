@@ -58,7 +58,7 @@
 						<div class="flex items-center gap-2 p-3">
 							<ForkKnifeIcon class="size-4 shrink-0" />
 							<span class={['font-medium', !recipe.title && 'text-slate-400']}>
-								{recipe.title || 'Nouvelle recette'}
+								{recipe.title || 'New recipe'}
 							</span>
 							<span class="ml-auto rounded bg-slate-100 px-2 py-0.5 text-xs">
 								{mealTypeLabelOf(recipe.mealType)}
@@ -74,7 +74,7 @@
 			class="mt-3 flex items-center gap-2 rounded px-2 py-2 text-slate-500 hover:bg-slate-100"
 		>
 			<PlusIcon class="size-5" />
-			Nouvelle recette
+			New recipe
 		</button>
 		{#if error}
 			<p role="alert" class="mt-2 text-sm text-red-700">{error}</p>
@@ -83,7 +83,7 @@
 
 	<SpotifyEmbed
 		playlistId={import.meta.env.VITE_SPOTIFY_RECIPES_PLAYLIST_ID}
-		title="Playlist Spotify des recettes"
+		title="Recipes Spotify playlist"
 	/>
 </div>
 <div class="h-8"></div>

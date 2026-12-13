@@ -23,7 +23,7 @@ afterEach(() => {
 });
 
 describe('check-in', () => {
-	it('lit et écrit le check-in d’une date', async () => {
+	it('reads and writes the check-in of a date', async () => {
 		const checkIn = {
 			gratitude: 'a',
 			affirmation: 'b',
@@ -44,8 +44,8 @@ describe('check-in', () => {
 	});
 });
 
-describe('lectures', () => {
-	it('récupère les habitudes', async () => {
+describe('reads', () => {
+	it('fetches habits', async () => {
 		fetchStub.mockResolvedValue(jsonResponse(200, [{ id: 'a', name: 'Sport', position: 1 }]));
 
 		await expect(fetchHabits('tracker')).resolves.toEqual([
@@ -56,7 +56,7 @@ describe('lectures', () => {
 		});
 	});
 
-	it('demande les entrées avec le mois au format yyyy-MM', async () => {
+	it('requests entries with the month in yyyy-MM format', async () => {
 		fetchStub.mockResolvedValue(jsonResponse(200, []));
 
 		await fetchMonthEntries({ year: 2026, month: 3 });
@@ -65,8 +65,8 @@ describe('lectures', () => {
 	});
 });
 
-describe('écritures', () => {
-	it('crée une habitude avec un corps JSON', async () => {
+describe('writes', () => {
+	it('creates a habit with a JSON body', async () => {
 		fetchStub.mockResolvedValue(jsonResponse(201, { id: 'new' }));
 
 		await expect(createHabit('Lecture', 2, 'tracker')).resolves.toEqual({ id: 'new' });
@@ -77,7 +77,7 @@ describe('écritures', () => {
 		expect(JSON.parse(init.body)).toEqual({ name: 'Lecture', position: 2, category: 'tracker' });
 	});
 
-	it('coche un jour, réponse 204 sans corps', async () => {
+	it('checks a day, 204 response without body', async () => {
 		fetchStub.mockResolvedValue(jsonResponse(204));
 
 		await expect(setEntry('a', '2026-03-05', true)).resolves.toBeUndefined();
@@ -88,7 +88,7 @@ describe('écritures', () => {
 		expect(JSON.parse(init.body)).toEqual({ done: true });
 	});
 
-	it('renomme une habitude', async () => {
+	it('renames a habit', async () => {
 		fetchStub.mockResolvedValue(jsonResponse(204));
 
 		await renameHabit('a', 'Méditation');
@@ -99,7 +99,7 @@ describe('écritures', () => {
 		expect(JSON.parse(init.body)).toEqual({ name: 'Méditation' });
 	});
 
-	it('archive une habitude', async () => {
+	it('archives a habit', async () => {
 		fetchStub.mockResolvedValue(jsonResponse(204));
 
 		await archiveHabit('a');
@@ -110,8 +110,8 @@ describe('écritures', () => {
 	});
 });
 
-describe('erreurs', () => {
-	it('remonte le detail du ProblemDetail', async () => {
+describe('errors', () => {
+	it('surfaces the detail of the ProblemDetail', async () => {
 		fetchStub.mockResolvedValue(jsonResponse(409, { detail: 'Position déjà prise' }));
 
 		const failure = await createHabit('x', 1, 'tracker').catch((cause) => cause);
@@ -121,9 +121,9 @@ describe('erreurs', () => {
 		expect(failure.message).toBe('Position déjà prise');
 	});
 
-	it('utilise un message générique quand la réponse n’est pas du JSON', async () => {
+	it('uses a generic message when the response is not JSON', async () => {
 		fetchStub.mockResolvedValue(new Response('boom', { status: 500 }));
 
-		await expect(fetchHabits('tracker')).rejects.toThrow('Erreur 500');
+		await expect(fetchHabits('tracker')).rejects.toThrow('Error 500');
 	});
 });

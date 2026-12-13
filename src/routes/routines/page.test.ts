@@ -13,8 +13,8 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-describe('page Routines', () => {
-	it('affiche les cinq routines', () => {
+describe('Routines page', () => {
+	it('shows the five routines', () => {
 		render(Page);
 
 		for (const title of [
@@ -28,7 +28,7 @@ describe('page Routines', () => {
 		}
 	});
 
-	it('charge les habitudes de chaque catégorie de routine', async () => {
+	it('loads the habits of each routine category', async () => {
 		render(Page);
 
 		await vi.waitFor(() => {

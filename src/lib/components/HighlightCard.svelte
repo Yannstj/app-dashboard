@@ -25,15 +25,15 @@
 	<input
 		value={highlight.text}
 		maxlength="500"
-		placeholder="Écrivez quelque chose..."
-		aria-label="Texte du temps fort"
+		placeholder="Write something..."
+		aria-label="Highlight text"
 		onchange={(event) => onchange(highlight, highlight.emoji, event.currentTarget.value)}
 		class="w-full bg-transparent outline-none placeholder:text-slate-300"
 	/>
 	<button
 		type="button"
 		onclick={() => onremove(highlight)}
-		aria-label="Supprimer le temps fort"
+		aria-label="Delete highlight"
 		class="rounded p-1 text-slate-400 opacity-0 group-hover:opacity-100 hover:bg-red-50 hover:text-red-600 focus-visible:opacity-100"
 	>
 		<XIcon class="size-4" />

@@ -143,7 +143,7 @@ export type RecipeSummary = {
 };
 
 export type Recipe = RecipeSummary & {
-	// Un ingrédient par ligne
+	// One ingredient per line
 	ingredients: string;
 	instructions: string;
 };
@@ -184,3 +184,20 @@ export type MediaDraft = {
 };
 
 export type Media = MediaDraft & { id: string; kind: MediaKind };
+
+export type TripTag = 'family' | 'work';
+
+export type TripDraft = {
+	title: string;
+	imageUrl: string;
+	// Jours de début et de fin (AAAA-MM-JJ)
+	startDate: string;
+	endDate: string;
+	tag: TripTag;
+};
+
+export type Trip = TripDraft & { id: string };
+
+export type PackingItemDraft = { label: string; notes: string };
+
+export type PackingItem = PackingItemDraft & { id: string; done: boolean };

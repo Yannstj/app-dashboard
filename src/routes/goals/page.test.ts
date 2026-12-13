@@ -45,8 +45,8 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-describe('page Goals & Vision Boards', () => {
-	it('range les objectifs par horizon avec leur statut', async () => {
+describe('Goals & Vision Boards page', () => {
+	it('groups goals by horizon with their status', async () => {
 		stubBackend();
 		render(Page);
 
@@ -61,16 +61,16 @@ describe('page Goals & Vision Boards', () => {
 		expect(within(shortTerm).queryByText('🌍 Voyager')).not.toBeInTheDocument();
 	});
 
-	it('crée un objectif dans l’horizon de la galerie choisie', async () => {
+	it('creates a goal in the horizon of the chosen gallery', async () => {
 		stubBackend([]);
 		render(Page);
 
 		const longTerm = (await screen.findByRole('heading', { name: 'Long-Term Goals' })).closest(
 			'section'
 		)!;
-		await user.click(within(longTerm).getByRole('button', { name: 'Nouvel objectif' }));
-		await user.type(await screen.findByLabelText('Titre'), 'Apprendre le piano');
-		await user.click(screen.getByRole('button', { name: 'Enregistrer' }));
+		await user.click(within(longTerm).getByRole('button', { name: 'New goal' }));
+		await user.type(await screen.findByLabelText('Title'), 'Apprendre le piano');
+		await user.click(screen.getByRole('button', { name: 'Save' }));
 
 		await waitFor(() =>
 			expect(JSON.parse(requestsOf('POST')[0][1].body)).toEqual({
@@ -83,13 +83,13 @@ describe('page Goals & Vision Boards', () => {
 		);
 	});
 
-	it('modifie le statut d’un objectif existant', async () => {
+	it('edits the status of an existing goal', async () => {
 		stubBackend();
 		render(Page);
 
-		await user.click(await screen.findByRole('button', { name: 'Modifier Voyager' }));
-		await user.selectOptions(await screen.findByLabelText('Statut'), 'accomplished');
-		await user.click(screen.getByRole('button', { name: 'Enregistrer' }));
+		await user.click(await screen.findByRole('button', { name: 'Edit Voyager' }));
+		await user.selectOptions(await screen.findByLabelText('Status'), 'accomplished');
+		await user.click(screen.getByRole('button', { name: 'Save' }));
 
 		await waitFor(() => expect(requestsOf('PUT')).toHaveLength(1));
 		expect(fetchStub.mock.calls.find(([, init]) => init?.method === 'PUT')![0]).toContain(
@@ -101,25 +101,25 @@ describe('page Goals & Vision Boards', () => {
 		});
 	});
 
-	it('déplace un objectif vers l’autre horizon', async () => {
+	it('moves a goal to the other horizon', async () => {
 		stubBackend();
 		render(Page);
 
-		await user.click(await screen.findByRole('button', { name: 'Modifier Voyager' }));
+		await user.click(await screen.findByRole('button', { name: 'Edit Voyager' }));
 		await user.selectOptions(await screen.findByLabelText('Horizon'), 'short_term');
-		await user.click(screen.getByRole('button', { name: 'Enregistrer' }));
+		await user.click(screen.getByRole('button', { name: 'Save' }));
 
 		await waitFor(() => expect(requestsOf('PUT')).toHaveLength(1));
 		expect(JSON.parse(requestsOf('PUT')[0][1].body)).toMatchObject({ horizon: 'short_term' });
 	});
 
-	it('supprime un objectif après confirmation', async () => {
+	it('deletes a goal after confirmation', async () => {
 		stubBackend();
 		render(Page);
 
-		await user.click(await screen.findByRole('button', { name: 'Modifier Voyager' }));
-		await user.click(await screen.findByRole('button', { name: 'Supprimer' }));
-		await user.click(await screen.findByRole('button', { name: 'Supprimer' }));
+		await user.click(await screen.findByRole('button', { name: 'Edit Voyager' }));
+		await user.click(await screen.findByRole('button', { name: 'Delete' }));
+		await user.click(await screen.findByRole('button', { name: 'Delete' }));
 
 		await waitFor(() => expect(requestsOf('DELETE')).toHaveLength(1));
 		expect(requestsOf('DELETE')[0][0]).toContain('/goals/g2');

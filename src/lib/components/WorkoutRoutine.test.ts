@@ -21,25 +21,25 @@ afterEach(() => {
 });
 
 describe('WorkoutRoutine', () => {
-	it('affiche les sept jours avec leur programme', async () => {
+	it('shows the seven days with their plan', async () => {
 		fetchStub.mockResolvedValue(respond(200, week));
 		render(WorkoutRoutine);
 
-		expect(await screen.findByLabelText('Programme du Monday')).toHaveValue('Pompes');
-		expect(screen.getByLabelText('Emoji du Monday')).toHaveValue('💪');
+		expect(await screen.findByLabelText('Monday plan')).toHaveValue('Pompes');
+		expect(screen.getByLabelText('Monday emoji')).toHaveValue('💪');
 		expect(
 			screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)
 		).toEqual(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']);
 	});
 
-	it('enregistre le programme d’un jour quand on quitte le champ', async () => {
+	it('saves a day’s plan when leaving the field', async () => {
 		fetchStub.mockImplementation(async (_url: string, init?: RequestInit) =>
 			init?.method === 'PUT' ? respond(204) : respond(200, week)
 		);
 		const user = userEvent.setup();
 		render(WorkoutRoutine);
 
-		const tuesday = await screen.findByLabelText('Programme du Tuesday');
+		const tuesday = await screen.findByLabelText('Tuesday plan');
 		await user.type(tuesday, 'Course 5 km');
 		await user.tab();
 
@@ -48,14 +48,14 @@ describe('WorkoutRoutine', () => {
 		expect(JSON.parse(requestsOf('PUT')[0][1].body)).toEqual({ emoji: '', text: 'Course 5 km' });
 	});
 
-	it('remet l’ancien texte et affiche l’erreur quand l’enregistrement échoue', async () => {
+	it('restores the old text and shows the error when saving fails', async () => {
 		fetchStub.mockImplementation(async (_url: string, init?: RequestInit) =>
 			init?.method === 'PUT' ? respond(400, { detail: 'Text trop long' }) : respond(200, week)
 		);
 		const user = userEvent.setup();
 		render(WorkoutRoutine);
 
-		const monday = await screen.findByLabelText('Programme du Monday');
+		const monday = await screen.findByLabelText('Monday plan');
 		await user.clear(monday);
 		await user.type(monday, 'Tractions');
 		await user.tab();

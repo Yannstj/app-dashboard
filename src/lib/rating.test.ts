@@ -7,7 +7,7 @@ describe('starsOf', () => {
 		[1, '½'],
 		[7, '★★★½'],
 		[10, '★★★★★']
-	])('affiche %i demi-étoiles', (halfStars, expected) => {
+	])('shows %i half-stars', (halfStars, expected) => {
 		expect(starsOf(halfStars)).toBe(expected);
 	});
 });

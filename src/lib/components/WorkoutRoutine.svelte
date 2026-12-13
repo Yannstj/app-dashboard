@@ -51,7 +51,7 @@
 				<input
 					value={workoutDay.emoji}
 					maxlength="16"
-					aria-label={`Emoji du ${title}`}
+					aria-label={`${title} emoji`}
 					onchange={(event) => save(workoutDay, event.currentTarget.value.trim(), workoutDay.text)}
 					class="w-10 bg-transparent text-2xl outline-none"
 				/>
@@ -59,8 +59,8 @@
 					value={workoutDay.text}
 					maxlength="200"
 					rows="3"
-					placeholder="Repos"
-					aria-label={`Programme du ${title}`}
+					placeholder="Rest"
+					aria-label={`${title} plan`}
 					onchange={(event) => save(workoutDay, workoutDay.emoji, event.currentTarget.value)}
 					class="w-full resize-none bg-transparent outline-none placeholder:text-slate-400"
 				></textarea>

@@ -33,7 +33,7 @@ afterEach(() => {
 });
 
 describe('RoutineChecklist', () => {
-	it('affiche les tâches de la catégorie, cochées selon les entrées du jour', async () => {
+	it('shows the category tasks, checked according to the day’s entries', async () => {
 		stubBackend();
 		render(RoutineChecklist, { title: 'Morning', category: 'morning' });
 
@@ -42,7 +42,7 @@ describe('RoutineChecklist', () => {
 		expect(fetchStub.mock.calls[0][0]).toContain('/habits?category=morning');
 	});
 
-	it('décoche une tâche et l’envoie pour aujourd’hui', async () => {
+	it('unchecks a task and sends it for today', async () => {
 		stubBackend();
 		render(RoutineChecklist, { title: 'Morning', category: 'morning' });
 
@@ -56,7 +56,7 @@ describe('RoutineChecklist', () => {
 		);
 	});
 
-	it('annule la coche si le backend refuse', async () => {
+	it('reverts the check if the backend refuses', async () => {
 		stubBackend({ [`PUT /habits/a/entries/${todayIso()}`]: () => respond(400) });
 		render(RoutineChecklist, { title: 'Morning', category: 'morning' });
 
@@ -66,7 +66,7 @@ describe('RoutineChecklist', () => {
 		expect(screen.getByRole('checkbox', { name: 'Méditer' })).toBeChecked();
 	});
 
-	it('ajoute une tâche à la suite dans la même catégorie', async () => {
+	it('appends a task in the same category', async () => {
 		stubBackend({ 'POST /habits': () => respond(201, { id: 'b' }) });
 		render(RoutineChecklist, { title: 'Morning', category: 'morning' });
 		await screen.findByDisplayValue('Méditer');
@@ -75,14 +75,14 @@ describe('RoutineChecklist', () => {
 
 		await waitFor(() =>
 			expect(JSON.parse(requestsOf('POST')[0][1].body)).toEqual({
-				name: 'Nouvelle tâche',
+				name: 'New task',
 				position: 2,
 				category: 'morning'
 			})
 		);
 	});
 
-	it('renomme au changement du champ, et ignore un nom vide', async () => {
+	it('renames on field change, and ignores an empty name', async () => {
 		stubBackend();
 		render(RoutineChecklist, { title: 'Morning', category: 'morning' });
 		const input = await screen.findByDisplayValue('Méditer');
@@ -101,38 +101,38 @@ describe('RoutineChecklist', () => {
 		);
 	});
 
-	it('archive une tâche et la retire de la liste', async () => {
+	it('archives a task and removes it from the list', async () => {
 		stubBackend();
 		render(RoutineChecklist, { title: 'Morning', category: 'morning' });
 		await screen.findByDisplayValue('Méditer');
 
-		await userEvent.click(screen.getByRole('button', { name: 'Archiver Méditer' }));
+		await userEvent.click(screen.getByRole('button', { name: 'Archive Méditer' }));
 
 		await waitFor(() => expect(screen.queryByDisplayValue('Méditer')).not.toBeInTheDocument());
 	});
 
-	it('supprime une tâche seulement après confirmation', async () => {
+	it('deletes a task only after confirmation', async () => {
 		stubBackend();
 		render(RoutineChecklist, { title: 'Morning', category: 'morning' });
 		await screen.findByDisplayValue('Méditer');
 
-		await user.click(screen.getByRole('button', { name: 'Supprimer Méditer' }));
+		await user.click(screen.getByRole('button', { name: 'Delete Méditer' }));
 		const dialog = await screen.findByRole('alertdialog');
 		expect(requestsOf('DELETE')).toHaveLength(0);
-		await user.click(within(dialog).getByRole('button', { name: 'Supprimer' }));
+		await user.click(within(dialog).getByRole('button', { name: 'Delete' }));
 
 		await waitFor(() => expect(requestsOf('DELETE')[0][0]).toBe('http://api.test/habits/a'));
 		await waitFor(() => expect(screen.queryByDisplayValue('Méditer')).not.toBeInTheDocument());
 	});
 
-	it('annule la suppression sans appeler le backend', async () => {
+	it('cancels the deletion without calling the backend', async () => {
 		stubBackend();
 		render(RoutineChecklist, { title: 'Morning', category: 'morning' });
 		await screen.findByDisplayValue('Méditer');
 
-		await user.click(screen.getByRole('button', { name: 'Supprimer Méditer' }));
+		await user.click(screen.getByRole('button', { name: 'Delete Méditer' }));
 		await user.click(
-			within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Annuler' })
+			within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Cancel' })
 		);
 
 		expect(requestsOf('DELETE')).toHaveLength(0);

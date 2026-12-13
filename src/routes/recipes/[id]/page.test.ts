@@ -43,18 +43,18 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-describe('page d’une recette', () => {
-	it('affiche le titre, le type, les ingrédients et les instructions', async () => {
+describe('recipe page', () => {
+	it('shows the title, type, ingredients and instructions', async () => {
 		stubBackend();
 		render(Page);
 
-		expect(await screen.findByLabelText('Titre de la recette')).toHaveValue('Gnocchis');
+		expect(await screen.findByLabelText('Recipe title')).toHaveValue('Gnocchis');
 		expect(screen.getByLabelText('Type')).toHaveValue('dinner');
-		expect(screen.getByLabelText('Ingrédients')).toHaveValue('Gnocchis\nPesto');
+		expect(screen.getByLabelText('Ingredients')).toHaveValue('Gnocchis\nPesto');
 		expect(screen.getByLabelText('Instructions')).toHaveValue('Cuire');
 	});
 
-	it('enregistre automatiquement la recette complète 1 s après la dernière frappe', async () => {
+	it('saves the full recipe automatically 1 s after the last keystroke', async () => {
 		stubBackend();
 		const typist = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
 		render(Page);
@@ -74,10 +74,10 @@ describe('page d’une recette', () => {
 			})
 		);
 		expect(requestsOf('PUT')[0][0]).toContain('/recipes/r1');
-		expect(await screen.findByText('Sauvegardé')).toBeInTheDocument();
+		expect(await screen.findByText('Saved')).toBeInTheDocument();
 	});
 
-	it('n’enregistre rien quand la recette n’a pas changé', async () => {
+	it('saves nothing when the recipe has not changed', async () => {
 		stubBackend();
 		const typist = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
 		render(Page);
@@ -89,12 +89,12 @@ describe('page d’une recette', () => {
 		expect(requestsOf('PUT')).toHaveLength(0);
 	});
 
-	it('supprime la recette après confirmation puis revient à la liste', async () => {
+	it('deletes the recipe after confirmation then returns to the list', async () => {
 		stubBackend();
 		render(Page);
 
-		await user.click(await screen.findByRole('button', { name: 'Supprimer la recette' }));
-		await user.click(await screen.findByRole('button', { name: 'Supprimer' }));
+		await user.click(await screen.findByRole('button', { name: 'Delete recipe' }));
+		await user.click(await screen.findByRole('button', { name: 'Delete' }));
 
 		await waitFor(() => expect(requestsOf('DELETE')).toHaveLength(1));
 		expect(requestsOf('DELETE')[0][0]).toContain('/recipes/r1');

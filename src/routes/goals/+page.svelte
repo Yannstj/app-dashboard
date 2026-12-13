@@ -84,7 +84,7 @@
 
 <ConfirmDeleteDialog
 	bind:open={() => goalToDelete !== null, () => (goalToDelete = null)}
-	title={`Supprimer « ${goalToDelete?.title ?? ''} » ?`}
-	description="L'objectif sera supprimé définitivement."
+	title={`Delete “${goalToDelete?.title ?? ''}”?`}
+	description="This goal will be permanently deleted."
 	onconfirm={() => goalToDelete && remove(goalToDelete)}
 />

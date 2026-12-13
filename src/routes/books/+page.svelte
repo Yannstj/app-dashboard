@@ -62,11 +62,11 @@
 		<h2 class="text-xl font-bold">Books Read</h2>
 		<p class="text-5xl font-bold" aria-live="polite">{booksReadCount}</p>
 		<div class="flex items-center gap-3 text-sm">
-			<button type="button" onclick={() => year--} aria-label="Année précédente" class={navButton}>
+			<button type="button" onclick={() => year--} aria-label="Previous year" class={navButton}>
 				<CaretLeftIcon class="size-4" />
 			</button>
 			<span>{year}</span>
-			<button type="button" onclick={() => year++} aria-label="Année suivante" class={navButton}>
+			<button type="button" onclick={() => year++} aria-label="Next year" class={navButton}>
 				<CaretRightIcon class="size-4" />
 			</button>
 		</div>
@@ -74,7 +74,7 @@
 
 	<SpotifyEmbed
 		playlistId={import.meta.env.VITE_SPOTIFY_BOOKS_PLAYLIST_ID}
-		title="Playlist Spotify de lecture"
+		title="Reading Spotify playlist"
 	/>
 </div>
 
@@ -108,7 +108,7 @@
 
 <ConfirmDeleteDialog
 	bind:open={() => bookToDelete !== null, () => (bookToDelete = null)}
-	title={`Supprimer « ${bookToDelete?.title ?? ''} » ?`}
-	description="Le livre et son avis seront supprimés définitivement."
+	title={`Delete “${bookToDelete?.title ?? ''}”?`}
+	description="The book and its review will be permanently deleted."
 	onconfirm={() => bookToDelete && remove(bookToDelete)}
 />

@@ -46,20 +46,20 @@
 </script>
 
 <FormDialog
-	title={book ? 'Modifier le livre' : 'Nouveau livre'}
+	title={book ? 'Edit book' : 'New book'}
 	description="Book Reviews"
 	onsubmit={submit}
 	ondelete={book ? ondelete : undefined}
 	{onclose}
 >
 	<label class="block text-sm font-medium">
-		Titre
+		Title
 		<input bind:value={title} maxlength="200" required class={[fieldClass, 'mt-1']} />
 	</label>
 
 	<div class="grid grid-cols-2 gap-3">
 		<label class="block text-sm font-medium">
-			Auteur
+			Author
 			<input bind:value={author} maxlength="100" class={[fieldClass, 'mt-1']} />
 		</label>
 		<label class="block text-sm font-medium">
@@ -69,7 +69,7 @@
 	</div>
 
 	<label class="block text-sm font-medium">
-		Couverture (adresse web)
+		Cover (web address)
 		<input
 			bind:value={coverUrl}
 			type="url"
@@ -81,22 +81,22 @@
 
 	<div class="grid grid-cols-2 gap-3">
 		<label class="block text-sm font-medium">
-			Note
+			Rating
 			<select bind:value={rating} class={[fieldClass, 'mt-1']}>
-				<option value={0}>Pas de note</option>
+				<option value={0}>No rating</option>
 				{#each [1, 2, 3, 4, 5] as stars (stars)}
 					<option value={stars}>{'★'.repeat(stars)}</option>
 				{/each}
 			</select>
 		</label>
 		<label class="block text-sm font-medium">
-			Fini le
+			Finished on
 			<input bind:value={finishedOn} type="date" class={[fieldClass, 'mt-1']} />
 		</label>
 	</div>
 
 	<label class="block text-sm font-medium">
-		Avis
+		Review
 		<textarea bind:value={review} maxlength="5000" rows="4" class={[fieldClass, 'mt-1 resize-none']}
 		></textarea>
 	</label>

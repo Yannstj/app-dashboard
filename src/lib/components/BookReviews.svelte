@@ -19,7 +19,7 @@
 				<button
 					type="button"
 					onclick={() => onselect(book)}
-					aria-label={`Modifier ${book.title}`}
+					aria-label={`Edit ${book.title}`}
 					class="block w-full overflow-hidden rounded-lg border border-slate-200 text-left shadow-sm hover:shadow-md"
 				>
 					{#if book.coverUrl}
@@ -34,7 +34,7 @@
 						{/if}
 						<div class="flex items-center gap-2 text-sm">
 							{#if book.rating}
-								<span aria-label={`${book.rating} sur 5`} class="text-amber-500">
+								<span aria-label={`${book.rating} out of 5`} class="text-amber-500">
 									{'★'.repeat(book.rating)}
 								</span>
 							{/if}
@@ -53,6 +53,6 @@
 		class="mt-3 flex items-center gap-2 rounded px-2 py-2 text-slate-500 hover:bg-slate-100"
 	>
 		<PlusIcon class="size-5" />
-		Nouveau livre
+		New book
 	</button>
 </section>

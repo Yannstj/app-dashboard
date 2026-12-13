@@ -33,14 +33,14 @@ export function daysInMonth({ year, month }: YearMonth): number {
 }
 
 export function monthLabel({ year, month }: YearMonth): string {
-	return new Date(year, month - 1, 1).toLocaleDateString('fr-FR', {
+	return new Date(year, month - 1, 1).toLocaleDateString('en-US', {
 		month: 'long',
 		year: 'numeric'
 	});
 }
 
 export function weekdayLabel({ year, month }: YearMonth, day: number): string {
-	return new Date(year, month - 1, day).toLocaleDateString('fr-FR', { weekday: 'short' });
+	return new Date(year, month - 1, day).toLocaleDateString('en-US', { weekday: 'short' });
 }
 
 // Une semaine du Planner est identifiée par son lundi, au format AAAA-MM-JJ
@@ -60,6 +60,16 @@ export function weekLabel(weekStart: string): string {
 	const monday = new Date(year, month - 1, day);
 	const sunday = new Date(year, month - 1, day + 6);
 	const format = (date: Date) =>
-		date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+		date.toLocaleDateString('en-US', { day: 'numeric', month: 'short' });
 	return `${format(monday)} – ${format(sunday)}`;
+}
+
+// « 8 mai 2024 » à partir d'un jour AAAA-MM-JJ, sans passer par Date.parse (qui lirait en UTC)
+export function dayLabel(isoDay: string): string {
+	const [year, month, day] = isoDay.split('-').map(Number);
+	return new Date(year, month - 1, day).toLocaleDateString('en-US', {
+		day: 'numeric',
+		month: 'long',
+		year: 'numeric'
+	});
 }

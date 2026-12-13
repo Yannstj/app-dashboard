@@ -66,15 +66,15 @@
 							<input
 								value={mealIdea.name}
 								maxlength="200"
-								placeholder="Liste"
-								aria-label={`Nom du repas (${meal.title})`}
+								placeholder="List"
+								aria-label={`Meal name (${meal.title})`}
 								onchange={(event) => rename(mealIdea, event.currentTarget.value)}
 								class="w-full bg-transparent outline-none placeholder:text-slate-300"
 							/>
 							<button
 								type="button"
 								onclick={() => remove(mealIdea)}
-								aria-label={`Supprimer ${mealIdea.name || 'le repas'}`}
+								aria-label={`Delete ${mealIdea.name || 'meal'}`}
 								class="rounded p-1 text-slate-400 opacity-0 group-hover:opacity-100 hover:bg-red-50 hover:text-red-600 focus-visible:opacity-100"
 							>
 								<TrashIcon class="size-4" />

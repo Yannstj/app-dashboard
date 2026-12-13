@@ -86,7 +86,7 @@
 	async function add() {
 		const nextPosition = Math.max(0, ...habits.map((habit) => habit.position)) + 1;
 		await run(async () => {
-			await createHabit('Nouvelle tâche', nextPosition, category);
+			await createHabit('New task', nextPosition, category);
 			habits = await fetchHabits(category);
 		});
 	}
@@ -106,7 +106,7 @@
 				<input
 					value={habit.name}
 					maxlength="50"
-					aria-label={`Nom de la tâche ${habit.name}`}
+					aria-label={`Task name ${habit.name}`}
 					onchange={(event) => rename(habit, event.currentTarget)}
 					class={[
 						'w-full bg-transparent outline-none',
@@ -116,8 +116,8 @@
 				<button
 					type="button"
 					onclick={() => archive(habit)}
-					aria-label={`Archiver ${habit.name}`}
-					title="Archiver (masquer en gardant l'historique)"
+					aria-label={`Archive ${habit.name}`}
+					title="Archive (hide but keep history)"
 					class="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
 				>
 					<ArchiveIcon class="size-4" />
@@ -125,8 +125,8 @@
 				<button
 					type="button"
 					onclick={() => (habitToDelete = habit)}
-					aria-label={`Supprimer ${habit.name}`}
-					title="Supprimer définitivement"
+					aria-label={`Delete ${habit.name}`}
+					title="Delete permanently"
 					class="rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600"
 				>
 					<TrashIcon class="size-4" />
@@ -151,7 +151,7 @@
 
 <ConfirmDeleteDialog
 	bind:open={() => habitToDelete !== null, () => (habitToDelete = null)}
-	title={`Supprimer « ${habitToDelete?.name ?? ''} » ?`}
-	description="L'habitude et tout son historique seront supprimés définitivement. Pour la masquer en gardant les données, utilise plutôt Archiver."
+	title={`Delete “${habitToDelete?.name ?? ''}”?`}
+	description="The habit and its entire history will be permanently deleted. To hide it and keep the data, use Archive instead."
 	onconfirm={() => habitToDelete && remove(habitToDelete)}
 />

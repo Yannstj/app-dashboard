@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 export const user = userEvent.setup({ pointerEventsCheck: 0 });
 
 export async function openHabitMenu(habitName: string) {
-	await user.click(screen.getByRole('button', { name: `Actions pour ${habitName}` }));
+	await user.click(screen.getByRole('button', { name: `Actions for ${habitName}` }));
 }
 
 // jsdom ne calcule pas le positionnement : Bits garde le menu en visibility:hidden, et un élément
@@ -13,6 +13,6 @@ export async function openHabitMenu(habitName: string) {
 export async function menuItem(label: string) {
 	const items = await screen.findAllByRole('menuitem', { hidden: true });
 	const found = items.find((item) => item.textContent?.trim() === label);
-	if (!found) throw new Error(`Entrée de menu introuvable : ${label}`);
+	if (!found) throw new Error(`Menu item not found: ${label}`);
 	return found;
 }

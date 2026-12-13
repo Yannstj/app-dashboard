@@ -21,21 +21,21 @@
 		<li class="group flex items-center gap-2">
 			<HabitCheckbox
 				checked={task.done}
-				label={task.label || 'Tâche sans titre'}
+				label={task.label || 'Untitled task'}
 				onchange={(done) => ontoggle(task, done)}
 			/>
 			<input
 				value={task.label}
 				maxlength="200"
-				placeholder="Tâche"
-				aria-label="Libellé de la tâche"
+				placeholder="Task"
+				aria-label="Task label"
 				onchange={(event) => onrename(task, event.currentTarget.value)}
 				class={['w-full bg-transparent outline-none', task.done && 'text-slate-400 line-through']}
 			/>
 			<button
 				type="button"
 				onclick={() => onremove(task)}
-				aria-label={`Supprimer ${task.label || 'la tâche'}`}
+				aria-label={`Delete ${task.label || 'task'}`}
 				class="rounded p-1 text-slate-400 opacity-0 group-hover:opacity-100 hover:bg-red-50 hover:text-red-600 focus-visible:opacity-100"
 			>
 				<TrashIcon class="size-4" />

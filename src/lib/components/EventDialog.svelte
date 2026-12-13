@@ -32,19 +32,19 @@
 </script>
 
 <FormDialog
-	title={event ? 'Modifier l’événement' : 'Nouvel événement'}
+	title={event ? 'Edit event' : 'New event'}
 	description={dateLabel}
 	onsubmit={submit}
 	ondelete={event ? ondelete : undefined}
 	{onclose}
 >
 	<label class="block text-sm font-medium">
-		Titre
+		Title
 		<input bind:value={title} maxlength="100" required class={[fieldClass, 'mt-1']} />
 	</label>
 
 	<label class="block text-sm font-medium">
-		Statut
+		Status
 		<select bind:value={status} class={[fieldClass, 'mt-1']}>
 			{#each eventStatuses as option (option.value)}
 				<option value={option.value}>{option.label}</option>
@@ -53,7 +53,7 @@
 	</label>
 
 	<label class="block text-sm font-medium">
-		Commentaire
+		Comment
 		<textarea bind:value={comment} rows="3" class={[fieldClass, 'mt-1 resize-none']}></textarea>
 	</label>
 </FormDialog>

@@ -21,7 +21,7 @@
 	<PlannerClock />
 	<SpotifyEmbed
 		playlistId={import.meta.env.VITE_SPOTIFY_PLANNER_PLAYLIST_ID}
-		title="Playlist Spotify du planner"
+		title="Planner Spotify playlist"
 	/>
 </div>
 
@@ -31,7 +31,7 @@
 	<button
 		type="button"
 		onclick={() => (weekStart = shiftWeek(weekStart, -1))}
-		aria-label="Semaine précédente"
+		aria-label="Previous week"
 		class={navButton}
 	>
 		<CaretLeftIcon class="size-5" />
@@ -40,7 +40,7 @@
 	<button
 		type="button"
 		onclick={() => (weekStart = shiftWeek(weekStart, 1))}
-		aria-label="Semaine suivante"
+		aria-label="Next week"
 		class={navButton}
 	>
 		<CaretRightIcon class="size-5" />
@@ -51,7 +51,7 @@
 		disabled={weekStart === thisWeek}
 		class="rounded border border-slate-300 px-3 py-1 text-sm hover:bg-slate-100 disabled:opacity-40"
 	>
-		Cette semaine
+		This week
 	</button>
 </div>
 

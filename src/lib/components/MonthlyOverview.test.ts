@@ -43,7 +43,7 @@ afterEach(() => {
 });
 
 describe('MonthlyOverview', () => {
-	it('charge le mois affiché et montre ses événements', async () => {
+	it('loads the displayed month and shows its events', async () => {
 		stubBackend();
 		render(MonthlyOverview);
 
@@ -51,7 +51,7 @@ describe('MonthlyOverview', () => {
 		expect(fetchStub.mock.calls[0][0]).toContain('/calendar-events?calendar=general&month=2026-12');
 	});
 
-	it('charge le calendrier demandé et affiche son titre', async () => {
+	it('loads the requested calendar and shows its title', async () => {
 		stubBackend();
 		render(MonthlyOverview, { calendar: 'workouts', title: 'Workouts' });
 
@@ -59,12 +59,12 @@ describe('MonthlyOverview', () => {
 		expect(fetchStub.mock.calls[0][0]).toContain('calendar=workouts');
 	});
 
-	it('recharge au changement de mois', async () => {
+	it('reloads when the month changes', async () => {
 		stubBackend();
 		render(MonthlyOverview);
 		await screen.findByRole('button', { name: 'Dentiste' });
 
-		await userEvent.click(screen.getByRole('button', { name: 'Mois suivant' }));
+		await userEvent.click(screen.getByRole('button', { name: 'Next month' }));
 
 		await waitFor(() =>
 			expect(fetchStub.mock.calls.at(-1)![0]).toContain(
@@ -73,16 +73,16 @@ describe('MonthlyOverview', () => {
 		);
 	});
 
-	it('crée un événement sur le jour cliqué', async () => {
+	it('creates an event on the clicked day', async () => {
 		stubBackend();
 		render(MonthlyOverview);
 		await screen.findByRole('button', { name: 'Dentiste' });
 
 		await userEvent.click(screen.getByText('20'));
 		const dialog = await screen.findByRole('dialog');
-		await userEvent.type(within(dialog).getByLabelText('Titre'), 'Yoga');
-		await userEvent.selectOptions(within(dialog).getByLabelText('Statut'), 'done');
-		await userEvent.click(within(dialog).getByRole('button', { name: 'Enregistrer' }));
+		await userEvent.type(within(dialog).getByLabelText('Title'), 'Yoga');
+		await userEvent.selectOptions(within(dialog).getByLabelText('Status'), 'done');
+		await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }));
 
 		await waitFor(() =>
 			expect(JSON.parse(requestsOf('POST')[0][1].body)).toEqual({
@@ -96,30 +96,30 @@ describe('MonthlyOverview', () => {
 		await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
 	});
 
-	it('refuse un titre vide', async () => {
+	it('rejects an empty title', async () => {
 		stubBackend();
 		render(MonthlyOverview);
 		await screen.findByRole('button', { name: 'Dentiste' });
 
 		await userEvent.click(screen.getByText('20'));
 		const dialog = await screen.findByRole('dialog');
-		await userEvent.type(within(dialog).getByLabelText('Titre'), '   ');
-		await userEvent.click(within(dialog).getByRole('button', { name: 'Enregistrer' }));
+		await userEvent.type(within(dialog).getByLabelText('Title'), '   ');
+		await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }));
 
 		expect(requestsOf('POST')).toHaveLength(0);
 	});
 
-	it('modifie un événement existant', async () => {
+	it('edits an existing event', async () => {
 		stubBackend();
 		render(MonthlyOverview);
 
 		await userEvent.click(await screen.findByRole('button', { name: 'Dentiste' }));
 		const dialog = await screen.findByRole('dialog');
-		const title = within(dialog).getByLabelText('Titre');
+		const title = within(dialog).getByLabelText('Title');
 		expect(title).toHaveValue('Dentiste');
 		await userEvent.clear(title);
 		await userEvent.type(title, 'Orthodontiste');
-		await userEvent.click(within(dialog).getByRole('button', { name: 'Enregistrer' }));
+		await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }));
 
 		await waitFor(() => {
 			const [url, init] = requestsOf('PUT')[0];
@@ -132,19 +132,19 @@ describe('MonthlyOverview', () => {
 		});
 	});
 
-	it('supprime un événement', async () => {
+	it('deletes an event', async () => {
 		stubBackend();
 		render(MonthlyOverview);
 
 		await userEvent.click(await screen.findByRole('button', { name: 'Dentiste' }));
-		await userEvent.click(await screen.findByRole('button', { name: 'Supprimer' }));
+		await userEvent.click(await screen.findByRole('button', { name: 'Delete' }));
 
 		await waitFor(() =>
 			expect(requestsOf('DELETE')[0][0]).toBe('http://api.test/calendar-events/e1')
 		);
 	});
 
-	it('affiche l’erreur du backend', async () => {
+	it('shows the backend error', async () => {
 		stubBackend({ 'GET /calendar-events': () => respond(500, { detail: 'Base indisponible' }) });
 		render(MonthlyOverview);
 

@@ -1,10 +1,11 @@
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import AirplaneTiltIcon from 'phosphor-svelte/lib/AirplaneTiltIcon';
 import Sidebar from './Sidebar.svelte';
 
 describe('Sidebar', () => {
-	it('marque la page courante', () => {
+	it('marks the current page', () => {
 		render(Sidebar, { currentPath: '/habits' });
 
 		expect(screen.getByRole('link', { name: 'Habit Tracker' })).toHaveAttribute(
@@ -14,24 +15,25 @@ describe('Sidebar', () => {
 		expect(screen.getByRole('link', { name: 'My Planner' })).not.toHaveAttribute('aria-current');
 	});
 
-	it('marque Home uniquement sur la racine', () => {
+	it('marks Home only on the root', () => {
 		render(Sidebar, { currentPath: '/' });
 
 		expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
 	});
 
-	it('affiche les pages à venir sans en faire des liens', () => {
-		render(Sidebar, { currentPath: '/' });
+	it('shows upcoming pages without making them links', () => {
+		const sections = [{ title: 'Test', items: [{ label: 'Bientôt', icon: AirplaneTiltIcon }] }];
+		render(Sidebar, { currentPath: '/', sections });
 
-		expect(screen.getByText('Travel Plans')).toHaveAttribute('aria-disabled', 'true');
-		expect(screen.queryByRole('link', { name: 'Travel Plans' })).not.toBeInTheDocument();
+		expect(screen.getByText('Bientôt')).toHaveAttribute('aria-disabled', 'true');
+		expect(screen.queryByRole('link', { name: 'Bientôt' })).not.toBeInTheDocument();
 	});
 
-	it('réduit et rouvre le menu', async () => {
+	it('collapses and reopens the menu', async () => {
 		render(Sidebar, { currentPath: '/' });
 
-		await userEvent.click(screen.getByRole('button', { name: 'Réduire le menu' }));
+		await userEvent.click(screen.getByRole('button', { name: 'Collapse menu' }));
 
-		expect(screen.getByRole('button', { name: 'Ouvrir le menu' })).toBeInTheDocument();
+		expect(screen.getByRole('button', { name: 'Open menu' })).toBeInTheDocument();
 	});
 });

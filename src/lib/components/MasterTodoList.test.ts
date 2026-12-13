@@ -30,25 +30,25 @@ afterEach(() => {
 });
 
 describe('MasterTodoList', () => {
-	it('affiche les tâches du backend', async () => {
+	it('shows the backend tasks', async () => {
 		stubBackend();
 		render(MasterTodoList);
 
 		expect(await screen.findByDisplayValue('Appeler la banque')).toBeInTheDocument();
 	});
 
-	it('ajoute une tâche vide en fin de liste', async () => {
+	it('adds an empty task at the end of the list', async () => {
 		stubBackend();
 		render(MasterTodoList);
 		await screen.findByDisplayValue('Appeler la banque');
 
 		await userEvent.click(screen.getByRole('button', { name: /Add Task/ }));
 
-		await waitFor(() => expect(screen.getAllByLabelText('Libellé de la tâche')).toHaveLength(2));
+		await waitFor(() => expect(screen.getAllByLabelText('Task label')).toHaveLength(2));
 		expect(JSON.parse(requestsOf('POST')[0][1].body)).toEqual({ label: '' });
 	});
 
-	it('coche une tâche et envoie son libellé avec le nouvel état', async () => {
+	it('checks a task and sends its label with the new state', async () => {
 		stubBackend();
 		render(MasterTodoList);
 
@@ -62,7 +62,7 @@ describe('MasterTodoList', () => {
 		);
 	});
 
-	it('annule la coche et affiche l’erreur quand le backend refuse', async () => {
+	it('reverts the check and shows the error when the backend refuses', async () => {
 		stubBackend({ 'PUT /master-todos/a': () => respond(500, { detail: 'Panne' }) });
 		render(MasterTodoList);
 
@@ -73,12 +73,12 @@ describe('MasterTodoList', () => {
 		expect(checkbox).not.toBeChecked();
 	});
 
-	it('supprime une tâche', async () => {
+	it('deletes a task', async () => {
 		stubBackend();
 		render(MasterTodoList);
 		await screen.findByDisplayValue('Appeler la banque');
 
-		await userEvent.click(screen.getByRole('button', { name: 'Supprimer Appeler la banque' }));
+		await userEvent.click(screen.getByRole('button', { name: 'Delete Appeler la banque' }));
 
 		await waitFor(() =>
 			expect(screen.queryByDisplayValue('Appeler la banque')).not.toBeInTheDocument()

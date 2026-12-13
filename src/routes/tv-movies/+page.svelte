@@ -126,7 +126,7 @@
 
 <ConfirmDeleteDialog
 	bind:open={() => mediaToDelete !== null, () => (mediaToDelete = null)}
-	title={`Supprimer « ${mediaToDelete?.title ?? ''} » ?`}
-	description="Le titre et sa critique seront supprimés définitivement."
+	title={`Delete “${mediaToDelete?.title ?? ''}”?`}
+	description="The title and its review will be permanently deleted."
 	onconfirm={() => mediaToDelete && remove(mediaToDelete)}
 />

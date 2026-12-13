@@ -22,7 +22,7 @@
 				<button
 					type="button"
 					onclick={() => onselect(goal)}
-					aria-label={`Modifier ${goal.title}`}
+					aria-label={`Edit ${goal.title}`}
 					class="block w-full overflow-hidden rounded-lg border border-slate-200 text-left shadow-sm hover:shadow-md"
 				>
 					{#if goal.imageUrl}
@@ -46,6 +46,6 @@
 		class="mt-3 flex items-center gap-2 rounded px-2 py-2 text-slate-500 hover:bg-slate-100"
 	>
 		<PlusIcon class="size-5" />
-		Nouvel objectif
+		New goal
 	</button>
 </section>

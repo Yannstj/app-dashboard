@@ -51,7 +51,7 @@
 				onblur={() => (editing = false)}
 				onkeydown={(event) => event.key === 'Escape' && (editing = false)}
 				maxlength="50"
-				aria-label="Nouveau nom de l'habitude"
+				aria-label="Habit name"
 				class="w-32 rounded border border-slate-300 px-2 py-0.5 text-sm font-normal"
 			/>
 		</form>
@@ -61,7 +61,7 @@
 
 	<DropdownMenu.Root>
 		<DropdownMenu.Trigger
-			aria-label={`Actions pour ${name}`}
+			aria-label={`Actions for ${name}`}
 			class="rounded p-1 text-slate-500 hover:bg-slate-200"
 		>
 			<DotsThreeIcon weight="bold" class="size-4" />
@@ -76,18 +76,18 @@
 			>
 				<DropdownMenu.Item onSelect={startEditing} class={itemClass}>
 					<PencilSimpleIcon class="size-4" />
-					Renommer
+					Rename
 				</DropdownMenu.Item>
 				<DropdownMenu.Item onSelect={onarchive} class={`${itemClass} text-red-700`}>
 					<ArchiveIcon class="size-4" />
-					Archiver
+					Archive
 				</DropdownMenu.Item>
 				<DropdownMenu.Item
 					onSelect={() => (confirmingDelete = true)}
 					class={`${itemClass} text-red-700`}
 				>
 					<TrashIcon class="size-4" />
-					Supprimer
+					Delete
 				</DropdownMenu.Item>
 			</DropdownMenu.Content>
 		</DropdownMenu.Portal>
@@ -96,7 +96,7 @@
 
 <ConfirmDeleteDialog
 	bind:open={confirmingDelete}
-	title={`Supprimer « ${name} » ?`}
-	description="L'habitude et tout son historique seront supprimés définitivement. Pour la masquer en gardant les données, utilise plutôt Archiver."
+	title={`Delete “${name}”?`}
+	description="The habit and its entire history will be permanently deleted. To hide it and keep the data, use Archive instead."
 	onconfirm={ondelete}
 />

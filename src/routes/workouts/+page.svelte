@@ -16,7 +16,7 @@
 <div class="mx-6 mt-6 max-w-xl">
 	<SpotifyEmbed
 		playlistId={import.meta.env.VITE_SPOTIFY_WORKOUTS_PLAYLIST_ID}
-		title="Playlist Spotify des workouts"
+		title="Workouts Spotify playlist"
 	/>
 </div>
 <div class="h-8"></div>

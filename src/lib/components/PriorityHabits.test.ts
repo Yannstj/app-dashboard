@@ -29,25 +29,25 @@ afterEach(() => {
 });
 
 describe('PriorityHabits', () => {
-	it('affiche les habitudes prioritaires du backend', async () => {
+	it('shows the backend priority habits', async () => {
 		stubBackend();
 		render(PriorityHabits);
 
 		expect(await screen.findByDisplayValue('Lire 20 min')).toBeInTheDocument();
 	});
 
-	it('ajoute une habitude vide avec l’emoji par défaut', async () => {
+	it('adds an empty habit with the default emoji', async () => {
 		stubBackend();
 		render(PriorityHabits);
 		await screen.findByDisplayValue('Lire 20 min');
 
 		await userEvent.click(screen.getByRole('button', { name: /New Habit/ }));
 
-		await waitFor(() => expect(screen.getAllByLabelText('Texte du temps fort')).toHaveLength(2));
+		await waitFor(() => expect(screen.getAllByLabelText('Highlight text')).toHaveLength(2));
 		expect(JSON.parse(requestsOf('POST')[0][1].body)).toEqual({ emoji: '✨', text: '' });
 	});
 
-	it('enregistre le texte modifié', async () => {
+	it('saves the edited text', async () => {
 		stubBackend();
 		render(PriorityHabits);
 		const input = await screen.findByDisplayValue('Lire 20 min');
@@ -61,12 +61,12 @@ describe('PriorityHabits', () => {
 		);
 	});
 
-	it('supprime une habitude prioritaire', async () => {
+	it('deletes a priority habit', async () => {
 		stubBackend();
 		render(PriorityHabits);
 		await screen.findByDisplayValue('Lire 20 min');
 
-		await userEvent.click(screen.getByRole('button', { name: 'Supprimer le temps fort' }));
+		await userEvent.click(screen.getByRole('button', { name: 'Delete highlight' }));
 
 		await waitFor(() => expect(screen.queryByDisplayValue('Lire 20 min')).not.toBeInTheDocument());
 		expect(requestsOf('DELETE')[0][0]).toBe('http://api.test/priority-habits/a');

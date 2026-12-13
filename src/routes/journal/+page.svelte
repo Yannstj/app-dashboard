@@ -58,7 +58,7 @@
 						]}
 					>
 						<FileTextIcon class="size-5 shrink-0" />
-						{entry.title || 'Nouvelle page'}
+						{entry.title || 'New page'}
 					</a>
 				</li>
 			{/each}
@@ -69,7 +69,7 @@
 			class="mt-1 flex items-center gap-2 rounded px-2 py-2 text-slate-500 hover:bg-slate-100"
 		>
 			<PlusIcon class="size-5" />
-			Nouvelle page
+			New page
 		</button>
 		{#if error}
 			<p role="alert" class="mt-2 text-sm text-red-700">{error}</p>
@@ -78,7 +78,7 @@
 
 	<SpotifyEmbed
 		playlistId={import.meta.env.VITE_SPOTIFY_JOURNAL_PLAYLIST_ID}
-		title="Playlist Spotify du journal"
+		title="Journal Spotify playlist"
 	/>
 </div>
 <div class="h-8"></div>

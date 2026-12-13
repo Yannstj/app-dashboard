@@ -56,8 +56,8 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-describe('page Book', () => {
-	it('compte les livres terminés dans l’année affichée et change d’année', async () => {
+describe('Book page', () => {
+	it('counts books finished in the displayed year and changes year', async () => {
 		stubBackend();
 		render(Page);
 
@@ -65,13 +65,13 @@ describe('page Book', () => {
 		expect(screen.getByText('2026')).toBeInTheDocument();
 		expect(screen.getByText('2', { selector: 'p' })).toBeInTheDocument();
 
-		await user.click(screen.getByRole('button', { name: 'Année précédente' }));
+		await user.click(screen.getByRole('button', { name: 'Previous year' }));
 
 		expect(screen.getByText('2025')).toBeInTheDocument();
 		expect(screen.getByText('1', { selector: 'p' })).toBeInTheDocument();
 	});
 
-	it('place chaque livre terminé dans la carte de son mois', async () => {
+	it('puts each finished book in the card of its month', async () => {
 		stubBackend();
 		render(Page);
 
@@ -82,23 +82,23 @@ describe('page Book', () => {
 		expect(within(december).queryByRole('listitem')).not.toBeInTheDocument();
 	});
 
-	it('affiche la fiche d’un livre dans Book Reviews', async () => {
+	it('shows a book card in Book Reviews', async () => {
 		stubBackend();
 		render(Page);
 
-		const card = await screen.findByRole('button', { name: 'Modifier Things We Never Got Over' });
+		const card = await screen.findByRole('button', { name: 'Edit Things We Never Got Over' });
 		expect(card).toHaveTextContent('Lucy Score');
 		expect(card).toHaveTextContent('Romance');
-		expect(within(card).getByLabelText('4 sur 5')).toBeInTheDocument();
+		expect(within(card).getByLabelText('4 out of 5')).toBeInTheDocument();
 	});
 
-	it('crée un livre pas encore lu', async () => {
+	it('creates a book not yet read', async () => {
 		stubBackend();
 		render(Page);
 
-		await user.click(await screen.findByRole('button', { name: 'Nouveau livre' }));
-		await user.type(await screen.findByLabelText('Titre'), 'Orgueil et Préjugés');
-		await user.click(screen.getByRole('button', { name: 'Enregistrer' }));
+		await user.click(await screen.findByRole('button', { name: 'New book' }));
+		await user.type(await screen.findByLabelText('Title'), 'Orgueil et Préjugés');
+		await user.click(screen.getByRole('button', { name: 'Save' }));
 
 		await waitFor(() =>
 			expect(JSON.parse(requestsOf('POST')[0][1].body)).toEqual({
@@ -113,31 +113,31 @@ describe('page Book', () => {
 		);
 	});
 
-	it('modifie la date de fin d’un livre', async () => {
+	it('edits the finish date of a book', async () => {
 		stubBackend();
 		render(Page);
 
-		await user.click(await screen.findByRole('button', { name: 'Modifier À lire' }));
-		await user.type(await screen.findByLabelText('Fini le'), '2026-12-01');
-		await user.click(screen.getByRole('button', { name: 'Enregistrer' }));
+		await user.click(await screen.findByRole('button', { name: 'Edit À lire' }));
+		await user.type(await screen.findByLabelText('Finished on'), '2026-12-01');
+		await user.click(screen.getByRole('button', { name: 'Save' }));
 
 		await waitFor(() => expect(requestsOf('PUT')).toHaveLength(1));
 		expect(requestsOf('PUT')[0][0]).toContain('/books/b4');
 		expect(JSON.parse(requestsOf('PUT')[0][1].body)).toMatchObject({ finishedOn: '2026-12-01' });
 	});
 
-	it('supprime un livre après confirmation', async () => {
+	it('deletes a book after confirmation', async () => {
 		stubBackend();
 		render(Page);
 
-		await user.click(await screen.findByRole('button', { name: 'Modifier À lire' }));
-		await user.click(await screen.findByRole('button', { name: 'Supprimer' }));
-		await user.click(await screen.findByRole('button', { name: 'Supprimer' }));
+		await user.click(await screen.findByRole('button', { name: 'Edit À lire' }));
+		await user.click(await screen.findByRole('button', { name: 'Delete' }));
+		await user.click(await screen.findByRole('button', { name: 'Delete' }));
 
 		await waitFor(() => expect(requestsOf('DELETE')).toHaveLength(1));
 		expect(requestsOf('DELETE')[0][0]).toContain('/books/b4');
 		await waitFor(() =>
-			expect(screen.queryByRole('button', { name: 'Modifier À lire' })).not.toBeInTheDocument()
+			expect(screen.queryByRole('button', { name: 'Edit À lire' })).not.toBeInTheDocument()
 		);
 	});
 });

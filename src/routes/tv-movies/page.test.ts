@@ -10,7 +10,7 @@ const respond = (status: number, body?: unknown) =>
 const media = (overrides: Record<string, unknown>) => ({
 	id: 'm1',
 	kind: 'tv',
-	title: 'Titre',
+	title: 'Title',
 	posterUrl: '',
 	genre: '',
 	rating: 0,
@@ -53,12 +53,12 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-describe('page TV/Movies', () => {
-	it('range chaque titre dans la section de son statut et de son type', async () => {
+describe('TV/Movies page', () => {
+	it('puts each title in the section of its status and type', async () => {
 		stubBackend();
 		render(Page);
 
-		await screen.findByRole('button', { name: 'Modifier Ted Lasso' });
+		await screen.findByRole('button', { name: 'Edit Ted Lasso' });
 		expect(within(sectionOf('TV Show Reviews')).getByText('Ted Lasso')).toBeInTheDocument();
 		expect(within(sectionOf('Movie Reviews')).getByText('Barbie')).toBeInTheDocument();
 		expect(within(sectionOf('Currently Watching:')).getByText('The Bear')).toBeInTheDocument();
@@ -68,16 +68,16 @@ describe('page TV/Movies', () => {
 		expect(within(sectionOf('TV Watch List')).queryByText('Heat')).not.toBeInTheDocument();
 	});
 
-	it('affiche la note en étoiles et le genre d’une critique', async () => {
+	it('shows the star rating and genre of a review', async () => {
 		stubBackend();
 		render(Page);
 
-		const card = await screen.findByRole('button', { name: 'Modifier Ted Lasso' });
+		const card = await screen.findByRole('button', { name: 'Edit Ted Lasso' });
 		expect(card).toHaveTextContent('★★★½');
 		expect(card).toHaveTextContent('Comedy');
 	});
 
-	it('passe un titre coché en « vu » avec la date du jour', async () => {
+	it('marks a checked title as “watched” with today’s date', async () => {
 		stubBackend();
 		render(Page);
 
@@ -96,16 +96,16 @@ describe('page TV/Movies', () => {
 		});
 	});
 
-	it('ajoute un film à voir depuis la Movie Watch List', async () => {
+	it('adds a movie to watch from the Movie Watch List', async () => {
 		stubBackend();
 		render(Page);
 
-		await screen.findByRole('button', { name: 'Modifier Heat' });
+		await screen.findByRole('button', { name: 'Edit Heat' });
 		await user.click(
 			within(sectionOf('Movie Watch List')).getByRole('button', { name: 'New Movie' })
 		);
-		await user.type(await screen.findByLabelText('Titre'), 'Alien');
-		await user.click(screen.getByRole('button', { name: 'Enregistrer' }));
+		await user.type(await screen.findByLabelText('Title'), 'Alien');
+		await user.click(screen.getByRole('button', { name: 'Save' }));
 
 		await waitFor(() =>
 			expect(JSON.parse(requestsOf('POST')[0][1].body)).toMatchObject({
@@ -118,31 +118,31 @@ describe('page TV/Movies', () => {
 		);
 	});
 
-	it('déplace un titre vers « Currently Watching » en changeant son statut', async () => {
+	it('moves a title to “Currently Watching” by changing its status', async () => {
 		stubBackend();
 		render(Page);
 
-		await user.click(await screen.findByRole('button', { name: 'Modifier Dune' }));
-		await user.selectOptions(await screen.findByLabelText('Statut'), 'watching');
-		await user.click(screen.getByRole('button', { name: 'Enregistrer' }));
+		await user.click(await screen.findByRole('button', { name: 'Edit Dune' }));
+		await user.selectOptions(await screen.findByLabelText('Status'), 'watching');
+		await user.click(screen.getByRole('button', { name: 'Save' }));
 
 		await waitFor(() => expect(requestsOf('PUT')).toHaveLength(1));
 		expect(requestsOf('PUT')[0][0]).toContain('/media/m4');
 		expect(JSON.parse(requestsOf('PUT')[0][1].body)).toMatchObject({ status: 'watching' });
 	});
 
-	it('supprime un titre après confirmation', async () => {
+	it('deletes a title after confirmation', async () => {
 		stubBackend();
 		render(Page);
 
-		await user.click(await screen.findByRole('button', { name: 'Modifier Heat' }));
-		await user.click(await screen.findByRole('button', { name: 'Supprimer' }));
-		await user.click(await screen.findByRole('button', { name: 'Supprimer' }));
+		await user.click(await screen.findByRole('button', { name: 'Edit Heat' }));
+		await user.click(await screen.findByRole('button', { name: 'Delete' }));
+		await user.click(await screen.findByRole('button', { name: 'Delete' }));
 
 		await waitFor(() => expect(requestsOf('DELETE')).toHaveLength(1));
 		expect(requestsOf('DELETE')[0][0]).toContain('/media/m6');
 		await waitFor(() =>
-			expect(screen.queryByRole('button', { name: 'Modifier Heat' })).not.toBeInTheDocument()
+			expect(screen.queryByRole('button', { name: 'Edit Heat' })).not.toBeInTheDocument()
 		);
 	});
 });

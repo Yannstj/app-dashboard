@@ -53,7 +53,7 @@ export const navigationSections: NavigationSection[] = [
 		items: [
 			{ label: 'Book', icon: BookOpenIcon, href: '/books' },
 			{ label: 'TV/Movies', icon: FilmSlateIcon, href: '/tv-movies' },
-			{ label: 'Travel Plans', icon: AirplaneTiltIcon }
+			{ label: 'Travel Plans', icon: AirplaneTiltIcon, href: '/travel' }
 		]
 	}
 ];

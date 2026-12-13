@@ -31,7 +31,7 @@ afterEach(() => {
 });
 
 describe('ReadingLists', () => {
-	it('range les lignes dans Current Reads ou Up Next selon leur liste', async () => {
+	it('puts rows in Current Reads or Up Next according to their list', async () => {
 		stubBackend();
 		render(ReadingLists);
 
@@ -43,7 +43,7 @@ describe('ReadingLists', () => {
 		expect(within(sectionOf('Up Next:')).queryByDisplayValue('Orgueil et Préjugés')).toBeNull();
 	});
 
-	it('ajoute une ligne vide dans la liste choisie', async () => {
+	it('adds an empty row to the chosen list', async () => {
 		stubBackend();
 		render(ReadingLists);
 
@@ -60,12 +60,12 @@ describe('ReadingLists', () => {
 		});
 	});
 
-	it('retire une ligne', async () => {
+	it('removes a row', async () => {
 		stubBackend();
 		render(ReadingLists);
 
 		const card = (await screen.findByDisplayValue('Fourth Wing')).closest('div')!;
-		await user.click(within(card).getByRole('button', { name: 'Supprimer le temps fort' }));
+		await user.click(within(card).getByRole('button', { name: 'Delete highlight' }));
 
 		await waitFor(() => expect(screen.queryByDisplayValue('Fourth Wing')).not.toBeInTheDocument());
 		expect(requestsOf('DELETE')[0][0]).toContain('/reading-list-items/i2');

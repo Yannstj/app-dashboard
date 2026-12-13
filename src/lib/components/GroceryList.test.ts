@@ -33,7 +33,7 @@ afterEach(() => {
 });
 
 describe('GroceryList', () => {
-	it('affiche les neuf rayons avec leurs articles', async () => {
+	it('shows the nine aisles with their items', async () => {
 		stubBackend();
 		render(GroceryList);
 
@@ -44,7 +44,7 @@ describe('GroceryList', () => {
 		expect(within(cardOf('Misc.')).queryByRole('textbox')).not.toBeInTheDocument();
 	});
 
-	it('ajoute un article vide dans le rayon choisi', async () => {
+	it('adds an empty item to the chosen aisle', async () => {
 		stubBackend();
 		const user = userEvent.setup();
 		render(GroceryList);
@@ -61,7 +61,7 @@ describe('GroceryList', () => {
 		});
 	});
 
-	it('coche un article', async () => {
+	it('checks an item', async () => {
 		stubBackend();
 		const user = userEvent.setup();
 		render(GroceryList);

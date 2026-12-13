@@ -53,7 +53,7 @@
 </script>
 
 <FormDialog
-	title={media ? 'Modifier le titre' : 'Nouveau titre'}
+	title={media ? 'Edit title' : 'New title'}
 	description="TV/Movies"
 	onsubmit={submit}
 	ondelete={media ? ondelete : undefined}
@@ -67,18 +67,18 @@
 				disabled={media !== null}
 				class={[fieldClass, 'mt-1 disabled:bg-slate-100']}
 			>
-				<option value="tv">Série</option>
-				<option value="movie">Film</option>
+				<option value="tv">TV show</option>
+				<option value="movie">Movie</option>
 			</select>
 		</label>
 		<label class="block text-sm font-medium">
-			Titre
+			Title
 			<input bind:value={title} maxlength="200" required class={[fieldClass, 'mt-1']} />
 		</label>
 	</div>
 
 	<label class="block text-sm font-medium">
-		Affiche (adresse web)
+		Poster (web address)
 		<input
 			bind:value={posterUrl}
 			type="url"
@@ -90,7 +90,7 @@
 
 	<div class="grid grid-cols-2 gap-3">
 		<label class="block text-sm font-medium">
-			Statut
+			Status
 			<select bind:value={selectedStatus} class={[fieldClass, 'mt-1']}>
 				{#each watchStatuses as option (option.value)}
 					<option value={option.value}>{option.label}</option>
@@ -105,22 +105,22 @@
 
 	<div class="grid grid-cols-2 gap-3">
 		<label class="block text-sm font-medium">
-			Note
+			Rating
 			<select bind:value={rating} class={[fieldClass, 'mt-1']}>
-				<option value={0}>Pas de note</option>
+				<option value={0}>No rating</option>
 				{#each Array.from({ length: 10 }, (_, index) => index + 1) as halfStars (halfStars)}
 					<option value={halfStars}>{starsOf(halfStars)}</option>
 				{/each}
 			</select>
 		</label>
 		<label class="block text-sm font-medium">
-			Vu le
+			Watched on
 			<input bind:value={watchedOn} type="date" class={[fieldClass, 'mt-1']} />
 		</label>
 	</div>
 
 	<label class="block text-sm font-medium">
-		Critique
+		Review
 		<textarea bind:value={review} maxlength="5000" rows="4" class={[fieldClass, 'mt-1 resize-none']}
 		></textarea>
 	</label>

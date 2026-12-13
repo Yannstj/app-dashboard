@@ -46,7 +46,7 @@
 				<button
 					type="button"
 					onclick={() => remove(image)}
-					aria-label="Retirer l’image"
+					aria-label="Remove image"
 					class="absolute top-2 right-2 rounded bg-white/90 p-1.5 text-slate-600 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 hover:text-red-600"
 				>
 					<TrashIcon class="size-4" />
@@ -60,8 +60,8 @@
 			bind:value={newImageUrl}
 			type="url"
 			maxlength="2000"
-			placeholder="Adresse d’une image (https://…)"
-			aria-label="Adresse de l’image à ajouter"
+			placeholder="Image address (https://…)"
+			aria-label="Image address to add"
 			class="w-full max-w-md rounded-md border border-slate-300 px-3 py-2 text-sm"
 		/>
 		<button
@@ -69,7 +69,7 @@
 			class="flex items-center gap-1 rounded border border-slate-300 px-3 py-1 text-sm hover:bg-slate-100"
 		>
 			<PlusIcon class="size-4" />
-			Ajouter
+			Add
 		</button>
 	</form>
 

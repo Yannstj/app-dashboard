@@ -33,8 +33,8 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-describe('page des habitudes', () => {
-	it('affiche une colonne par habitude', async () => {
+describe('habits page', () => {
+	it('shows one column per habit', async () => {
 		stubBackend();
 		render(Page);
 
@@ -42,21 +42,21 @@ describe('page des habitudes', () => {
 		expect(screen.getByText('Lecture')).toBeInTheDocument();
 	});
 
-	it('affiche un message quand il n’y a aucune habitude', async () => {
+	it('shows a message when there are no habits', async () => {
 		stubBackend({ 'GET /habits': () => respond(200, []) });
 		render(Page);
 
-		expect(await screen.findByText(/Aucune habitude/)).toBeInTheDocument();
+		expect(await screen.findByText(/No habits yet/)).toBeInTheDocument();
 	});
 
-	it('affiche l’erreur du backend', async () => {
+	it('shows the backend error', async () => {
 		stubBackend({ 'GET /habits': () => respond(500, { detail: 'Base indisponible' }) });
 		render(Page);
 
 		expect(await screen.findByRole('alert')).toHaveTextContent('Base indisponible');
 	});
 
-	it('coche un jour et envoie la requête', async () => {
+	it('checks a day and sends the request', async () => {
 		stubBackend();
 		render(Page);
 		const date = toIsoDate(currentMonth(), 1);
@@ -72,7 +72,7 @@ describe('page des habitudes', () => {
 		expect(screen.getByRole('checkbox', { name: `Sport, ${date}` })).toBeChecked();
 	});
 
-	it('annule la coche si le backend refuse', async () => {
+	it('reverts the check if the backend refuses', async () => {
 		const date = toIsoDate(currentMonth(), 1);
 		stubBackend({ [`PUT /habits/a/entries/${date}`]: () => respond(400) });
 		render(Page);
@@ -83,12 +83,12 @@ describe('page des habitudes', () => {
 		expect(screen.getByRole('checkbox', { name: `Sport, ${date}` })).not.toBeChecked();
 	});
 
-	it('ajoute une habitude avec la position suivante', async () => {
+	it('adds a habit with the next position', async () => {
 		stubBackend({ 'POST /habits': () => respond(201, { id: 'c' }) });
 		render(Page);
 
-		await user.type(await screen.findByLabelText('Nom de la nouvelle habitude'), 'Yoga');
-		await user.click(screen.getByRole('button', { name: /Ajouter/ }));
+		await user.type(await screen.findByLabelText('New habit name'), 'Yoga');
+		await user.click(screen.getByRole('button', { name: /Add/ }));
 
 		await waitFor(() => {
 			const post = fetchStub.mock.calls.find(([, init]) => init?.method === 'POST');
@@ -96,12 +96,12 @@ describe('page des habitudes', () => {
 		});
 	});
 
-	it('change de mois', async () => {
+	it('changes month', async () => {
 		stubBackend();
 		render(Page);
 		await screen.findByText('Sport');
 
-		await user.click(screen.getByRole('button', { name: 'Mois suivant' }));
+		await user.click(screen.getByRole('button', { name: 'Next month' }));
 
 		await waitFor(() => {
 			const monthRequests = fetchStub.mock.calls.filter(([url]) => url.includes('entries?month='));
@@ -109,41 +109,41 @@ describe('page des habitudes', () => {
 		});
 	});
 
-	it('archive une habitude et retire sa colonne', async () => {
+	it('archives a habit and removes its column', async () => {
 		stubBackend();
 		render(Page);
 		await screen.findByText('Sport');
 
 		await openHabitMenu('Sport');
-		await user.click(await menuItem('Archiver'));
+		await user.click(await menuItem('Archive'));
 
 		await waitFor(() => expect(screen.queryByText('Sport')).not.toBeInTheDocument());
 		expect(screen.getByText('Lecture')).toBeInTheDocument();
 	});
 
-	it('renomme une habitude', async () => {
+	it('renames a habit', async () => {
 		stubBackend();
 		render(Page);
 		await screen.findByText('Sport');
 
 		await openHabitMenu('Sport');
-		await user.click(await menuItem('Renommer'));
-		const input = await screen.findByLabelText("Nouveau nom de l'habitude");
+		await user.click(await menuItem('Rename'));
+		const input = await screen.findByLabelText('Habit name');
 		await user.clear(input);
 		await user.type(input, 'Course{Enter}');
 
 		expect(await screen.findByText('Course')).toBeInTheDocument();
 	});
 
-	it('supprime une habitude après confirmation et retire sa colonne', async () => {
+	it('deletes a habit after confirmation and removes its column', async () => {
 		stubBackend();
 		render(Page);
 		await screen.findByText('Sport');
 
 		await openHabitMenu('Sport');
-		await user.click(await menuItem('Supprimer'));
+		await user.click(await menuItem('Delete'));
 		await user.click(
-			within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Supprimer' })
+			within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Delete' })
 		);
 
 		await waitFor(() => expect(screen.queryByText('Sport')).not.toBeInTheDocument());

@@ -12,8 +12,8 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-describe('page Journal', () => {
-	it('liste les pages, avec un titre par défaut pour celles sans titre', async () => {
+describe('Journal page', () => {
+	it('lists pages, with a default title for untitled ones', async () => {
 		fetchStub.mockResolvedValue(
 			respond(200, [
 				{ id: 'a', title: 'Dimanche calme', createdAt: '2026-12-13T10:00:00Z', updatedAt: '' },
@@ -26,13 +26,10 @@ describe('page Journal', () => {
 			'href',
 			'/journal/a'
 		);
-		expect(screen.getByRole('link', { name: 'Nouvelle page' })).toHaveAttribute(
-			'href',
-			'/journal/b'
-		);
+		expect(screen.getByRole('link', { name: 'New page' })).toHaveAttribute('href', '/journal/b');
 	});
 
-	it('affiche l’erreur du backend quand la liste ne charge pas', async () => {
+	it('shows the backend error when the list fails to load', async () => {
 		fetchStub.mockResolvedValue(respond(500, { detail: 'Panne' }));
 		render(Page);
 

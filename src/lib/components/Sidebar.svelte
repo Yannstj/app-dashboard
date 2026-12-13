@@ -2,9 +2,15 @@
 	import { Collapsible } from 'bits-ui';
 	import CaretDownIcon from 'phosphor-svelte/lib/CaretDownIcon';
 	import HouseIcon from 'phosphor-svelte/lib/HouseIcon';
-	import { navigationSections, type NavigationItem } from '#lib/navigation.ts';
+	import {
+		navigationSections,
+		type NavigationItem,
+		type NavigationSection
+	} from '#lib/navigation.ts';
 
-	let { currentPath }: { currentPath: string } = $props();
+	type Props = { currentPath: string; sections?: NavigationSection[] };
+
+	let { currentPath, sections = navigationSections }: Props = $props();
 
 	let collapsed = $state(false);
 	// Survol du bord gauche quand le menu est replié : il s'ouvre le temps du survol
@@ -63,7 +69,7 @@
 	<button
 		type="button"
 		onclick={toggle}
-		aria-label={collapsed ? 'Ouvrir le menu' : 'Réduire le menu'}
+		aria-label={collapsed ? 'Open menu' : 'Collapse menu'}
 		class="absolute top-1/2 right-0 z-10 flex h-12 w-4 translate-x-full -translate-y-1/2 flex-col items-center justify-center gap-1 rounded-r-md border border-l-0 border-slate-200 bg-white shadow-sm hover:bg-slate-50"
 	>
 		<span class="block h-3 w-0.5 rounded-full bg-slate-300"></span>
@@ -73,7 +79,7 @@
 	<!-- overflow-hidden : le contenu garde sa largeur et se dévoile avec le conteneur, sans déborder pendant l'animation -->
 	<div class="h-full overflow-hidden">
 		<nav
-			aria-label="Navigation principale"
+			aria-label="Main navigation"
 			class={['h-full w-60 overflow-y-auto p-3', !open && 'invisible']}
 		>
 			<a href="/" aria-current={currentPath === '/' ? 'page' : undefined} class={linkClass('/')}>
@@ -83,7 +89,7 @@
 
 			<hr class="my-3 border-slate-100" />
 
-			{#each navigationSections as section (section.title)}
+			{#each sections as section (section.title)}
 				<Collapsible.Root open class="mb-2">
 					<Collapsible.Trigger
 						class="group flex w-full items-center justify-between px-3 py-2 text-xs font-bold tracking-widest text-slate-400 uppercase hover:text-slate-600"

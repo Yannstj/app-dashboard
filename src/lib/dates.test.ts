@@ -15,39 +15,39 @@ import {
 
 afterEach(() => vi.useRealTimers());
 
-describe('formatage', () => {
-	it('complète le mois et le jour sur deux chiffres', () => {
+describe('formatting', () => {
+	it('pads month and day to two digits', () => {
 		expect(toIsoDate({ year: 2026, month: 3 }, 5)).toBe('2026-03-05');
 		expect(toMonthParam({ year: 2026, month: 12 })).toBe('2026-12');
 	});
 });
 
 describe('shiftMonth', () => {
-	it('avance et recule dans la même année', () => {
+	it('moves forward and back within the same year', () => {
 		expect(shiftMonth({ year: 2026, month: 5 }, 1)).toEqual({ year: 2026, month: 6 });
 		expect(shiftMonth({ year: 2026, month: 5 }, -1)).toEqual({ year: 2026, month: 4 });
 	});
 
-	it('change d’année en décembre et en janvier', () => {
+	it('rolls over the year in December and January', () => {
 		expect(shiftMonth({ year: 2026, month: 12 }, 1)).toEqual({ year: 2027, month: 1 });
 		expect(shiftMonth({ year: 2026, month: 1 }, -1)).toEqual({ year: 2025, month: 12 });
 	});
 });
 
 describe('daysInMonth', () => {
-	it('gère les mois de 30 et 31 jours', () => {
+	it('handles 30 and 31 day months', () => {
 		expect(daysInMonth({ year: 2026, month: 4 })).toBe(30);
 		expect(daysInMonth({ year: 2026, month: 12 })).toBe(31);
 	});
 
-	it('gère février des années bissextiles', () => {
+	it('handles February in leap years', () => {
 		expect(daysInMonth({ year: 2024, month: 2 })).toBe(29);
 		expect(daysInMonth({ year: 2026, month: 2 })).toBe(28);
 	});
 });
 
-describe('date courante', () => {
-	it('utilise le jour local, sans décalage UTC', () => {
+describe('current date', () => {
+	it('uses the local day, without UTC shift', () => {
 		// 23h30 heure locale le 31 décembre : toISOString() donnerait potentiellement le lendemain
 		vi.useFakeTimers();
 		vi.setSystemTime(new Date(2026, 11, 31, 23, 30));
@@ -57,27 +57,27 @@ describe('date courante', () => {
 	});
 });
 
-describe('libellés français', () => {
-	it('nomme le mois et le jour de la semaine', () => {
-		expect(monthLabel({ year: 2026, month: 3 })).toBe('mars 2026');
+describe('English labels', () => {
+	it('names the month and the weekday', () => {
+		expect(monthLabel({ year: 2026, month: 3 })).toBe('March 2026');
 		// Le 1er janvier 2026 est un jeudi
-		expect(weekdayLabel({ year: 2026, month: 1 }, 1)).toMatch(/^jeu/);
+		expect(weekdayLabel({ year: 2026, month: 1 }, 1)).toMatch(/^Thu/);
 	});
 });
 
-describe('semaines du Planner', () => {
-	it('trouve le lundi de la semaine, dimanche compris', () => {
+describe('Planner weeks', () => {
+	it('finds the Monday of the week, Sunday included', () => {
 		expect(mondayOf(new Date(2026, 11, 9))).toBe('2026-12-07');
 		expect(mondayOf(new Date(2026, 11, 7))).toBe('2026-12-07');
 		expect(mondayOf(new Date(2026, 11, 13))).toBe('2026-12-07');
 	});
 
-	it('change de semaine en traversant les mois et les années', () => {
+	it('changes week across months and years', () => {
 		expect(shiftWeek('2026-12-28', 1)).toBe('2027-01-04');
 		expect(shiftWeek('2026-12-07', -1)).toBe('2026-11-30');
 	});
 
-	it('affiche la plage de la semaine', () => {
-		expect(weekLabel('2026-12-07')).toBe('7 déc. – 13 déc.');
+	it('shows the week range', () => {
+		expect(weekLabel('2026-12-07')).toBe('Dec 7 – Dec 13');
 	});
 });

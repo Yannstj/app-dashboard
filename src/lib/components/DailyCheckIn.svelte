@@ -41,8 +41,8 @@
 	<div class="flex items-center justify-between border-b border-slate-200 bg-slate-100 px-4 py-3">
 		<h2 class="text-lg font-bold">Daily Check-In</h2>
 		<span aria-live="polite" class="text-xs text-slate-400">
-			{#if loadFailed}<span class="text-red-700">Erreur de chargement</span>
-			{:else if !checkIn}Chargement…
+			{#if loadFailed}<span class="text-red-700">Loading failed</span>
+			{:else if !checkIn}Loading…
 			{:else}{autosave.label}
 			{/if}
 		</span>
@@ -60,7 +60,7 @@
 						<textarea
 							bind:value={checkIn.gratitude}
 							onblur={autosave.save}
-							placeholder="Écrivez quelque chose..."
+							placeholder="Write something..."
 							rows="2"
 							class={fieldClass}></textarea>
 					</span>
@@ -72,7 +72,7 @@
 						<textarea
 							bind:value={checkIn.affirmation}
 							onblur={autosave.save}
-							placeholder="Écrivez quelque chose..."
+							placeholder="Write something..."
 							rows="2"
 							class={fieldClass}></textarea>
 					</span>

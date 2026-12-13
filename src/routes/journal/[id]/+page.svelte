@@ -58,7 +58,7 @@
 				<button
 					type="button"
 					onclick={() => (confirmingDelete = true)}
-					aria-label="Supprimer la page"
+					aria-label="Delete page"
 					class="rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600"
 				>
 					<TrashIcon class="size-5" />
@@ -72,16 +72,16 @@
 			bind:value={entry.title}
 			onblur={autosave.save}
 			maxlength="200"
-			placeholder="Nouvelle page"
-			aria-label="Titre de la page"
+			placeholder="New page"
+			aria-label="Page title"
 			class="mb-6 w-full bg-transparent text-4xl font-bold outline-none placeholder:text-slate-300"
 		/>
 		<textarea
 			bind:value={entry.content}
 			onblur={autosave.save}
 			maxlength="100000"
-			placeholder="Écris ici..."
-			aria-label="Texte de la page"
+			placeholder="Write here..."
+			aria-label="Page text"
 			class="min-h-[60vh] w-full resize-none bg-transparent leading-relaxed outline-none placeholder:text-slate-300"
 		></textarea>
 	{/if}
@@ -93,7 +93,7 @@
 
 <ConfirmDeleteDialog
 	bind:open={confirmingDelete}
-	title={`Supprimer « ${entry?.title || 'Nouvelle page'} » ?`}
-	description="La page et son texte seront supprimés définitivement."
+	title={`Delete “${entry?.title || 'New page'}”?`}
+	description="The page and its text will be permanently deleted."
 	onconfirm={remove}
 />

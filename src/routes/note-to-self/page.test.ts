@@ -28,15 +28,15 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-describe('page Note to Self', () => {
-	it('affiche la note enregistrée', async () => {
+describe('Note to Self page', () => {
+	it('shows the saved note', async () => {
 		stubBackend();
 		render(Page);
 
 		expect(await screen.findByLabelText('Note to self')).toHaveValue('Pour ma famille');
 	});
 
-	it('enregistre automatiquement 1 s après la dernière frappe', async () => {
+	it('saves automatically 1 s after the last keystroke', async () => {
 		stubBackend();
 		const typist = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
 		render(Page);
@@ -47,10 +47,10 @@ describe('page Note to Self', () => {
 		await vi.advanceTimersByTimeAsync(1000);
 
 		await waitFor(() => expect(savedBodies()).toEqual([{ content: 'Pour ma famille et moi' }]));
-		expect(await screen.findByText('Sauvegardé')).toBeInTheDocument();
+		expect(await screen.findByText('Saved')).toBeInTheDocument();
 	});
 
-	it('n’enregistre rien quand la note n’a pas changé', async () => {
+	it('saves nothing when the note has not changed', async () => {
 		stubBackend();
 		const typist = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
 		render(Page);
@@ -62,7 +62,7 @@ describe('page Note to Self', () => {
 		expect(savedBodies()).toHaveLength(0);
 	});
 
-	it('enregistre ce qui est en attente quand on quitte la page', async () => {
+	it('saves pending changes when leaving the page', async () => {
 		stubBackend();
 		const typist = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
 		const { unmount } = render(Page);
@@ -73,7 +73,7 @@ describe('page Note to Self', () => {
 		await waitFor(() => expect(savedBodies()).toEqual([{ content: 'Pour ma famille vite' }]));
 	});
 
-	it('réessaie au blur après un échec de sauvegarde', async () => {
+	it('retries on blur after a save failure', async () => {
 		stubBackend();
 		const typist = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
 		render(Page);
@@ -84,16 +84,16 @@ describe('page Note to Self', () => {
 		);
 		await typist.type(note, '!');
 		await vi.advanceTimersByTimeAsync(1000);
-		expect(await screen.findByText('Erreur de sauvegarde')).toBeInTheDocument();
+		expect(await screen.findByText('Save failed')).toBeInTheDocument();
 
 		stubBackend();
 		await typist.tab();
 
 		await waitFor(() => expect(savedBodies().at(-1)).toEqual({ content: 'Pour ma famille!' }));
-		expect(await screen.findByText('Sauvegardé')).toBeInTheDocument();
+		expect(await screen.findByText('Saved')).toBeInTheDocument();
 	});
 
-	it('affiche l’erreur quand le chargement échoue, sans proposer d’écrire', async () => {
+	it('shows the error when loading fails, without offering to write', async () => {
 		fetchStub.mockResolvedValue(respond(500, { detail: 'Base indisponible' }));
 		render(Page);
 

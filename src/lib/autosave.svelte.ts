@@ -6,9 +6,9 @@ const AUTOSAVE_DELAY_MS = 1000;
 type SaveStatus = 'saved' | 'pending' | 'error';
 
 const LABELS: Record<SaveStatus, string> = {
-	saved: 'Sauvegardé',
-	pending: 'Enregistrement…',
-	error: 'Erreur de sauvegarde'
+	saved: 'Saved',
+	pending: 'Saving…',
+	error: 'Save failed'
 };
 
 // Sauvegarde automatique 1 s après la dernière frappe, au blur (save) et quand on quitte la page.

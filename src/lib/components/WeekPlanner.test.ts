@@ -40,7 +40,7 @@ afterEach(() => {
 });
 
 describe('WeekPlanner', () => {
-	it('range les tâches et les temps forts dans leur jour', async () => {
+	it('puts tasks and highlights in their day', async () => {
 		stubBackend();
 		render(WeekPlanner, { weekStart: '2026-12-07' });
 
@@ -50,7 +50,7 @@ describe('WeekPlanner', () => {
 		expect(within(sectionOf('Monday')).queryByDisplayValue('Lire 20 min')).not.toBeInTheDocument();
 	});
 
-	it('recharge la semaine demandée quand elle change', async () => {
+	it('reloads the requested week when it changes', async () => {
 		stubBackend();
 		const { rerender } = render(WeekPlanner, { weekStart: '2026-12-07' });
 		await screen.findByDisplayValue('Lire 20 min');
@@ -61,7 +61,7 @@ describe('WeekPlanner', () => {
 		expect(screen.queryByDisplayValue('Lire 20 min')).not.toBeInTheDocument();
 	});
 
-	it('ajoute une tâche au jour choisi pour la semaine affichée', async () => {
+	it('adds a task to the chosen day for the displayed week', async () => {
 		stubBackend();
 		render(WeekPlanner, { weekStart: '2026-12-07' });
 		await screen.findByDisplayValue('Lire 20 min');
@@ -71,9 +71,7 @@ describe('WeekPlanner', () => {
 		);
 
 		await waitFor(() =>
-			expect(
-				within(sectionOf('Weekend To Do')).getAllByLabelText('Libellé de la tâche')
-			).toHaveLength(1)
+			expect(within(sectionOf('Weekend To Do')).getAllByLabelText('Task label')).toHaveLength(1)
 		);
 		expect(JSON.parse(requestsOf('POST')[0][1].body)).toEqual({
 			weekStart: '2026-12-07',
@@ -82,7 +80,7 @@ describe('WeekPlanner', () => {
 		});
 	});
 
-	it('ajoute un temps fort avec l’emoji par défaut', async () => {
+	it('adds a highlight with the default emoji', async () => {
 		stubBackend();
 		render(WeekPlanner, { weekStart: '2026-12-07' });
 		await screen.findByDisplayValue('Lire 20 min');
@@ -92,12 +90,12 @@ describe('WeekPlanner', () => {
 		);
 
 		await waitFor(() =>
-			expect(within(sectionOf('Friday')).getByLabelText('Texte du temps fort')).toBeInTheDocument()
+			expect(within(sectionOf('Friday')).getByLabelText('Highlight text')).toBeInTheDocument()
 		);
 		expect(JSON.parse(requestsOf('POST')[0][1].body)).toMatchObject({ day: 'friday', emoji: '✨' });
 	});
 
-	it('enregistre le texte modifié d’un temps fort', async () => {
+	it('saves the edited text of a highlight', async () => {
 		stubBackend();
 		render(WeekPlanner, { weekStart: '2026-12-07' });
 		const input = await screen.findByDisplayValue('Aller à la salle');
@@ -111,7 +109,7 @@ describe('WeekPlanner', () => {
 		);
 	});
 
-	it('affiche l’erreur du backend quand la semaine ne charge pas', async () => {
+	it('shows the backend error when the week fails to load', async () => {
 		stubBackend({ 'GET /planner/weeks/2026-12-07': () => respond(500, { detail: 'Panne' }) });
 		render(WeekPlanner, { weekStart: '2026-12-07' });
 
