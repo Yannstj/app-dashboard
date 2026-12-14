@@ -10,10 +10,12 @@
 		// Absent on creation: the Delete button is not shown
 		ondelete?: () => void;
 		onclose: () => void;
+		// Failure message of the last save: the dialog stays open with the typed values
+		error?: string | null;
 		children: Snippet;
 	};
 
-	let { title, description, onsubmit, ondelete, onclose, children }: Props = $props();
+	let { title, description, onsubmit, ondelete, onclose, error, children }: Props = $props();
 </script>
 
 <Dialog.Root open onOpenChange={(open) => !open && onclose()}>
@@ -36,6 +38,10 @@
 
 			<form {onsubmit} class="flex flex-col gap-4">
 				{@render children()}
+
+				{#if error}
+					<p role="alert" class="text-sm text-red-700">{error}</p>
+				{/if}
 
 				<div class="flex items-center justify-between">
 					{#if ondelete}

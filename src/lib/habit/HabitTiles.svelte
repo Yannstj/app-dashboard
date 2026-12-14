@@ -10,7 +10,7 @@
 </script>
 
 <div class="grid grid-cols-2 gap-6 md:grid-cols-3 xl:grid-cols-6">
-	<div class={`${textTile} -rotate-0 bg-[#d6dce6] text-lg font-extrabold text-[#3a3a3a] uppercase`}>
+	<div class={`${textTile} bg-[#d6dce6] text-lg font-extrabold text-[#3a3a3a] uppercase`}>
 		A productive day is ahead
 	</div>
 	<img src={photos[0]} alt="" class={tile} />

@@ -1,8 +1,8 @@
 import { jsonBody, request } from '#lib/shared/client.ts';
 import type { Goal, GoalDraft, VisionBoardImage } from '#lib/goal/types.ts';
 
-export function fetchGoals(signal?: AbortSignal): Promise<Goal[]> {
-	return request('/goals', { signal });
+export function fetchGoals(): Promise<Goal[]> {
+	return request('/goals');
 }
 
 export function createGoal(draft: GoalDraft): Promise<{ id: string }> {
@@ -17,8 +17,8 @@ export function deleteGoal(goalId: string): Promise<void> {
 	return request(`/goals/${goalId}`, { method: 'DELETE' });
 }
 
-export function fetchVisionBoardImages(signal?: AbortSignal): Promise<VisionBoardImage[]> {
-	return request('/vision-board-images', { signal });
+export function fetchVisionBoardImages(): Promise<VisionBoardImage[]> {
+	return request('/vision-board-images');
 }
 
 export function addVisionBoardImage(imageUrl: string): Promise<{ id: string }> {

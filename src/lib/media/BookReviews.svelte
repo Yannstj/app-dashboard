@@ -34,7 +34,7 @@
 						{/if}
 						<div class="flex items-center gap-2 text-sm">
 							{#if book.rating}
-								<span aria-label={`${book.rating} out of 5`} class="text-amber-500">
+								<span role="img" aria-label={`${book.rating} out of 5`} class="text-amber-500">
 									{'★'.repeat(book.rating)}
 								</span>
 							{/if}

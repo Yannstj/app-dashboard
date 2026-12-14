@@ -24,6 +24,11 @@
 	const runner = createRunner();
 	const run = runner.run;
 
+	// A new dialog must not open with the error of a previous operation
+	$effect(() => {
+		if (editing) runner.error = null;
+	});
+
 	onMount(() =>
 		run(async () => {
 			trips = await fetchTrips();
@@ -32,11 +37,11 @@
 
 	async function save(draft: TripDraft) {
 		const current = editing;
-		editing = null;
 		await run(async () => {
 			if (current?.trip) await updateTrip(current.trip.id, draft);
 			else await createTrip(draft);
 			trips = await fetchTrips();
+			editing = null;
 		});
 	}
 
@@ -94,6 +99,7 @@
 			editing = null;
 		}}
 		onclose={() => (editing = null)}
+		error={runner.error}
 	/>
 {/if}
 

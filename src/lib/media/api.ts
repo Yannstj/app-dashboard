@@ -9,8 +9,8 @@ import type {
 	ReadingListItem
 } from '#lib/media/types.ts';
 
-export function fetchBooks(signal?: AbortSignal): Promise<Book[]> {
-	return request('/books', { signal });
+export function fetchBooks(): Promise<Book[]> {
+	return request('/books');
 }
 
 export function createBook(draft: BookDraft): Promise<{ id: string }> {
@@ -25,8 +25,8 @@ export function deleteBook(bookId: string): Promise<void> {
 	return request(`/books/${bookId}`, { method: 'DELETE' });
 }
 
-export function fetchReadingListItems(signal?: AbortSignal): Promise<ReadingListItem[]> {
-	return request('/reading-list-items', { signal });
+export function fetchReadingListItems(): Promise<ReadingListItem[]> {
+	return request('/reading-list-items');
 }
 
 export function createReadingListItem(list: ReadingList, emoji: string): Promise<{ id: string }> {
@@ -41,8 +41,8 @@ export function deleteReadingListItem(itemId: string): Promise<void> {
 	return request(`/reading-list-items/${itemId}`, { method: 'DELETE' });
 }
 
-export function fetchMedia(signal?: AbortSignal): Promise<Media[]> {
-	return request('/media', { signal });
+export function fetchMedia(): Promise<Media[]> {
+	return request('/media');
 }
 
 export function createMedia(kind: MediaKind, draft: MediaDraft): Promise<{ id: string }> {

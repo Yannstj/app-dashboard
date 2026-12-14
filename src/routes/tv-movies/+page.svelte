@@ -25,6 +25,11 @@
 	const runner = createRunner();
 	const run = runner.run;
 
+	// A new dialog must not open with the error of a previous operation
+	$effect(() => {
+		if (editing) runner.error = null;
+	});
+
 	onMount(() =>
 		run(async () => {
 			media = await fetchMedia();
@@ -36,11 +41,11 @@
 
 	async function save(kind: MediaKind, draft: MediaDraft) {
 		const current = editing;
-		editing = null;
 		await run(async () => {
 			if (current?.media) await updateMedia(current.media.id, draft);
 			else await createMedia(kind, draft);
 			media = await fetchMedia();
+			editing = null;
 		});
 	}
 
@@ -121,6 +126,7 @@
 			editing = null;
 		}}
 		onclose={() => (editing = null)}
+		error={runner.error}
 	/>
 {/if}
 

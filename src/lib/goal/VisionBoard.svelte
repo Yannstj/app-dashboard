@@ -45,7 +45,7 @@
 	<h3 class="mb-3 text-xl font-semibold">Vision Boards</h3>
 	<ul class="grid gap-4 md:grid-cols-2">
 		{#each images as image (image.id)}
-			<li class="group relative overflow-hidden rounded-lg">
+			<li class="group relative min-h-24 overflow-hidden rounded-lg bg-slate-100">
 				<img src={image.imageUrl} alt="" class="w-full object-cover" />
 				<button
 					type="button"

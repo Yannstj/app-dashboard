@@ -12,6 +12,7 @@
 	let error = $state<string | null>(null);
 
 	$effect(() => {
+		stats = null;
 		const controller = new AbortController();
 		fetchBookStats(year, controller.signal).then(
 			(result) => {

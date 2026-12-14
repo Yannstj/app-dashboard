@@ -67,5 +67,10 @@ export async function init(): Promise<void> {
 			return;
 		}
 	}
-	await manager.signinRedirect();
+	try {
+		await manager.signinRedirect();
+	} catch {
+		// Keycloak unreachable or misconfigured: offer a retry instead of an endless "Signing in…"
+		auth.status = 'anonymous';
+	}
 }

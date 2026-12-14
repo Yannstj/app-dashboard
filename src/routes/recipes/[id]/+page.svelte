@@ -40,6 +40,7 @@
 			await goto(resolve('/recipes'));
 		} catch (cause) {
 			autosave.resume();
+			void autosave.save();
 			error = messageOf(cause);
 		}
 	}

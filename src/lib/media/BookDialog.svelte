@@ -9,9 +9,10 @@
 		onsave: (draft: BookDraft) => void;
 		ondelete: () => void;
 		onclose: () => void;
+		error: string | null;
 	};
 
-	let { book, onsave, ondelete, onclose }: Props = $props();
+	let { book, onsave, ondelete, onclose, error }: Props = $props();
 
 	// The component is recreated on each open: the initial values are intended
 	/* svelte-ignore state_referenced_locally */
@@ -51,6 +52,7 @@
 	onsubmit={submit}
 	ondelete={book ? ondelete : undefined}
 	{onclose}
+	{error}
 >
 	<label class="block text-sm font-medium">
 		Title

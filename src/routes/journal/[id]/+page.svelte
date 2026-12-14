@@ -38,6 +38,7 @@
 			await goto(resolve('/journal'));
 		} catch (cause) {
 			autosave.resume();
+			void autosave.save();
 			error = messageOf(cause);
 		}
 	}

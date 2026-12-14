@@ -50,7 +50,7 @@
 	<h2 class="mb-4 text-3xl font-bold">Priority Habits</h2>
 	<div class="mb-4 flex flex-col gap-3">
 		{#each habits as habit (habit.id)}
-			<HighlightCard highlight={habit} onchange={change} onremove={remove} />
+			<HighlightCard highlight={habit} onchange={change} onremove={remove} maxTextLength={200} />
 		{/each}
 	</div>
 	<button

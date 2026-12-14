@@ -66,7 +66,7 @@ export function weekLabel(weekStart: string): string {
 	return `${format(monday)} – ${format(sunday)}`;
 }
 
-// "8 mai 2024" from a YYYY-MM-DD day, without Date.parse (which would read as UTC)
+// "May 8, 2024" from a YYYY-MM-DD day, without Date.parse (which would read as UTC)
 export function dayLabel(isoDay: string): string {
 	const [year, month, day] = isoDay.split('-').map(Number);
 	return new Date(year, month - 1, day).toLocaleDateString('en-US', {

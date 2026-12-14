@@ -45,7 +45,11 @@ export function createAutosave(read: () => string | null, write: () => Promise<v
 	// Re-run (and timer cancelled) on every content change
 	$effect(() => {
 		const current = read();
-		if (current === null || current === lastSaved) return;
+		if (current === null) return;
+		if (current === lastSaved) {
+			status = 'saved';
+			return;
+		}
 		status = 'pending';
 		const timer = setTimeout(save, AUTOSAVE_DELAY_MS);
 		return () => clearTimeout(timer);

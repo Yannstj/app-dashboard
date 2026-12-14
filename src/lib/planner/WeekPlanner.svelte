@@ -35,6 +35,8 @@
 
 	// Re-runs on every week change; cancels the previous request
 	$effect(() => {
+		tasks = [];
+		highlights = [];
 		const controller = new AbortController();
 		fetchWeek(weekStart, controller.signal).then(
 			(plan) => {
@@ -51,8 +53,10 @@
 
 	const addTaskTo = (day: PlannerDay) =>
 		run(async () => {
-			const { id } = await addTask(weekStart, day);
-			tasks.push({ id, day, label: '', done: false });
+			const week = weekStart;
+			const { id } = await addTask(week, day);
+			// The user may have changed week while the request was running
+			if (week === weekStart) tasks.push({ id, day, label: '', done: false });
 		});
 
 	async function toggleTask(task: MasterTodo, done: boolean) {
@@ -84,8 +88,9 @@
 
 	const addHighlightTo = (day: PlannerDay) =>
 		run(async () => {
-			const { id } = await addHighlight(weekStart, day, DEFAULT_EMOJI);
-			highlights.push({ id, day, emoji: DEFAULT_EMOJI, text: '' });
+			const week = weekStart;
+			const { id } = await addHighlight(week, day, DEFAULT_EMOJI);
+			if (week === weekStart) highlights.push({ id, day, emoji: DEFAULT_EMOJI, text: '' });
 		});
 
 	const changeHighlight = (highlight: PlannerHighlight, emoji: string, text: string) => {

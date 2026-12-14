@@ -8,8 +8,8 @@ import type {
 	RecipeSummary
 } from '#lib/food/types.ts';
 
-export function fetchMealIdeas(signal?: AbortSignal): Promise<MealIdea[]> {
-	return request('/meal-ideas', { signal });
+export function fetchMealIdeas(): Promise<MealIdea[]> {
+	return request('/meal-ideas');
 }
 
 export function createMealIdea(mealType: MealType, name: string): Promise<{ id: string }> {
@@ -24,8 +24,8 @@ export function deleteMealIdea(mealIdeaId: string): Promise<void> {
 	return request(`/meal-ideas/${mealIdeaId}`, { method: 'DELETE' });
 }
 
-export function fetchGroceryItems(signal?: AbortSignal): Promise<GroceryItem[]> {
-	return request('/grocery-items', { signal });
+export function fetchGroceryItems(): Promise<GroceryItem[]> {
+	return request('/grocery-items');
 }
 
 export function createGroceryItem(
@@ -43,12 +43,12 @@ export function deleteGroceryItem(itemId: string): Promise<void> {
 	return request(`/grocery-items/${itemId}`, { method: 'DELETE' });
 }
 
-export function fetchRecipes(signal?: AbortSignal): Promise<RecipeSummary[]> {
-	return request('/recipes', { signal });
+export function fetchRecipes(): Promise<RecipeSummary[]> {
+	return request('/recipes');
 }
 
-export function fetchRecipe(recipeId: string, signal?: AbortSignal): Promise<Recipe> {
-	return request(`/recipes/${recipeId}`, { signal });
+export function fetchRecipe(recipeId: string): Promise<Recipe> {
+	return request(`/recipes/${recipeId}`);
 }
 
 export function createRecipe(recipe: Omit<Recipe, 'id'>): Promise<{ id: string }> {

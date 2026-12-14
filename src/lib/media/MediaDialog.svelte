@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { fieldClass } from '#lib/shared/field-class.ts';
 	import FormDialog from '#lib/shared/FormDialog.svelte';
+	import { todayIso } from '#lib/shared/dates.ts';
 	import { starsOf } from '#lib/shared/rating.ts';
 	import type { Media, MediaDraft, MediaKind, WatchStatus } from '#lib/media/types.ts';
 	import { watchStatuses } from '#lib/media/watch-status.ts';
@@ -14,9 +15,10 @@
 		onsave: (kind: MediaKind, draft: MediaDraft) => void;
 		ondelete: () => void;
 		onclose: () => void;
+		error: string | null;
 	};
 
-	let { media, kind, status, onsave, ondelete, onclose }: Props = $props();
+	let { media, kind, status, onsave, ondelete, onclose, error }: Props = $props();
 
 	// The component is recreated on each open: the initial values are intended
 	/* svelte-ignore state_referenced_locally */
@@ -46,7 +48,8 @@
 			genre: genre.trim(),
 			rating,
 			status: selectedStatus,
-			watchedOn: watchedOn || null,
+			// The API rejects a watched title without a date
+			watchedOn: watchedOn || (selectedStatus === 'watched' ? todayIso() : null),
 			review: review.trim()
 		});
 	}
@@ -58,6 +61,7 @@
 	onsubmit={submit}
 	ondelete={media ? ondelete : undefined}
 	{onclose}
+	{error}
 >
 	<div class="grid grid-cols-[8rem_1fr] gap-3">
 		<label class="block text-sm font-medium">

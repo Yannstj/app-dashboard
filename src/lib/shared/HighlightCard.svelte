@@ -6,9 +6,10 @@
 		highlight: T;
 		onchange: (highlight: T, emoji: string, text: string) => void;
 		onremove: (highlight: T) => void;
+		maxTextLength?: number;
 	};
 
-	let { highlight, onchange, onremove }: Props = $props();
+	let { highlight, onchange, onremove, maxTextLength = 500 }: Props = $props();
 </script>
 
 <div
@@ -24,7 +25,7 @@
 	/>
 	<input
 		value={highlight.text}
-		maxlength="500"
+		maxlength={maxTextLength}
 		placeholder="Write something..."
 		aria-label="Highlight text"
 		onchange={(event) => onchange(highlight, highlight.emoji, event.currentTarget.value)}

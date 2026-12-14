@@ -34,7 +34,7 @@
 						<span class="font-medium">{media.title}</span>
 						<div class="flex items-center gap-2 text-sm">
 							{#if media.rating}
-								<span aria-label={`${media.rating / 2} out of 5`} class="text-amber-500">
+								<span role="img" aria-label={`${media.rating / 2} out of 5`} class="text-amber-500">
 									{starsOf(media.rating)}
 								</span>
 							{/if}

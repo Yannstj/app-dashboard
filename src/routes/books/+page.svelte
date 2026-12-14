@@ -27,6 +27,11 @@
 	const runner = createRunner();
 	const run = runner.run;
 
+	// A new dialog must not open with the error of a previous operation
+	$effect(() => {
+		if (editing) runner.error = null;
+	});
+
 	onMount(() =>
 		run(async () => {
 			books = await fetchBooks();
@@ -35,11 +40,11 @@
 
 	async function save(draft: BookDraft) {
 		const current = editing;
-		editing = null;
 		await run(async () => {
 			if (current?.book) await updateBook(current.book.id, draft);
 			else await createBook(draft);
 			books = await fetchBooks();
+			editing = null;
 		});
 	}
 
@@ -103,6 +108,7 @@
 			editing = null;
 		}}
 		onclose={() => (editing = null)}
+		error={runner.error}
 	/>
 {/if}
 

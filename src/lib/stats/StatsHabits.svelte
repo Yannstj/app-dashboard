@@ -11,6 +11,7 @@
 	let error = $state<string | null>(null);
 
 	$effect(() => {
+		stats = null;
 		const controller = new AbortController();
 		fetchHabitStats(year, controller.signal).then(
 			(result) => {

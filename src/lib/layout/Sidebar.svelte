@@ -14,7 +14,7 @@
 
 	let { currentPath, sections = navigationSections }: Props = $props();
 
-	let collapsed = $state(false);
+	let collapsed = $state(true);
 	// Hovering the left edge while the menu is collapsed: it opens for the duration of the hover
 	let peeking = $state(false);
 	const open = $derived(!collapsed || peeking);

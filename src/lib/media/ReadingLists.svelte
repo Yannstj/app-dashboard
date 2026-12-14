@@ -57,7 +57,7 @@
 			<h2 class="mb-4 text-2xl font-bold">{title}</h2>
 			<div class="mb-3 flex flex-col gap-3">
 				{#each items.filter((item) => item.list === list) as item (item.id)}
-					<HighlightCard highlight={item} onchange={change} onremove={remove} />
+					<HighlightCard highlight={item} onchange={change} onremove={remove} maxTextLength={200} />
 				{/each}
 			</div>
 			<button
