@@ -1,4 +1,4 @@
-import { getAccessToken, signIn } from '#lib/shared/auth.svelte.ts';
+import { authEnabled, getAccessToken, signIn } from '#lib/shared/auth.svelte.ts';
 
 const API_URL: string = import.meta.env.VITE_API_URL;
 
@@ -15,17 +15,19 @@ export class ApiError extends Error {
 const REDIRECT_FLAG = 'auth-redirected';
 
 export async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
-	const token = await getAccessToken();
-	if (!token) {
-		await signIn();
-		throw new ApiError(401, 'Authentication required');
-	}
 	const headers = new Headers(init.headers);
-	headers.set('Authorization', `Bearer ${token}`);
+	if (authEnabled) {
+		const token = await getAccessToken();
+		if (!token) {
+			await signIn();
+			throw new ApiError(401, 'Authentication required');
+		}
+		headers.set('Authorization', `Bearer ${token}`);
+	}
 
 	const response = await fetch(`${API_URL}${path}`, { ...init, headers });
 
-	if (response.status === 401 && !sessionStorage.getItem(REDIRECT_FLAG)) {
+	if (authEnabled && response.status === 401 && !sessionStorage.getItem(REDIRECT_FLAG)) {
 		sessionStorage.setItem(REDIRECT_FLAG, '1');
 		await signIn();
 	}

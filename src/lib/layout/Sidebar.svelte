@@ -3,7 +3,7 @@
 	import CaretDownIcon from 'phosphor-svelte/lib/CaretDownIcon';
 	import HouseIcon from 'phosphor-svelte/lib/HouseIcon';
 	import SignOutIcon from 'phosphor-svelte/lib/SignOutIcon';
-	import { auth, signOut } from '#lib/shared/auth.svelte.ts';
+	import { auth, authEnabled, signOut } from '#lib/shared/auth.svelte.ts';
 	import {
 		navigationSections,
 		type NavigationItem,
@@ -119,18 +119,20 @@
 				{/each}
 			</nav>
 
-			<div class="border-t border-slate-100 p-3">
-				<p class="truncate px-3 pb-1 text-xs text-slate-500">{auth.user?.email}</p>
-				<button
-					type="button"
-					onclick={signOut}
-					aria-label="Sign out"
-					class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-				>
-					<SignOutIcon class="size-5 shrink-0" />
-					Sign out
-				</button>
-			</div>
+			{#if authEnabled}
+				<div class="border-t border-slate-100 p-3">
+					<p class="truncate px-3 pb-1 text-xs text-slate-500">{auth.user?.email}</p>
+					<button
+						type="button"
+						onclick={signOut}
+						aria-label="Sign out"
+						class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+					>
+						<SignOutIcon class="size-5 shrink-0" />
+						Sign out
+					</button>
+				</div>
+			{/if}
 		</div>
 	</div>
 </aside>

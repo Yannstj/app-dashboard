@@ -28,6 +28,8 @@ VITE_API_URL=http://localhost:18080
 # Keycloak (public values, no secret)
 VITE_OIDC_AUTHORITY=http://localhost:18081/realms/dashboard
 VITE_OIDC_CLIENT_ID=dashboard-front
+# false: no login (local use, the API must run with AUTH_ENABLED=false). Anything else keeps it on
+VITE_AUTH_ENABLED=false
 
 # Optional: playlist id (end of the Spotify playlist URL). Missing = "not configured" card.
 VITE_SPOTIFY_JOURNAL_PLAYLIST_ID=

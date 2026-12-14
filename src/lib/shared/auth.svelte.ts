@@ -3,6 +3,9 @@ import { InMemoryWebStorage, UserManager, WebStorageStateStore, type User } from
 
 const CALLBACK_PATH = '/auth/callback';
 
+// VITE_AUTH_ENABLED=false: no login, for local use only. Anything else keeps authentication on
+export const authEnabled = import.meta.env.VITE_AUTH_ENABLED !== 'false';
+
 const manager = new UserManager({
 	authority: import.meta.env.VITE_OIDC_AUTHORITY,
 	client_id: import.meta.env.VITE_OIDC_CLIENT_ID,
@@ -43,6 +46,10 @@ export async function getAccessToken(): Promise<string | null> {
 }
 
 export async function init(): Promise<void> {
+	if (!authEnabled) {
+		auth.status = 'authenticated';
+		return;
+	}
 	const isCallback = location.pathname === CALLBACK_PATH;
 	try {
 		const user = isCallback ? await manager.signinRedirectCallback() : await manager.getUser();
