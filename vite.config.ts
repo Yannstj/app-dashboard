@@ -47,13 +47,7 @@ export default defineConfig(({ mode }) => {
 			environment: 'jsdom',
 			include: ['src/**/*.test.ts'],
 			setupFiles: ['./src/vitest.setup.ts'],
-			env: { VITE_API_URL: 'http://api.test' },
-			coverage: {
-				provider: 'v8',
-				include: ['src/lib/**', 'src/routes/**'],
-				// lcov is the format read by Sonar
-				reporter: ['text', 'lcov']
-			}
+			env: { VITE_API_URL: 'http://api.test' }
 		}
 	};
 });

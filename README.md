@@ -58,16 +58,15 @@ http://localhost:5173
 
 ## Scripts
 
-| Command                 | Purpose                           |
-| ----------------------- | --------------------------------- |
-| `npm run dev`           | development server                |
-| `npm run build`         | static build in `build/`          |
-| `npm run preview`       | preview the build                 |
-| `npm run check`         | svelte-check (types)              |
-| `npm run lint`          | Prettier + ESLint                 |
-| `npm run format`        | format the code                   |
-| `npm test`              | Vitest tests                      |
-| `npm run test:coverage` | tests + coverage (lcov for Sonar) |
+| Command           | Purpose                  |
+| ----------------- | ------------------------ |
+| `npm run dev`     | development server       |
+| `npm run build`   | static build in `build/` |
+| `npm run preview` | preview the build        |
+| `npm run check`   | svelte-check (types)     |
+| `npm run lint`    | Prettier + ESLint        |
+| `npm run format`  | format the code          |
+| `npm test`        | Vitest tests             |
 
 ## Structure
 
@@ -99,7 +98,7 @@ A component used by three or more themes goes in `shared`.
 
 ## CI
 
-`.github/workflows/ci.yml`: `npm ci`, lint, check, build, tests with coverage, SonarQube Cloud analysis.
+`.github/workflows/ci.yml`: `npm ci`, lint, check, build, tests, SonarQube Cloud analysis (no coverage).
 
 ## License
 
