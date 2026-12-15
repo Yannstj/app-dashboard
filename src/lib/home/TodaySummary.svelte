@@ -1,13 +1,22 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { fetchHabits, fetchMonthEntries } from '#lib/habit/api.ts';
 	import { fetchWorkoutRoutine } from '#lib/workout/api.ts';
 	import { fetchEvents, fetchWeek } from '#lib/planner/api.ts';
 	import { currentMonth, mondayOf, plannerDayOf, todayIso, weekDayOf } from '#lib/shared/dates.ts';
+	import { changes } from '#lib/shared/changes.svelte.ts';
 	import { createRunner } from '#lib/shared/errors.svelte.ts';
+	import type { HabitCategory } from '#lib/habit/types.ts';
 	import type { WorkoutDay } from '#lib/workout/types.ts';
 	import type { CalendarEvent, PlannerHighlight, PlannerTask } from '#lib/planner/types.ts';
+
+	const ROUTINE_CATEGORIES: HabitCategory[] = [
+		'morning',
+		'afternoon',
+		'evening',
+		'self_care',
+		'supplement'
+	];
 
 	const today = todayIso();
 	const dateLabel = new Date().toLocaleDateString('en-US', {
@@ -22,31 +31,39 @@
 	let workout = $state<WorkoutDay | null>(null);
 	let habitCount = $state(0);
 	let habitsDone = $state(0);
+	let routineCount = $state(0);
+	let routinesDone = $state(0);
 
 	const runner = createRunner();
 
-	onMount(() =>
+	// Runs at load, then again after each write signalled by another component of the page
+	$effect(() => {
+		void changes.version;
 		runner.run(async () => {
 			const day = plannerDayOf();
 			const month = currentMonth();
-			const [week, monthEvents, routine, habits, entries] = await Promise.all([
+			const [week, monthEvents, workoutDays, habits, routines, entries] = await Promise.all([
 				fetchWeek(mondayOf()),
 				fetchEvents('general', month),
 				fetchWorkoutRoutine(),
 				fetchHabits('tracker'),
+				Promise.all(ROUTINE_CATEGORIES.map((category) => fetchHabits(category))),
 				fetchMonthEntries(month)
 			]);
 			tasks = week.tasks.filter((task) => task.day === day);
 			highlights = week.highlights.filter((highlight) => highlight.day === day);
 			events = monthEvents.filter((event) => event.date === today);
-			workout = routine.find((candidate) => candidate.day === weekDayOf()) ?? null;
+			workout = workoutDays.find((candidate) => candidate.day === weekDayOf()) ?? null;
 			const doneToday = new Set(
 				entries.filter((entry) => entry.date === today && entry.done).map((entry) => entry.habitId)
 			);
 			habitCount = habits.length;
 			habitsDone = habits.filter((habit) => doneToday.has(habit.id)).length;
-		})
-	);
+			const routineHabits = routines.flat();
+			routineCount = routineHabits.length;
+			routinesDone = routineHabits.filter((habit) => doneToday.has(habit.id)).length;
+		});
+	});
 
 	const cardClass = 'rounded-lg border border-slate-200 bg-white p-4';
 	const titleClass = 'mb-2 text-xs font-bold tracking-widest text-slate-400 uppercase';
@@ -102,6 +119,10 @@
 				<a href={resolve('/habits')} class="hover:text-slate-600">Habits</a>
 			</h3>
 			<p class="text-sm">{habitsDone} of {habitCount} done</p>
+			<h3 class={[titleClass, 'mt-4']}>
+				<a href={resolve('/routines')} class="hover:text-slate-600">Routines</a>
+			</h3>
+			<p class="text-sm">{routinesDone} of {routineCount} done</p>
 		</div>
 	</div>
 

@@ -125,6 +125,19 @@ describe('RoutineChecklist', () => {
 		await waitFor(() => expect(screen.queryByDisplayValue('Méditer')).not.toBeInTheDocument());
 	});
 
+	it('sends the deletion once, even on a double click', async () => {
+		stubBackend();
+		render(RoutineChecklist, { title: 'Morning', category: 'morning' });
+		await screen.findByDisplayValue('Méditer');
+
+		await user.click(screen.getByRole('button', { name: 'Delete Méditer' }));
+		const dialog = await screen.findByRole('alertdialog');
+		await user.dblClick(within(dialog).getByRole('button', { name: 'Delete' }));
+
+		await waitFor(() => expect(screen.queryByDisplayValue('Méditer')).not.toBeInTheDocument());
+		expect(requestsOf('DELETE')).toHaveLength(1);
+	});
+
 	it('cancels the deletion without calling the backend', async () => {
 		stubBackend();
 		render(RoutineChecklist, { title: 'Morning', category: 'morning' });

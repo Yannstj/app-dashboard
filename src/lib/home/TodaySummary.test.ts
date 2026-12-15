@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import TodaySummary from '#lib/home/TodaySummary.svelte';
+import { notifyChange } from '#lib/shared/changes.svelte.ts';
 
 const fetchStub = vi.fn();
 const respond = (status: number, body?: unknown) =>
@@ -26,13 +27,23 @@ const backend: Record<string, unknown> = {
 		{ day: 'monday', emoji: '💪', text: 'Push-ups' },
 		{ day: 'tuesday', emoji: '', text: '' }
 	],
-	'/habits?': [
+	'/habits?category=tracker': [
 		{ id: 'a', name: 'Read', position: 1, category: 'tracker' },
 		{ id: 'b', name: 'Sport', position: 2, category: 'tracker' }
 	],
+	'/habits?category=morning': [
+		{ id: 'c', name: 'Stretch', position: 1, category: 'morning' },
+		{ id: 'd', name: 'Journal', position: 2, category: 'morning' }
+	],
+	'/habits?category=afternoon': [],
+	'/habits?category=self_care': [],
+	'/habits?category=supplement': [],
+	'/habits?category=evening': [{ id: 'e', name: 'Floss', position: 1, category: 'evening' }],
 	'/habits/entries': [
 		{ habitId: 'a', date: '2026-12-14', done: true },
-		{ habitId: 'b', date: '2026-12-13', done: true }
+		{ habitId: 'b', date: '2026-12-13', done: true },
+		{ habitId: 'c', date: '2026-12-14', done: true },
+		{ habitId: 'e', date: '2026-12-14', done: true }
 	]
 };
 
@@ -67,6 +78,21 @@ describe('TodaySummary', () => {
 		expect(screen.queryByText('Later')).not.toBeInTheDocument();
 		expect(screen.getByText(/Push-ups/)).toBeInTheDocument();
 		expect(screen.getByText('1 of 2 done')).toBeInTheDocument();
+		expect(screen.getByText('2 of 3 done')).toBeInTheDocument();
+	});
+
+	it('reloads when another component signals a change', async () => {
+		stubBackend();
+		render(TodaySummary);
+		await screen.findByText('Dentist');
+		backend['/calendar-events'] = [
+			{ id: 'e3', calendar: 'general', date: '2026-12-14', title: 'Lunch', status: 'planned' }
+		];
+
+		notifyChange();
+
+		expect(await screen.findByText('Lunch')).toBeInTheDocument();
+		expect(screen.queryByText('Dentist')).not.toBeInTheDocument();
 	});
 
 	it('shows empty states on a quiet day', async () => {
@@ -79,7 +105,7 @@ describe('TodaySummary', () => {
 		expect(screen.getByText('No highlights today')).toBeInTheDocument();
 		expect(screen.getByText('No events today')).toBeInTheDocument();
 		expect(screen.getByText('Rest day')).toBeInTheDocument();
-		expect(screen.getByText('0 of 0 done')).toBeInTheDocument();
+		expect(screen.getAllByText('0 of 0 done')).toHaveLength(2);
 	});
 
 	it('shows the API error', async () => {

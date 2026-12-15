@@ -14,7 +14,7 @@
 <Checkbox.Root
 	bind:checked={() => checked, (value) => onchange(value)}
 	aria-label={label}
-	class="flex size-7 items-center justify-center rounded-md border border-slate-300 bg-white text-white transition-colors hover:border-emerald-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 data-[state=checked]:border-emerald-500 data-[state=checked]:bg-emerald-500"
+	class="flex size-7 shrink-0 items-center justify-center rounded-md border border-slate-300 bg-white text-white transition-colors hover:border-emerald-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 data-[state=checked]:border-emerald-500 data-[state=checked]:bg-emerald-500"
 >
 	{#snippet children({ checked })}
 		{#if checked}

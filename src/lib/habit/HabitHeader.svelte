@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { DropdownMenu } from 'bits-ui';
-	import ArchiveIcon from 'phosphor-svelte/lib/ArchiveIcon';
+	import EyeSlashIcon from 'phosphor-svelte/lib/EyeSlashIcon';
 	import DotsThreeIcon from 'phosphor-svelte/lib/DotsThreeIcon';
 	import PencilSimpleIcon from 'phosphor-svelte/lib/PencilSimpleIcon';
 	import TrashIcon from 'phosphor-svelte/lib/TrashIcon';
@@ -79,7 +79,7 @@
 					Rename
 				</DropdownMenu.Item>
 				<DropdownMenu.Item onSelect={onarchive} class={`${itemClass} text-red-700`}>
-					<ArchiveIcon class="size-4" />
+					<EyeSlashIcon class="size-4" />
 					Archive
 				</DropdownMenu.Item>
 				<DropdownMenu.Item

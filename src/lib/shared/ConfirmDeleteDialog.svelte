@@ -26,7 +26,11 @@
 					Cancel
 				</AlertDialog.Cancel>
 				<AlertDialog.Action
-					onclick={onconfirm}
+					onclick={() => {
+						onconfirm();
+						// Closed right away: a double click must not send the deletion twice
+						open = false;
+					}}
 					class="rounded-md bg-red-600 px-4 py-2 text-sm text-white hover:bg-red-700"
 				>
 					Delete

@@ -24,14 +24,16 @@ export type NavigationSection = {
 	items: NavigationItem[];
 };
 
+// Kept apart from the sections: shown alone at the bottom of the menu
+export const statsEntry: NavigationItem = { label: 'Stats', icon: ChartBarIcon, href: '/stats' };
+
 export const navigationSections: NavigationSection[] = [
 	{
 		title: 'Daily',
 		items: [
 			{ label: 'My Planner', icon: PaperclipIcon, href: '/planner' },
 			{ label: 'Habit Tracker', icon: CheckCircleIcon, href: '/habits' },
-			{ label: 'Journal', icon: BookOpenTextIcon, href: '/journal' },
-			{ label: 'Stats', icon: ChartBarIcon, href: '/stats' }
+			{ label: 'Journal', icon: BookOpenTextIcon, href: '/journal' }
 		]
 	},
 	{

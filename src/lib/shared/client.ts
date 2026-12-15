@@ -36,6 +36,8 @@ export async function request<T>(path: string, init: RequestInit = {}): Promise<
 	if (!response.ok) {
 		if (response.status === 401) throw new ApiError(401, 'Authentication required');
 		if (response.status === 403) throw new ApiError(403, 'Access denied');
+		// The backend message carries the raw id: not meant for the user
+		if (response.status === 404) throw new ApiError(404, 'This item no longer exists');
 		// The backend returns a ProblemDetail ({ detail }) for business errors
 		const problem = await response.json().catch(() => null);
 		throw new ApiError(response.status, problem?.detail ?? `Error ${response.status}`);

@@ -1,11 +1,9 @@
 <script lang="ts">
-	import { Collapsible } from 'bits-ui';
-	import CaretDownIcon from 'phosphor-svelte/lib/CaretDownIcon';
-	import HouseIcon from 'phosphor-svelte/lib/HouseIcon';
 	import SignOutIcon from 'phosphor-svelte/lib/SignOutIcon';
 	import { auth, authEnabled, signOut } from '#lib/shared/auth.svelte.ts';
 	import {
 		navigationSections,
+		statsEntry,
 		type NavigationItem,
 		type NavigationSection
 	} from '#lib/layout/navigation.ts';
@@ -15,14 +13,9 @@
 	let { currentPath, sections = navigationSections }: Props = $props();
 
 	let collapsed = $state(true);
-	// Hovering the left edge while the menu is collapsed: it opens for the duration of the hover
-	let peeking = $state(false);
-	const open = $derived(!collapsed || peeking);
+	const open = $derived(!collapsed);
 
-	function toggle() {
-		collapsed = !collapsed;
-		peeking = false;
-	}
+	const toggle = () => (collapsed = !collapsed);
 
 	// Cmd+K (Mac) / Ctrl+K toggles the menu, even while typing in a field
 	function onkeydown(event: KeyboardEvent) {
@@ -62,17 +55,8 @@
 	{/if}
 {/snippet}
 
-{#if collapsed && !peeking}
-	<div
-		aria-hidden="true"
-		class="fixed top-0 left-0 z-30 h-full w-3"
-		onmouseenter={() => (peeking = true)}
-	></div>
-{/if}
-
 <!-- The menu sits over the page (fixed): it does not shift the page when it opens -->
 <aside
-	onmouseleave={() => (peeking = false)}
 	class={[
 		'fixed top-0 left-0 z-40 h-screen border-r border-slate-200 bg-white transition-[width] duration-300',
 		open ? 'w-60' : 'w-0'
@@ -93,35 +77,22 @@
 	<div class="h-full overflow-hidden">
 		<div class={['flex h-full w-60 flex-col', !open && 'invisible']}>
 			<nav aria-label="Main navigation" class="min-h-0 flex-1 overflow-y-auto p-3">
-				<a href="/" aria-current={currentPath === '/' ? 'page' : undefined} class={linkClass('/')}>
-					<HouseIcon class="size-5 shrink-0" />
-					Home
-				</a>
-
-				<hr class="my-3 border-slate-100" />
-
 				{#each sections as section (section.title)}
-					<Collapsible.Root open class="mb-2">
-						<Collapsible.Trigger
-							class="group flex w-full items-center justify-between px-3 py-2 text-xs font-bold tracking-widest text-slate-400 uppercase hover:text-slate-600"
-						>
+					<section class="mb-2">
+						<h2 class="px-3 py-2 text-xs font-bold tracking-widest text-slate-400 uppercase">
 							{section.title}
-							<CaretDownIcon
-								class="size-3 transition-transform group-data-[state=closed]:-rotate-90"
-							/>
-						</Collapsible.Trigger>
-						<Collapsible.Content>
-							{#each section.items as item (item.label)}
-								{@render entry(item)}
-							{/each}
-						</Collapsible.Content>
-					</Collapsible.Root>
+						</h2>
+						{#each section.items as item (item.label)}
+							{@render entry(item)}
+						{/each}
+					</section>
 				{/each}
 			</nav>
 
-			{#if authEnabled}
-				<div class="border-t border-slate-100 p-3">
-					<p class="truncate px-3 pb-1 text-xs text-slate-500">{auth.user?.email}</p>
+			<div class="border-t border-slate-100 p-3">
+				{@render entry(statsEntry)}
+				{#if authEnabled}
+					<p class="truncate px-3 pt-2 pb-1 text-xs text-slate-500">{auth.user?.email}</p>
 					<button
 						type="button"
 						onclick={signOut}
@@ -131,8 +102,8 @@
 						<SignOutIcon class="size-5 shrink-0" />
 						Sign out
 					</button>
-				</div>
-			{/if}
+				{/if}
+			</div>
 		</div>
 	</div>
 </aside>

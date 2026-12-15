@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { notifyChange } from '#lib/shared/changes.svelte.ts';
 	import { createRunner } from '#lib/shared/errors.svelte.ts';
 	import { onMount } from 'svelte';
-	import ArchiveIcon from 'phosphor-svelte/lib/ArchiveIcon';
+	import EyeSlashIcon from 'phosphor-svelte/lib/EyeSlashIcon';
 	import PlusIcon from 'phosphor-svelte/lib/PlusIcon';
 	import TrashIcon from 'phosphor-svelte/lib/TrashIcon';
 	import {
@@ -49,6 +50,7 @@
 		await run(async () => {
 			try {
 				await setEntry(habit.id, today, done);
+				notifyChange();
 			} catch (cause) {
 				doneById[habit.id] = previous;
 				throw cause;
@@ -73,6 +75,7 @@
 		await run(async () => {
 			await archiveHabit(habit.id);
 			habits = habits.filter((candidate) => candidate.id !== habit.id);
+			notifyChange();
 		});
 	}
 
@@ -80,6 +83,7 @@
 		await run(async () => {
 			await deleteHabit(habit.id);
 			habits = habits.filter((candidate) => candidate.id !== habit.id);
+			notifyChange();
 		});
 	}
 
@@ -88,6 +92,7 @@
 		await run(async () => {
 			await createHabit('New task', nextPosition, category);
 			habits = await fetchHabits(category);
+			notifyChange();
 		});
 	}
 </script>
@@ -113,24 +118,26 @@
 						doneById[habit.id] && 'text-slate-400 line-through'
 					]}
 				/>
-				<button
-					type="button"
-					onclick={() => archive(habit)}
-					aria-label={`Archive ${habit.name}`}
-					title="Archive (hide but keep history)"
-					class="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
-				>
-					<ArchiveIcon class="size-4" />
-				</button>
-				<button
-					type="button"
-					onclick={() => (habitToDelete = habit)}
-					aria-label={`Delete ${habit.name}`}
-					title="Delete permanently"
-					class="rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600"
-				>
-					<TrashIcon class="size-4" />
-				</button>
+				<div class="flex shrink-0 items-center">
+					<button
+						type="button"
+						onclick={() => (habitToDelete = habit)}
+						aria-label={`Delete ${habit.name}`}
+						title="Delete permanently"
+						class="rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600"
+					>
+						<TrashIcon class="size-4" />
+					</button>
+					<button
+						type="button"
+						onclick={() => archive(habit)}
+						aria-label={`Archive ${habit.name}`}
+						title="Archive (hide but keep history)"
+						class="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+					>
+						<EyeSlashIcon class="size-4" />
+					</button>
+				</div>
 			</li>
 		{/each}
 	</ul>

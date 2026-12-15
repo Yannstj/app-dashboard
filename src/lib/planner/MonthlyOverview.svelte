@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { notifyChange } from '#lib/shared/changes.svelte.ts';
 	import { messageOf } from '#lib/shared/errors.svelte.ts';
 	import { Calendar } from 'bits-ui';
 	import { getLocalTimeZone, today, type DateValue } from '@internationalized/date';
@@ -53,6 +54,7 @@
 			return;
 		}
 		reloads++;
+		notifyChange();
 	}
 
 	const save = (draft: CalendarEventDraft) => {
