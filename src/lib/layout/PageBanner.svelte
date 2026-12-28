@@ -1,25 +1,48 @@
 <script lang="ts">
-	import HouseIcon from 'phosphor-svelte/lib/HouseIcon';
 	import { page } from '$app/state';
-	import banner from '#lib/assets/banner.jpg';
+	import home from '#lib/assets/home.svg';
+	import wordmark from '#lib/assets/wordmark.svg';
 
 	let { title }: { title: string } = $props();
+
+	// Pills of the brand banner (width in px, color), repeated to fill any screen width
+	const pills = [
+		{ width: 200, color: '#f7b6c8' },
+		{ width: 120, color: '#fcd0a8' },
+		{ width: 240, color: '#fbe8a0' },
+		{ width: 104, color: '#b8e6cf' },
+		{ width: 180, color: '#b3d9f5' },
+		{ width: 160, color: '#d2c0f2' }
+	];
+	const strip = Array.from({ length: 4 }, () => pills).flat();
 </script>
 
-<header class="relative h-[min(260px,30vw)] w-full overflow-hidden">
-	<img src={banner} alt="" class="size-full object-cover object-[center_80%]" />
-	<!-- Discreet: a translucent icon, only off the home page -->
-	{#if page.url.pathname !== '/'}
-		<a
-			href="/"
-			aria-label="Home"
-			title="Home"
-			class="absolute top-4 left-10 z-10 rounded-full bg-white/15 p-2 text-white/80 backdrop-blur-sm transition-colors hover:bg-white/30 hover:text-white"
-		>
-			<HouseIcon class="size-5" />
-		</a>
-	{/if}
-	<h1 class="absolute inset-0 flex items-center px-10 text-3xl font-bold text-white drop-shadow-lg">
-		{title}
-	</h1>
+<!-- Full-bleed out of the centered page column -->
+<header class="ml-[calc(50%-50vw)] w-screen overflow-hidden bg-[#fbf8fd]" aria-label={title}>
+	<div class="-ml-15 flex gap-4" aria-hidden="true">
+		{#each strip as pill, index (index)}
+			<div
+				class="h-26 shrink-0 rounded-full"
+				style:width="{pill.width}px"
+				style:background-color={pill.color}
+			></div>
+		{/each}
+	</div>
+	<div class="mx-auto flex max-w-360 items-center justify-between gap-6 px-10 py-4">
+		<img src={wordmark} alt="colored_sekai" class="h-26 max-w-[60%] object-contain object-left" />
+		<div class="flex items-center gap-3">
+			{#if page.url.pathname !== '/'}
+				<a
+					href="/"
+					aria-label="Home"
+					title="Home (H)"
+					aria-keyshortcuts="H"
+					class="rounded-full p-1 transition-colors hover:bg-[#2e2a3b]/10"
+				>
+					<img src={home} alt="" class="size-9" />
+				</a>
+			{/if}
+			<h1 class="text-3xl font-bold text-[#2e2a3b]">{title}</h1>
+		</div>
+	</div>
 </header>

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { tick } from 'svelte';
+	import { goto } from '$app/navigation';
 	import SignOutIcon from 'phosphor-svelte/lib/SignOutIcon';
 	import { auth, authEnabled, signOut } from '#lib/shared/auth.svelte.ts';
 	import {
@@ -14,15 +16,82 @@
 
 	let collapsed = $state(true);
 	const open = $derived(!collapsed);
+	let sidebar: HTMLElement;
 
-	const toggle = () => (collapsed = !collapsed);
+	let returnFocus: HTMLElement | null = null;
+
+	const links = () => [...sidebar.querySelectorAll<HTMLAnchorElement>('a[href]')];
+
+	async function show() {
+		returnFocus = document.activeElement as HTMLElement | null;
+		collapsed = false;
+		// Wait for the menu to become visible: a hidden element cannot take the focus
+		await tick();
+		(links().find((link) => link.getAttribute('aria-current') === 'page') ?? links()[0])?.focus();
+	}
+
+	// Closing without choosing a page gives the focus back to where it was
+	function dismiss() {
+		collapsed = true;
+		returnFocus?.focus();
+		returnFocus = null;
+	}
+
+	const toggle = () => (open ? dismiss() : show());
+	const close = () => (collapsed = true);
 
 	// Cmd+K (Mac) / Ctrl+K toggles the menu, even while typing in a field
 	function onkeydown(event: KeyboardEvent) {
 		if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
 			event.preventDefault();
 			toggle();
+		} else if (event.key === 'Escape' && open) {
+			dismiss();
+		} else if (isHomeShortcut(event)) {
+			event.preventDefault();
+			close();
+			goto('/');
+		} else if (open && sidebar.contains(document.activeElement)) {
+			moveFocus(event);
 		}
+	}
+
+	// "h" alone goes home, but never while typing, with a dialog open, or with a modifier held
+	function isHomeShortcut(event: KeyboardEvent) {
+		const typing =
+			event.target instanceof Element &&
+			event.target.closest('input, textarea, select, [contenteditable], [role="textbox"]');
+		return (
+			event.key.toLowerCase() === 'h' &&
+			!event.metaKey &&
+			!event.ctrlKey &&
+			!event.altKey &&
+			!event.shiftKey &&
+			!event.repeat &&
+			!event.defaultPrevented &&
+			!typing &&
+			!document.querySelector('[role="dialog"]') &&
+			currentPath !== '/'
+		);
+	}
+
+	// Arrows only act while the focus is inside the menu: the page keeps its own keys
+	function moveFocus(event: KeyboardEvent) {
+		const items = links();
+		const current = items.indexOf(document.activeElement as HTMLAnchorElement);
+		const target = {
+			ArrowDown: (current + 1) % items.length,
+			ArrowUp: (current - 1 + items.length) % items.length,
+			Home: 0,
+			End: items.length - 1
+		}[event.key];
+		if (target === undefined) return;
+		event.preventDefault();
+		items[target].focus();
+	}
+
+	function onpointerdown(event: PointerEvent) {
+		if (open && !sidebar.contains(event.target as Node)) close();
 	}
 
 	const itemClass = 'flex items-center gap-3 rounded-lg px-3 py-2 text-sm';
@@ -34,7 +103,7 @@
 	];
 </script>
 
-<svelte:window {onkeydown} />
+<svelte:window {onkeydown} {onpointerdown} />
 
 {#snippet entry(item: NavigationItem)}
 	{@const Icon = item.icon}
@@ -42,6 +111,7 @@
 		<a
 			href={item.href}
 			aria-current={currentPath === item.href ? 'page' : undefined}
+			onclick={close}
 			class={linkClass(item.href)}
 		>
 			<Icon class="size-5 shrink-0" />
@@ -57,6 +127,7 @@
 
 <!-- The menu sits over the page (fixed): it does not shift the page when it opens -->
 <aside
+	bind:this={sidebar}
 	class={[
 		'fixed top-0 left-0 z-40 h-screen border-r border-slate-200 bg-white transition-[width] duration-300',
 		open ? 'w-60' : 'w-0'

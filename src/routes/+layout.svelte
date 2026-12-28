@@ -19,9 +19,14 @@
 {#if auth.status === 'authenticated'}
 	<Sidebar currentPath={page.url.pathname} />
 	<!-- Recreates the page when the URL changes, even on a dynamic route (journal/[id] to another id) -->
-	{#key page.url.pathname}
-		{@render children()}
-	{/key}
+	<!-- The outer element clips the full-bleed banner (100vw) without cutting it to the column -->
+	<div class="overflow-x-clip">
+		<div class="mx-auto max-w-360">
+			{#key page.url.pathname}
+				{@render children()}
+			{/key}
+		</div>
+	</div>
 {:else if auth.status === 'anonymous'}
 	<main class="flex h-screen flex-col items-center justify-center gap-3 text-slate-500">
 		<p>Sign-in failed.</p>
