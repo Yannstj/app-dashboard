@@ -1,1 +1,45 @@
 @import 'tailwindcss';
+
+/*
+ * Colors of the app. Change them here only.
+ *
+ * `slate` (neutrals) and `emerald` (accent) keep their Tailwind names, so every `bg-slate-100`,
+ * `text-emerald-700`… of the components follows, but they no longer hold the default Tailwind
+ * colors: warm beiges for the neutrals, pine greens for the accent.
+ * The other colors (red for errors, the pastels of the statuses and categories) stay the Tailwind ones.
+ */
+@theme {
+	/* Page background; the cards and the menu stay white on top of it */
+	--color-page: #fbf7ee;
+
+	/* Neutrals: 50-300 surfaces and borders, 400 decoration only, 500-900 text (500 and above are readable) */
+	--color-slate-50: #faf7ef;
+	--color-slate-100: #f3ecdb;
+	--color-slate-200: #e8dfca;
+	--color-slate-300: #d6c9a8;
+	--color-slate-400: #9aa08c;
+	--color-slate-500: #667561;
+	--color-slate-600: #4a5a48;
+	--color-slate-700: #3a4a3c;
+	--color-slate-800: #2b3f31;
+	--color-slate-900: #1e3327;
+
+	/* Accent: checkmarks, main buttons, success */
+	--color-emerald-50: #f1f5ec;
+	--color-emerald-100: #e1ebd9;
+	--color-emerald-200: #c5d6b8;
+	--color-emerald-300: #a1b58c;
+	--color-emerald-400: #8da98b;
+	--color-emerald-500: #6f8d6a;
+	--color-emerald-600: #4e6c50;
+	--color-emerald-700: #3d5a40;
+	--color-emerald-800: #2f4b3a;
+	--color-emerald-900: #1e3327;
+}
+
+@layer base {
+	body {
+		background-color: var(--color-page);
+		color: var(--color-slate-900);
+	}
+}
