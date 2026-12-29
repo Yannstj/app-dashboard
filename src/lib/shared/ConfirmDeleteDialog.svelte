@@ -15,7 +15,7 @@
 	<AlertDialog.Portal>
 		<AlertDialog.Overlay class="fixed inset-0 z-50 bg-black/40" />
 		<AlertDialog.Content
-			class="fixed top-1/2 left-1/2 z-50 w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-xl bg-white p-6 shadow-2xl"
+			class="fixed top-1/2 left-1/2 z-50 w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-xl bg-surface p-6 shadow-2xl"
 		>
 			<AlertDialog.Title class="text-lg font-semibold">{title}</AlertDialog.Title>
 			<AlertDialog.Description class="mt-2 text-sm text-slate-600">

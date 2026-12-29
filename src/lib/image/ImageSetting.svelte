@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { createRunner } from '#lib/shared/errors.svelte.ts';
-	import { customImages, removeImage, replaceImage } from '#lib/image/images.svelte.ts';
+	import { customImage, removeImage, replaceImage } from '#lib/image/images.svelte.ts';
 	import type { ImageKind } from '#lib/image/types.ts';
 
 	type Props = {
@@ -21,7 +21,7 @@
 	let busy = $state(false);
 	let input: HTMLInputElement;
 
-	const custom = $derived(kind === 'banner' ? customImages.banner : customImages.profile);
+	const custom = $derived(customImage(kind));
 	const preview = $derived(custom ?? defaultSrc);
 
 	async function choose(event: Event) {

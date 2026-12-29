@@ -27,7 +27,7 @@
 							type="button"
 							onclick={() => onselect(item)}
 							aria-label={`Edit ${item.title}`}
-							class="flex w-full items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-4 text-left shadow-sm hover:shadow-md"
+							class="flex w-full items-center gap-3 rounded-xl border border-slate-200 bg-surface px-4 py-4 text-left shadow-sm hover:shadow-md"
 						>
 							<span aria-hidden="true" class="text-xl">{item.kind === 'tv' ? '📺' : '🎬'}</span>
 							{item.title}

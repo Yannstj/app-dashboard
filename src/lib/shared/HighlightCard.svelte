@@ -13,7 +13,7 @@
 </script>
 
 <div
-	class="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-4 shadow-sm"
+	class="group flex items-center gap-3 rounded-xl border border-slate-200 bg-surface px-4 py-4 shadow-sm"
 >
 	<!-- A text field is enough for the emoji: the system emoji picker fills it -->
 	<input

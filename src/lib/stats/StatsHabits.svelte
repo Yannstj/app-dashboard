@@ -41,7 +41,7 @@
 
 <section
 	aria-labelledby="stats-habits"
-	class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+	class="rounded-xl border border-slate-200 bg-surface p-6 shadow-sm"
 >
 	<h2 id="stats-habits" class="mb-5 border-b border-slate-100 pb-3 text-2xl font-bold">Habits</h2>
 	{#if error}

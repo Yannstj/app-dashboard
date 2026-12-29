@@ -9,8 +9,9 @@
  * The other colors (red for errors, the pastels of the statuses and categories) stay the Tailwind ones.
  */
 @theme {
-	/* Page background; the cards and the menu stay white on top of it */
+	/* Page background, and the surface of the cards, the menu and the dialogs on top of it */
 	--color-page: #fbf7ee;
+	--color-surface: #ffffff;
 
 	/* Neutrals: 50-300 surfaces and borders, 400 decoration only, 500-900 text (500 and above are readable) */
 	--color-slate-50: #faf7ef;
@@ -35,6 +36,58 @@
 	--color-emerald-700: #3d5a40;
 	--color-emerald-800: #2f4b3a;
 	--color-emerald-900: #1e3327;
+}
+
+/*
+ * Dark mode: the same variables, redefined while the page carries the `dark` class (see theme.svelte.ts).
+ * Neutrals become navy, the accent becomes sky blue. The scale is read the same way: 50-300 surfaces
+ * and borders, 400 decoration only, 500-900 text, from the dimmest to the brightest.
+ * Not inside @theme: a theme variable cannot change with a class.
+ */
+:root.dark {
+	color-scheme: dark;
+
+	--color-page: #0b1220;
+	--color-surface: #111b2e;
+
+	--color-slate-50: #101a2d;
+	--color-slate-100: #17243b;
+	--color-slate-200: #22324f;
+	--color-slate-300: #33466a;
+	--color-slate-400: #5f7194;
+	--color-slate-500: #94a6c4;
+	--color-slate-600: #b4c2da;
+	--color-slate-700: #cbd6e8;
+	--color-slate-800: #e0e8f3;
+	--color-slate-900: #eef3fa;
+
+	/* 600 is the background of the main buttons, with white text: deeper than the sky blue of the texts */
+	--color-emerald-50: #0f2233;
+	--color-emerald-100: #142c43;
+	--color-emerald-200: #1d4262;
+	--color-emerald-300: #2d6a99;
+	--color-emerald-400: #5fb3e6;
+	--color-emerald-500: #7cc4ee;
+	--color-emerald-600: #2b7bb3;
+	--color-emerald-700: #7cc4ee;
+	--color-emerald-800: #a6d8f5;
+	--color-emerald-900: #cfe9fa;
+
+	/* Pastel chips (statuses, categories) and errors: dimmed backgrounds, brighter text */
+	--color-red-50: #2a1418;
+	--color-red-100: #3a1a20;
+	--color-red-600: #f87171;
+	--color-red-700: #f87171;
+	--color-green-100: #12301f;
+	--color-green-800: #86efac;
+	--color-orange-100: #3a2512;
+	--color-blue-100: #142c43;
+	--color-blue-700: #7cc4ee;
+	--color-purple-100: #2a1f42;
+	--color-purple-700: #c4b5fd;
+	--color-pink-100: #3a1a2c;
+	--color-amber-500: #fbbf24;
+	--color-amber-700: #fbbf24;
 }
 
 @layer base {

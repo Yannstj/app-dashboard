@@ -6,11 +6,13 @@
 	import { auth, init, signIn } from '#lib/shared/auth.svelte.ts';
 	import { loadImages } from '#lib/image/images.svelte.ts';
 	import Sidebar from '#lib/layout/Sidebar.svelte';
+	import { initTheme } from '#lib/theme/theme.svelte.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 
 	onMount(init);
+	onMount(initTheme);
 
 	// A failure keeps the default banner and photo
 	$effect(() => {
@@ -24,10 +26,10 @@
 
 {#if auth.status === 'authenticated'}
 	<Sidebar currentPath={page.url.pathname} />
-	<!-- Recreates the page when the URL changes, even on a dynamic route (journal/[id] to another id) -->
 	<!-- The outer element clips the full-bleed banner (100vw) without cutting it to the column -->
 	<div class="overflow-x-clip">
 		<div class="mx-auto max-w-360">
+			<!-- Recreates the page when the URL changes, even on a dynamic route (journal/[id] to another id) -->
 			{#key page.url.pathname}
 				{@render children()}
 			{/key}

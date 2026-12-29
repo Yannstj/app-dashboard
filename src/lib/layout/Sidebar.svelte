@@ -130,7 +130,7 @@
 <aside
 	bind:this={sidebar}
 	class={[
-		'fixed top-0 left-0 z-40 h-screen border-r border-slate-200 bg-white transition-[width] duration-300',
+		'fixed top-0 left-0 z-40 h-screen border-r border-slate-200 bg-surface transition-[width] duration-300',
 		open ? 'w-60' : 'w-0'
 	]}
 >
@@ -139,10 +139,10 @@
 		onclick={toggle}
 		aria-label={collapsed ? 'Open menu' : 'Collapse menu'}
 		aria-keyshortcuts="Meta+K Control+K"
-		class="absolute top-1/2 right-0 z-10 flex h-12 w-4 translate-x-full -translate-y-1/2 flex-col items-center justify-center gap-1 rounded-r-md border border-l-0 border-slate-200 bg-white shadow-sm hover:bg-slate-50"
+		class="absolute top-1/2 right-0 z-10 flex h-12 w-4 translate-x-full -translate-y-1/2 flex-col items-center justify-center gap-1 rounded-r-md border border-l-0 border-slate-300 bg-surface shadow-sm hover:bg-slate-100"
 	>
-		<span class="block h-3 w-0.5 rounded-full bg-slate-300"></span>
-		<span class="block h-3 w-0.5 rounded-full bg-slate-300"></span>
+		<span class="block h-3 w-0.5 rounded-full bg-slate-400"></span>
+		<span class="block h-3 w-0.5 rounded-full bg-slate-400"></span>
 	</button>
 
 	<!-- overflow-hidden: the content keeps its width and is revealed with the container, without overflowing during the animation -->

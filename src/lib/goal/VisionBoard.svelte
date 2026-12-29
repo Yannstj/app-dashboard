@@ -51,7 +51,7 @@
 					type="button"
 					onclick={() => remove(image)}
 					aria-label="Remove image"
-					class="absolute top-2 right-2 rounded bg-white/90 p-1.5 text-slate-600 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 hover:text-red-600"
+					class="absolute top-2 right-2 rounded bg-surface/90 p-1.5 text-slate-600 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 hover:text-red-600"
 				>
 					<TrashIcon class="size-4" />
 				</button>

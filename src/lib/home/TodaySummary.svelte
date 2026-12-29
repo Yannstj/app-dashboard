@@ -65,7 +65,7 @@
 		});
 	});
 
-	const cardClass = 'rounded-lg border border-slate-200 bg-white p-4';
+	const cardClass = 'rounded-lg border border-slate-200 bg-surface p-4';
 	const titleClass = 'mb-2 text-xs font-bold tracking-widest text-slate-400 uppercase';
 	const emptyClass = 'text-sm text-slate-400';
 </script>

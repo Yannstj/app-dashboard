@@ -72,7 +72,7 @@
 				// Without this, Bits returns focus to the button on close: the rename field loses focus
 				// and its onblur cancels the edit immediately
 				onCloseAutoFocus={(event) => event.preventDefault()}
-				class="z-10 min-w-36 rounded-md border border-slate-200 bg-white p-1 shadow-md"
+				class="z-10 min-w-36 rounded-md border border-slate-200 bg-surface p-1 shadow-md"
 			>
 				<DropdownMenu.Item onSelect={startEditing} class={itemClass}>
 					<PencilSimpleIcon class="size-4" />
