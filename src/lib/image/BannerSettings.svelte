@@ -3,7 +3,11 @@
 	import type { ImageKind } from '#lib/image/types.ts';
 	import { theme, type Theme } from '#lib/theme/theme.svelte.ts';
 
-	const kinds: Record<Theme, ImageKind> = { white: 'banner', sand: 'banner_sand', dark: 'banner_dark' };
+	const kinds: Record<Theme, ImageKind> = {
+		white: 'banner',
+		sand: 'banner_sand',
+		dark: 'banner_dark'
+	};
 
 	const kind = $derived(kinds[theme.current]);
 	const hint = $derived(

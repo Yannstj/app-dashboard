@@ -13,7 +13,14 @@
 	// Brand banner of each theme, and the image of the user that replaces it
 	const brands: Record<
 		Theme,
-		{ kind: ImageKind; background: string; text: string; hover: string; wordmark: string; home: string }
+		{
+			kind: ImageKind;
+			background: string;
+			text: string;
+			hover: string;
+			wordmark: string;
+			home: string;
+		}
 	> = {
 		white: {
 			kind: 'banner',
@@ -82,7 +89,10 @@
 {/snippet}
 
 <!-- Full-bleed out of the centered page column -->
-<header class={['ml-[calc(50%-50vw)] w-screen overflow-hidden', colors.background]} aria-label={title}>
+<header
+	class={['ml-[calc(50%-50vw)] w-screen overflow-hidden', colors.background]}
+	aria-label={title}
+>
 	{#if customBanner}
 		<!-- The image of the user replaces the whole brand banner -->
 		<div class="relative h-56">
