@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { initTheme, setTheme } from '#lib/theme/theme.svelte.ts';
+import { initTheme, setTheme, theme } from '#lib/theme/theme.svelte.ts';
 
 // jsdom has no matchMedia: a stand-in whose answer the tests control
 let systemDark = false;
@@ -25,30 +25,40 @@ beforeEach(() => {
 	}));
 });
 afterEach(() => {
-	document.documentElement.classList.remove('dark');
+	document.documentElement.classList.remove('dark', 'sand');
 	vi.unstubAllGlobals();
 });
 
 const isDark = () => document.documentElement.classList.contains('dark');
+const isSand = () => document.documentElement.classList.contains('sand');
 
 describe('theme', () => {
-	it('follows the system setting by default, live', () => {
+	it('follows the system setting by default, live, between white and dark', () => {
 		systemDark = true;
 		initTheme();
 		expect(isDark()).toBe(true);
+		expect(theme.current).toBe('dark');
 
 		changeSystemTo(false);
 		expect(isDark()).toBe(false);
+		expect(isSand()).toBe(false);
+		expect(theme.current).toBe('white');
 	});
 
-	it('forces dark or light whatever the system says', () => {
+	it('forces a theme whatever the system says', () => {
 		initTheme();
 
 		setTheme('dark');
 		expect(isDark()).toBe(true);
 
 		changeSystemTo(true);
-		setTheme('light');
+		setTheme('sand');
+		expect(isSand()).toBe(true);
+		expect(isDark()).toBe(false);
+		expect(theme.current).toBe('sand');
+
+		setTheme('white');
+		expect(isSand()).toBe(false);
 		expect(isDark()).toBe(false);
 	});
 
@@ -61,9 +71,15 @@ describe('theme', () => {
 	});
 
 	it('restores the stored choice at start', () => {
-		localStorage.setItem('theme', 'dark');
+		localStorage.setItem('theme', 'sand');
 		initTheme();
-		expect(isDark()).toBe(true);
+		expect(isSand()).toBe(true);
+	});
+
+	it('forgets the "light" choice of the previous versions', () => {
+		localStorage.setItem('theme', 'light');
+		initTheme();
+		expect(theme.preference).toBe('system');
 	});
 
 	it('stops following the system once cleaned up', () => {

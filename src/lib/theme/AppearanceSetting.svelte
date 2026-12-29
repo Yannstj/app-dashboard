@@ -3,7 +3,8 @@
 	import { setTheme, theme, type ThemePreference } from '#lib/theme/theme.svelte.ts';
 
 	const options: { value: ThemePreference; label: string }[] = [
-		{ value: 'light', label: 'Light' },
+		{ value: 'white', label: 'White' },
+		{ value: 'sand', label: 'Sand' },
 		{ value: 'dark', label: 'Dark' },
 		{ value: 'system', label: 'System' }
 	];

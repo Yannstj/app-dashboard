@@ -3,18 +3,49 @@
 	import home from '#lib/assets/home.svg';
 	import homeDark from '#lib/assets/home-dark.svg';
 	import { customImage } from '#lib/image/images.svelte.ts';
+	import type { ImageKind } from '#lib/image/types.ts';
 	import wordmark from '#lib/assets/wordmark.svg';
 	import wordmarkDark from '#lib/assets/wordmark-dark.svg';
-	import { theme } from '#lib/theme/theme.svelte.ts';
+	import { theme, type Theme } from '#lib/theme/theme.svelte.ts';
 
 	let { title }: { title: string } = $props();
 
-	// In dark mode: the dark banner of the user, else their banner, else the brand one
-	const customBanner = $derived(
-		(theme.dark && customImage('banner_dark')) || customImage('banner')
-	);
-	// An image of the user is shown as is: only the brand banner has a dark version
-	const darkBrand = $derived(theme.dark && !customBanner);
+	// Brand banner of each theme, and the image of the user that replaces it
+	const brands: Record<
+		Theme,
+		{ kind: ImageKind; background: string; text: string; hover: string; wordmark: string; home: string }
+	> = {
+		white: {
+			kind: 'banner',
+			background: 'bg-[#fbf8fd]',
+			text: 'text-[#2e2a3b]',
+			hover: 'hover:bg-[#2e2a3b]/10',
+			wordmark,
+			home
+		},
+		sand: {
+			kind: 'banner_sand',
+			background: 'bg-[#fbf7ee]',
+			text: 'text-[#2e2a3b]',
+			hover: 'hover:bg-[#2e2a3b]/10',
+			wordmark,
+			home
+		},
+		dark: {
+			kind: 'banner_dark',
+			background: 'bg-[#0b1220]',
+			text: 'text-[#f3eefa]',
+			hover: 'hover:bg-white/10',
+			wordmark: wordmarkDark,
+			home: homeDark
+		}
+	};
+	const brand = $derived(brands[theme.current]);
+
+	// The image of the theme, else the one of the white theme, else the brand banner
+	const customBanner = $derived(customImage(brand.kind) || customImage('banner'));
+	// An image of the user is shown as is, with the colors of the white theme
+	const colors = $derived(customBanner ? brands.white : brand);
 
 	// Pills of the brand banner (width in px, color), repeated to fill any screen width
 	const pills = [
@@ -41,26 +72,17 @@
 				aria-label="Home"
 				title="Home (H)"
 				aria-keyshortcuts="H"
-				class={[
-					'rounded-full p-1 transition-colors',
-					darkBrand ? 'hover:bg-white/10' : 'hover:bg-[#2e2a3b]/10'
-				]}
+				class={['rounded-full p-1 transition-colors', colors.hover]}
 			>
-				<img src={darkBrand ? homeDark : home} alt="" class="size-9" />
+				<img src={colors.home} alt="" class="size-9" />
 			</a>
 		{/if}
-		<h1 class={['text-3xl font-bold', darkBrand ? 'text-[#f3eefa]' : 'text-[#2e2a3b]']}>{title}</h1>
+		<h1 class={['text-3xl font-bold', colors.text]}>{title}</h1>
 	</div>
 {/snippet}
 
 <!-- Full-bleed out of the centered page column -->
-<header
-	class={[
-		'ml-[calc(50%-50vw)] w-screen overflow-hidden',
-		darkBrand ? 'bg-[#0b1220]' : 'bg-[#fbf8fd]'
-	]}
-	aria-label={title}
->
+<header class={['ml-[calc(50%-50vw)] w-screen overflow-hidden', colors.background]} aria-label={title}>
 	{#if customBanner}
 		<!-- The image of the user replaces the whole brand banner -->
 		<div class="relative h-56">
@@ -81,7 +103,7 @@
 		</div>
 		<div class="mx-auto flex max-w-360 items-center justify-between gap-6 px-10 py-4">
 			<img
-				src={darkBrand ? wordmarkDark : wordmark}
+				src={brand.wordmark}
 				alt="colored_sekai"
 				class="h-26 max-w-[60%] object-contain object-left"
 			/>

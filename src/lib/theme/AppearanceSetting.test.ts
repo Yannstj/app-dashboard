@@ -12,19 +12,23 @@ beforeEach(() => {
 	}));
 });
 afterEach(() => {
-	document.documentElement.classList.remove('dark');
+	document.documentElement.classList.remove('dark', 'sand');
 	vi.unstubAllGlobals();
 });
 
 describe('AppearanceSetting', () => {
-	it('switches the page to dark and back to light', async () => {
+	it('switches the page between the dark, sand and white themes', async () => {
 		render(AppearanceSetting);
 
 		await user.click(screen.getByRole('radio', { name: 'Dark' }));
 		expect(document.documentElement).toHaveClass('dark');
 		expect(screen.getByRole('radio', { name: 'Dark' })).toBeChecked();
 
-		await user.click(screen.getByRole('radio', { name: 'Light' }));
+		await user.click(screen.getByRole('radio', { name: 'Sand' }));
+		expect(document.documentElement).toHaveClass('sand');
 		expect(document.documentElement).not.toHaveClass('dark');
+
+		await user.click(screen.getByRole('radio', { name: 'White' }));
+		expect(document.documentElement).not.toHaveClass('sand');
 	});
 });

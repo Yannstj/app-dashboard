@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/svelte';
+import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import PageBanner from '#lib/layout/PageBanner.svelte';
 import { loadImages } from '#lib/image/images.svelte.ts';
@@ -50,47 +51,61 @@ describe('PageBanner', () => {
 	});
 });
 
-describe('PageBanner in dark mode', () => {
+describe('PageBanner by theme', () => {
 	beforeEach(() => {
 		location.pathname = '/planner';
-		setTheme('dark');
 	});
-	afterEach(() => setTheme('light'));
+	afterEach(() => setTheme('white'));
 
-	it('shows the dark banner of the user', async () => {
+	it('shows the banner of the user for the current theme', async () => {
 		await uploaded([
-			{ id: 'light', kind: 'banner' },
+			{ id: 'white', kind: 'banner' },
+			{ id: 'sand', kind: 'banner_sand' },
 			{ id: 'dark', kind: 'banner_dark' }
 		]);
 
+		setTheme('sand');
 		const { container } = render(PageBanner, { title: 'My Planner' });
+		expect(container.querySelector('img[src="http://api.test/images/sand"]')).toBeInTheDocument();
 
+		setTheme('dark');
+		await tick();
 		expect(container.querySelector('img[src="http://api.test/images/dark"]')).toBeInTheDocument();
 	});
 
-	it('falls back on the banner of the light mode when there is no dark one', async () => {
-		await uploaded([{ id: 'light', kind: 'banner' }]);
+	it('falls back on the banner of the white theme when the theme has none', async () => {
+		await uploaded([{ id: 'white', kind: 'banner' }]);
+		setTheme('dark');
 
 		const { container } = render(PageBanner, { title: 'My Planner' });
 
-		expect(container.querySelector('img[src="http://api.test/images/light"]')).toBeInTheDocument();
+		expect(container.querySelector('img[src="http://api.test/images/white"]')).toBeInTheDocument();
+	});
+
+	it('does not use the banner of another theme', async () => {
+		await uploaded([{ id: 'dark', kind: 'banner_dark' }]);
+		setTheme('sand');
+
+		render(PageBanner, { title: 'My Planner' });
+
+		expect(screen.getByAltText('colored_sekai')).toBeInTheDocument();
 	});
 
 	it('falls back on the dark version of the brand banner when the user has none', async () => {
 		await uploaded([]);
+		setTheme('dark');
 
 		render(PageBanner, { title: 'My Planner' });
 
 		expect(screen.getByAltText('colored_sekai').getAttribute('src')).toContain('wordmark-dark');
 	});
 
-	it('is not used in light mode', async () => {
-		setTheme('light');
-		await uploaded([{ id: 'dark', kind: 'banner_dark' }]);
+	it('uses the light brand banner in the white and sand themes', async () => {
+		await uploaded([]);
+		setTheme('sand');
 
 		render(PageBanner, { title: 'My Planner' });
 
-		const wordmarkSource = screen.getByAltText('colored_sekai').getAttribute('src');
-		expect(wordmarkSource).not.toContain('wordmark-dark');
+		expect(screen.getByAltText('colored_sekai').getAttribute('src')).not.toContain('wordmark-dark');
 	});
 });

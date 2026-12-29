@@ -7,6 +7,7 @@ const API_URL: string = import.meta.env.VITE_API_URL;
 // A plain <img> cannot send the Bearer token: with authentication on, the image route needs another way
 let urls = $state<Record<ImageKind, string | null>>({
 	banner: null,
+	banner_sand: null,
 	banner_dark: null,
 	profile: null
 });
@@ -22,6 +23,7 @@ export async function loadImages() {
 	const images = await fetchImages();
 	urls = {
 		banner: urlOf(images, 'banner'),
+		banner_sand: urlOf(images, 'banner_sand'),
 		banner_dark: urlOf(images, 'banner_dark'),
 		profile: urlOf(images, 'profile')
 	};

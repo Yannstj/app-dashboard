@@ -1,30 +1,33 @@
-export type ThemePreference = 'light' | 'dark' | 'system';
+export type ThemePreference = 'white' | 'sand' | 'dark' | 'system';
+export type Theme = 'white' | 'sand' | 'dark';
 
 const STORAGE_KEY = 'theme';
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 
 const stored = (): ThemePreference => {
 	const value = localStorage.getItem(STORAGE_KEY);
-	return value === 'light' || value === 'dark' ? value : 'system';
+	return value === 'white' || value === 'sand' || value === 'dark' ? value : 'system';
 };
 
 let preference = $state<ThemePreference>('system');
-// What is displayed: the preference, with "system" resolved
-let dark = $state(false);
+// What is displayed: the preference, with "system" resolved (to white or dark, never sand)
+let current = $state<Theme>('white');
 
 export const theme = {
 	get preference() {
 		return preference;
 	},
-	get dark() {
-		return dark;
+	get current() {
+		return current;
 	}
 };
 
 // Same rule as static/theme-init.js, which applies it before the first paint
 function apply() {
-	dark = preference === 'dark' || (preference === 'system' && matchMedia(DARK_QUERY).matches);
-	document.documentElement.classList.toggle('dark', dark);
+	if (preference !== 'system') current = preference;
+	else current = matchMedia(DARK_QUERY).matches ? 'dark' : 'white';
+	document.documentElement.classList.toggle('sand', current === 'sand');
+	document.documentElement.classList.toggle('dark', current === 'dark');
 }
 
 // Returns the function that stops following the system setting

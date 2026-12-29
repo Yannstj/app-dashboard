@@ -3,13 +3,23 @@
 /*
  * Colors of the app. Change them here only.
  *
+ * Three themes: white (the default, the Tailwind colors), sand and dark. The sand and dark themes
+ * redefine the variables below while the page carries their class (see theme.svelte.ts).
  * `slate` (neutrals) and `emerald` (accent) keep their Tailwind names, so every `bg-slate-100`,
- * `text-emerald-700`… of the components follows, but they no longer hold the default Tailwind
- * colors: warm beiges for the neutrals, pine greens for the accent.
- * The other colors (red for errors, the pastels of the statuses and categories) stay the Tailwind ones.
+ * `text-emerald-700`… of the components follows the theme.
  */
 @theme {
 	/* Page background, and the surface of the cards, the menu and the dialogs on top of it */
+	--color-page: #ffffff;
+	--color-surface: #ffffff;
+}
+
+/*
+ * Sand: warm beiges for the neutrals, pine greens for the accent.
+ * The other colors (red for errors, the pastels of the statuses and categories) stay the Tailwind ones.
+ * Not inside @theme: a theme variable cannot change with a class.
+ */
+:root.sand {
 	--color-page: #fbf7ee;
 	--color-surface: #ffffff;
 
@@ -39,10 +49,8 @@
 }
 
 /*
- * Dark mode: the same variables, redefined while the page carries the `dark` class (see theme.svelte.ts).
- * Neutrals become navy, the accent becomes sky blue. The scale is read the same way: 50-300 surfaces
+ * Dark: neutrals become navy, the accent becomes sky blue. The scale is read the same way: 50-300 surfaces
  * and borders, 400 decoration only, 500-900 text, from the dimmest to the brightest.
- * Not inside @theme: a theme variable cannot change with a class.
  */
 :root.dark {
 	color-scheme: dark;
