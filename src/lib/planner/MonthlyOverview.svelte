@@ -5,10 +5,27 @@
 	import { getLocalTimeZone, today, type DateValue } from '@internationalized/date';
 	import CaretLeftIcon from 'phosphor-svelte/lib/CaretLeftIcon';
 	import CaretRightIcon from 'phosphor-svelte/lib/CaretRightIcon';
-	import { createEvent, deleteEvent, fetchEvents, updateEvent } from '#lib/planner/api.ts';
+	import {
+		createEvent,
+		createPeriod,
+		deleteEvent,
+		deletePeriod,
+		fetchEvents,
+		fetchPeriods,
+		updateEvent,
+		updatePeriod
+	} from '#lib/planner/api.ts';
 	import { chipClassOf } from '#lib/planner/event-status.ts';
-	import type { CalendarEvent, CalendarEventDraft, CalendarKind } from '#lib/planner/types.ts';
+	import { cellClassOf, dotClassOf } from '#lib/planner/period-color.ts';
+	import type {
+		CalendarEvent,
+		CalendarEventDraft,
+		CalendarKind,
+		CalendarPeriod,
+		CalendarPeriodDraft
+	} from '#lib/planner/types.ts';
 	import CalendarEventDialog from '#lib/planner/CalendarEventDialog.svelte';
+	import CalendarPeriodDialog from '#lib/planner/CalendarPeriodDialog.svelte';
 	import QuoteGarland from '#lib/layout/QuoteGarland.svelte';
 
 	let {
@@ -21,16 +38,29 @@
 	// Displayed month: Bits UI drives it through this "placeholder" (any day of the visible month)
 	let placeholder = $state<DateValue>(today(timeZone));
 	let events = $state<CalendarEvent[]>([]);
+	let periods = $state<CalendarPeriod[]>([]);
 	let error = $state<string | null>(null);
 	// Incremented after each write to reload the month via the effect below
 	let reloads = $state(0);
 	let dialog = $state<{ date: DateValue; event: CalendarEvent | null } | null>(null);
+	// date: the clicked day, proposed as the first day of a new period
+	let periodDialog = $state<{ date: DateValue; period: CalendarPeriod | null } | null>(null);
 
 	const month = $derived({ year: placeholder.year, month: placeholder.month });
 	const eventsByDate = $derived(Map.groupBy(events, (event) => event.date));
+	// Periods only exist in the general calendar
+	const withPeriods = $derived(calendar === 'general');
+	// Of the periods that cover a day, the one that starts last is shown
+	const periodOf = (date: DateValue) =>
+		periods.findLast(
+			(period) => period.startDate <= date.toString() && date.toString() <= period.endDate
+		);
 	async function load(signal: AbortSignal) {
 		try {
-			events = await fetchEvents(calendar, month, signal);
+			[events, periods] = await Promise.all([
+				fetchEvents(calendar, month, signal),
+				withPeriods ? fetchPeriods(month, signal) : []
+			]);
 			error = null;
 		} catch (cause) {
 			if (!signal.aborted) error = messageOf(cause);
@@ -47,6 +77,7 @@
 
 	async function write(action: () => Promise<unknown>) {
 		dialog = null;
+		periodDialog = null;
 		try {
 			await action();
 		} catch (cause) {
@@ -67,6 +98,28 @@
 		const { event } = dialog!;
 		return write(() => deleteEvent(event!.id));
 	};
+
+	const savePeriod = (draft: CalendarPeriodDraft) => {
+		const { period } = periodDialog!;
+		return write(() => (period ? updatePeriod(period.id, draft) : createPeriod(draft)));
+	};
+	const removePeriod = () => {
+		const { period } = periodDialog!;
+		return write(() => deletePeriod(period!.id));
+	};
+
+	// A new entry is an event or a period: the dialog of the other kind replaces the current one
+	const switchToPeriod = () => {
+		periodDialog = { date: dialog!.date, period: null };
+		dialog = null;
+	};
+	const switchToEvent = () => {
+		dialog = { date: periodDialog!.date, event: null };
+		periodDialog = null;
+	};
+
+	const shortDate = (isoDate: string) =>
+		new Date(`${isoDate}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 
 	const dateLabel = (date: DateValue) =>
 		date
@@ -123,6 +176,27 @@
 				</p>
 			{/if}
 
+			<!-- Legend of the periods of the month, above the grid: click one to edit or delete it -->
+			{#if periods.length}
+				<ul class="flex flex-wrap gap-2 px-6 py-3" aria-label="Periods of the month">
+					{#each periods as period (period.id)}
+						<li>
+							<button
+								type="button"
+								onclick={() => (periodDialog = { date: placeholder, period })}
+								class="flex items-center gap-2 rounded-full border border-slate-200 px-3 py-1 text-xs hover:bg-slate-100"
+							>
+								<span class={['size-3 rounded-full', dotClassOf(period.color)]}></span>
+								{period.label}
+								<span class="text-slate-500">
+									{shortDate(period.startDate)} – {shortDate(period.endDate)}
+								</span>
+							</button>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+
 			{#each months as visibleMonth (visibleMonth.value.toString())}
 				<Calendar.Grid class="w-full table-fixed border-collapse">
 					<Calendar.GridHead>
@@ -140,15 +214,18 @@
 						{#each visibleMonth.weeks as week, weekIndex (weekIndex)}
 							<Calendar.GridRow>
 								{#each week as date (date.toString())}
+									{@const period = periodOf(date)}
 									<Calendar.Cell
 										{date}
 										month={visibleMonth.value}
-										class="relative h-28 border-r border-b border-slate-100 p-0 align-top"
+										class="relative h-28 border-r border-b border-slate-100 p-0 align-top {period
+											? cellClassOf(period.color)
+											: ''}"
 									>
 										<!-- The whole cell is clickable; event badges sit on top -->
 										<Calendar.Day
 											onclick={() => (dialog = { date, event: null })}
-											class="group absolute inset-0 cursor-pointer p-2 text-left text-sm hover:bg-slate-50"
+											class="group absolute inset-0 cursor-pointer p-2 text-left text-sm hover:bg-slate-900/5"
 										>
 											<span
 												class="inline-flex size-7 items-center justify-center rounded-full group-data-outside-month:text-slate-300 group-data-today:bg-red-500 group-data-today:font-semibold group-data-today:text-white"
@@ -166,7 +243,7 @@
 														chipClassOf(event.status)
 													]}
 												>
-													{event.title}
+													{event.startTime ? `${event.startTime} ` : ''}{event.title}
 												</button>
 											{/each}
 										</div>
@@ -187,6 +264,18 @@
 		event={dialog.event}
 		onsave={save}
 		ondelete={remove}
+		onswitch={withPeriods && !dialog.event ? switchToPeriod : undefined}
 		onclose={() => (dialog = null)}
+	/>
+{/if}
+
+{#if periodDialog}
+	<CalendarPeriodDialog
+		period={periodDialog.period}
+		defaultDate={periodDialog.date.toString()}
+		onsave={savePeriod}
+		ondelete={removePeriod}
+		onswitch={periodDialog.period ? undefined : switchToEvent}
+		onclose={() => (periodDialog = null)}
 	/>
 {/if}

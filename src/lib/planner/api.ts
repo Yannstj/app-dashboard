@@ -4,6 +4,8 @@ import type {
 	CalendarEvent,
 	CalendarEventDraft,
 	CalendarKind,
+	CalendarPeriod,
+	CalendarPeriodDraft,
 	PlannerDay,
 	WeekPlan
 } from '#lib/planner/types.ts';
@@ -34,6 +36,22 @@ export function updateEvent(eventId: string, draft: CalendarEventDraft): Promise
 
 export function deleteEvent(eventId: string): Promise<void> {
 	return request(`/calendar-events/${eventId}`, { method: 'DELETE' });
+}
+
+export function fetchPeriods(month: YearMonth, signal?: AbortSignal): Promise<CalendarPeriod[]> {
+	return request(`/calendar-periods?month=${toMonthParam(month)}`, { signal });
+}
+
+export function createPeriod(draft: CalendarPeriodDraft): Promise<{ id: string }> {
+	return request('/calendar-periods', { method: 'POST', ...jsonBody(draft) });
+}
+
+export function updatePeriod(periodId: string, draft: CalendarPeriodDraft): Promise<void> {
+	return request(`/calendar-periods/${periodId}`, { method: 'PUT', ...jsonBody(draft) });
+}
+
+export function deletePeriod(periodId: string): Promise<void> {
+	return request(`/calendar-periods/${periodId}`, { method: 'DELETE' });
 }
 
 export function fetchMasterTodos(signal?: AbortSignal): Promise<MasterTodo[]> {

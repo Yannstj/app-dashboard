@@ -100,7 +100,7 @@
 		<div class={cardClass}>
 			<h3 class={titleClass}>Events</h3>
 			{#each events as event (event.id)}
-				<p class="text-sm">{event.title}</p>
+				<p class="text-sm">{event.startTime ? `${event.startTime} ` : ''}{event.title}</p>
 			{:else}
 				<p class={emptyClass}>No events today</p>
 			{/each}
