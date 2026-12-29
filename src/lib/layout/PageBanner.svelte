@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import home from '#lib/assets/home.svg';
+	import { customImages } from '#lib/image/images.svelte.ts';
 	import wordmark from '#lib/assets/wordmark.svg';
 
 	let { title }: { title: string } = $props();
@@ -17,32 +18,51 @@
 	const strip = Array.from({ length: 4 }, () => pills).flat();
 </script>
 
+{#snippet heading(backdrop: boolean)}
+	<div
+		class={[
+			'flex items-center gap-3',
+			backdrop && 'rounded-xl bg-white/75 px-3 py-1 backdrop-blur-sm'
+		]}
+	>
+		{#if page.url.pathname !== '/'}
+			<a
+				href="/"
+				aria-label="Home"
+				title="Home (H)"
+				aria-keyshortcuts="H"
+				class="rounded-full p-1 transition-colors hover:bg-[#2e2a3b]/10"
+			>
+				<img src={home} alt="" class="size-9" />
+			</a>
+		{/if}
+		<h1 class="text-3xl font-bold text-[#2e2a3b]">{title}</h1>
+	</div>
+{/snippet}
+
 <!-- Full-bleed out of the centered page column -->
 <header class="ml-[calc(50%-50vw)] w-screen overflow-hidden bg-[#fbf8fd]" aria-label={title}>
-	<div class="-ml-15 flex gap-4" aria-hidden="true">
-		{#each strip as pill, index (index)}
-			<div
-				class="h-26 shrink-0 rounded-full"
-				style:width="{pill.width}px"
-				style:background-color={pill.color}
-			></div>
-		{/each}
-	</div>
-	<div class="mx-auto flex max-w-360 items-center justify-between gap-6 px-10 py-4">
-		<img src={wordmark} alt="colored_sekai" class="h-26 max-w-[60%] object-contain object-left" />
-		<div class="flex items-center gap-3">
-			{#if page.url.pathname !== '/'}
-				<a
-					href="/"
-					aria-label="Home"
-					title="Home (H)"
-					aria-keyshortcuts="H"
-					class="rounded-full p-1 transition-colors hover:bg-[#2e2a3b]/10"
-				>
-					<img src={home} alt="" class="size-9" />
-				</a>
-			{/if}
-			<h1 class="text-3xl font-bold text-[#2e2a3b]">{title}</h1>
+	{#if customImages.banner}
+		<!-- The image of the user replaces the whole brand banner -->
+		<div class="relative h-56">
+			<img src={customImages.banner} alt="" class="size-full object-cover" />
+			<div class="absolute inset-0 mx-auto flex max-w-360 items-end justify-end px-10 pb-4">
+				{@render heading(true)}
+			</div>
 		</div>
-	</div>
+	{:else}
+		<div class="-ml-15 flex gap-4" aria-hidden="true">
+			{#each strip as pill, index (index)}
+				<div
+					class="h-26 shrink-0 rounded-full"
+					style:width="{pill.width}px"
+					style:background-color={pill.color}
+				></div>
+			{/each}
+		</div>
+		<div class="mx-auto flex max-w-360 items-center justify-between gap-6 px-10 py-4">
+			<img src={wordmark} alt="colored_sekai" class="h-26 max-w-[60%] object-contain object-left" />
+			{@render heading(false)}
+		</div>
+	{/if}
 </header>

@@ -4,12 +4,18 @@
 	import { page } from '$app/state';
 	import favicon from '#lib/assets/favicon.svg';
 	import { auth, init, signIn } from '#lib/shared/auth.svelte.ts';
+	import { loadImages } from '#lib/image/images.svelte.ts';
 	import Sidebar from '#lib/layout/Sidebar.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 
 	onMount(init);
+
+	// A failure keeps the default banner and photo
+	$effect(() => {
+		if (auth.status === 'authenticated') loadImages().catch(() => {});
+	});
 </script>
 
 <svelte:head>

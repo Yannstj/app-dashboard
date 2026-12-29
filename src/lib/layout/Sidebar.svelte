@@ -5,6 +5,7 @@
 	import { auth, authEnabled, signOut } from '#lib/shared/auth.svelte.ts';
 	import {
 		navigationSections,
+		settingsEntry,
 		statsEntry,
 		type NavigationItem,
 		type NavigationSection
@@ -161,7 +162,25 @@
 			</nav>
 
 			<div class="border-t border-slate-100 p-3">
-				{@render entry(statsEntry)}
+				<div class="flex items-center gap-1">
+					<div class="min-w-0 flex-1">{@render entry(statsEntry)}</div>
+					<!-- Rarely visited: an icon is enough -->
+					<a
+						href={settingsEntry.href}
+						aria-label={settingsEntry.label}
+						title={settingsEntry.label}
+						aria-current={currentPath === settingsEntry.href ? 'page' : undefined}
+						onclick={close}
+						class={[
+							'rounded-lg p-2',
+							currentPath === settingsEntry.href
+								? 'bg-slate-100 text-slate-900'
+								: 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+						]}
+					>
+						<settingsEntry.icon class="size-5" />
+					</a>
+				</div>
 				{#if authEnabled}
 					<p class="truncate px-3 pt-2 pb-1 text-xs text-slate-500">{auth.user?.email}</p>
 					<button

@@ -7,6 +7,7 @@ import CheckCircleIcon from 'phosphor-svelte/lib/CheckCircleIcon';
 import ChartBarIcon from 'phosphor-svelte/lib/ChartBarIcon';
 import CookieIcon from 'phosphor-svelte/lib/CookieIcon';
 import FilmSlateIcon from 'phosphor-svelte/lib/FilmSlateIcon';
+import GearSixIcon from 'phosphor-svelte/lib/GearSixIcon';
 import NotePencilIcon from 'phosphor-svelte/lib/NotePencilIcon';
 import PaperclipIcon from 'phosphor-svelte/lib/PaperclipIcon';
 import RepeatIcon from 'phosphor-svelte/lib/RepeatIcon';
@@ -24,8 +25,13 @@ export type NavigationSection = {
 	items: NavigationItem[];
 };
 
-// Kept apart from the sections: shown alone at the bottom of the menu
+// Kept apart from the sections: shown at the bottom of the menu
 export const statsEntry: NavigationItem = { label: 'Stats', icon: ChartBarIcon, href: '/stats' };
+export const settingsEntry: NavigationItem = {
+	label: 'Settings',
+	icon: GearSixIcon,
+	href: '/settings'
+};
 
 export const navigationSections: NavigationSection[] = [
 	{

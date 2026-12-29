@@ -5,6 +5,7 @@
 	import { createAutosave } from '#lib/shared/autosave.svelte.ts';
 	import { fetchCheckIn, saveCheckIn } from '#lib/journal/api.ts';
 	import avatar from '#lib/assets/avatar.jpg';
+	import { customImages } from '#lib/image/images.svelte.ts';
 	import { todayIso } from '#lib/shared/dates.ts';
 	import type { DailyCheckInData } from '#lib/journal/types.ts';
 	import RoutineChecklist from '#lib/habit/RoutineChecklist.svelte';
@@ -49,7 +50,11 @@
 	</div>
 
 	<div class="flex flex-wrap items-start gap-8 p-5">
-		<img src={avatar} alt="" class="h-52 w-40 shrink-0 rounded object-cover object-top" />
+		<img
+			src={customImages.profile ?? avatar}
+			alt=""
+			class="h-52 w-40 shrink-0 rounded object-cover object-top"
+		/>
 
 		{#if checkIn}
 			<div class="flex min-w-52 flex-col gap-4">

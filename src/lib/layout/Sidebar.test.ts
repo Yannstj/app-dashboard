@@ -84,7 +84,7 @@ describe('Sidebar', () => {
 		expect(screen.getByRole('link', { name: 'My Planner' })).toHaveFocus();
 
 		await user.keyboard('{ArrowUp}');
-		expect(screen.getByRole('link', { name: 'Stats' })).toHaveFocus();
+		expect(screen.getByRole('link', { name: 'Settings' })).toHaveFocus();
 
 		await user.keyboard('{ArrowDown}');
 		expect(screen.getByRole('link', { name: 'My Planner' })).toHaveFocus();
@@ -95,7 +95,7 @@ describe('Sidebar', () => {
 		await openMenu();
 
 		await user.keyboard('{End}');
-		expect(screen.getByRole('link', { name: 'Stats' })).toHaveFocus();
+		expect(screen.getByRole('link', { name: 'Settings' })).toHaveFocus();
 
 		await user.keyboard('{Home}');
 		expect(screen.getByRole('link', { name: 'My Planner' })).toHaveFocus();

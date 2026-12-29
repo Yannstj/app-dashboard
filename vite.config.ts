@@ -30,7 +30,12 @@ export default defineConfig(({ mode }) => {
 						'default-src': ['none'],
 						'script-src': ['self'],
 						'style-src': ['self', 'unsafe-inline'],
-						'img-src': ['self', 'data:', 'https:'],
+						'img-src': [
+							'self',
+							'data:',
+							'https:',
+							...[origin(env.VITE_API_URL)].filter((url) => url !== undefined)
+						],
 						'font-src': ['self', 'data:'],
 						'connect-src': ['self', ...connect],
 						'frame-src': ['https://open.spotify.com'],
