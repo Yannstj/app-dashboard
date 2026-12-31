@@ -14,15 +14,17 @@
 		renameHabit,
 		setEntry
 	} from '#lib/habit/api.ts';
-	import { currentMonth, todayIso } from '#lib/shared/dates.ts';
+	import { monthOf, todayIso } from '#lib/shared/dates.ts';
 	import type { Habit, HabitCategory } from '#lib/habit/types.ts';
 	import ConfirmDeleteDialog from '#lib/shared/ConfirmDeleteDialog.svelte';
 	import HabitCheckbox from '#lib/shared/HabitCheckbox.svelte';
 
-	let { title, category }: { title: string; category: Exclude<HabitCategory, 'tracker'> } =
-		$props();
-
-	const today = todayIso();
+	// The day shown: the caller recreates the component to change it
+	let {
+		title,
+		category,
+		date = todayIso()
+	}: { title: string; category: Exclude<HabitCategory, 'tracker'>; date?: string } = $props();
 
 	let habits = $state<Habit[]>([]);
 	let doneById = $state<Record<string, boolean>>({});
@@ -35,11 +37,11 @@
 		run(async () => {
 			const [loadedHabits, entries] = await Promise.all([
 				fetchHabits(category),
-				fetchMonthEntries(currentMonth())
+				fetchMonthEntries(monthOf(date))
 			]);
 			habits = loadedHabits;
 			doneById = Object.fromEntries(
-				entries.filter((entry) => entry.date === today).map((entry) => [entry.habitId, entry.done])
+				entries.filter((entry) => entry.date === date).map((entry) => [entry.habitId, entry.done])
 			);
 		})
 	);
@@ -49,7 +51,7 @@
 		doneById[habit.id] = done;
 		await run(async () => {
 			try {
-				await setEntry(habit.id, today, done);
+				await setEntry(habit.id, date, done);
 				notifyChange();
 			} catch (cause) {
 				doneById[habit.id] = previous;
@@ -114,7 +116,8 @@
 					aria-label={`Task name ${habit.name}`}
 					onchange={(event) => rename(habit, event.currentTarget)}
 					class={[
-						'w-full bg-transparent outline-none',
+						// Sized to the name where the browser supports it, so the icons stay next to it
+						'field-sizing-content max-w-64 min-w-24 bg-transparent outline-none',
 						doneById[habit.id] && 'text-slate-400 line-through'
 					]}
 				/>

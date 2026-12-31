@@ -28,6 +28,8 @@
 	let tasks = $state<PlannerTask[]>([]);
 	let highlights = $state<PlannerHighlight[]>([]);
 	let events = $state<CalendarEvent[]>([]);
+	// The workout of the day: the sessions logged in the workouts calendar, else the plan of the routine
+	let sessions = $state<CalendarEvent[]>([]);
 	let workout = $state<WorkoutDay | null>(null);
 	let habitCount = $state(0);
 	let habitsDone = $state(0);
@@ -42,17 +44,20 @@
 		runner.run(async () => {
 			const day = plannerDayOf();
 			const month = currentMonth();
-			const [week, monthEvents, workoutDays, habits, routines, entries] = await Promise.all([
-				fetchWeek(mondayOf()),
-				fetchEvents('general', month),
-				fetchWorkoutRoutine(),
-				fetchHabits('tracker'),
-				Promise.all(ROUTINE_CATEGORIES.map((category) => fetchHabits(category))),
-				fetchMonthEntries(month)
-			]);
+			const [week, monthEvents, monthSessions, workoutDays, habits, routines, entries] =
+				await Promise.all([
+					fetchWeek(mondayOf()),
+					fetchEvents('general', month),
+					fetchEvents('workouts', month),
+					fetchWorkoutRoutine(),
+					fetchHabits('tracker'),
+					Promise.all(ROUTINE_CATEGORIES.map((category) => fetchHabits(category))),
+					fetchMonthEntries(month)
+				]);
 			tasks = week.tasks.filter((task) => task.day === day);
 			highlights = week.highlights.filter((highlight) => highlight.day === day);
 			events = monthEvents.filter((event) => event.date === today);
+			sessions = monthSessions.filter((session) => session.date === today);
 			workout = workoutDays.find((candidate) => candidate.day === weekDayOf()) ?? null;
 			const doneToday = new Set(
 				entries.filter((entry) => entry.date === today && entry.done).map((entry) => entry.habitId)
@@ -110,7 +115,14 @@
 			<h3 class={titleClass}>
 				<a href={resolve('/workouts')} class="hover:text-slate-600">Workout</a>
 			</h3>
-			{#if workout?.text}
+			{#if sessions.length}
+				{#each sessions as session (session.id)}
+					<p class="text-sm">
+						{session.status === 'done' ? '✓' : '○'}
+						{session.startTime ? `${session.startTime} ` : ''}{session.title}
+					</p>
+				{/each}
+			{:else if workout?.text}
 				<p class="text-sm">{workout.emoji} {workout.text}</p>
 			{:else}
 				<p class={emptyClass}>Rest day</p>

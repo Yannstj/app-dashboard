@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { todayIso } from '#lib/shared/dates.ts';
+import { todayIso, weekDayOf } from '#lib/shared/dates.ts';
 import { user } from '#lib/shared/testing/bits-ui.ts';
 import MonthlyOverview from '#lib/planner/MonthlyOverview.svelte';
 
@@ -16,10 +16,27 @@ const holidays = {
 	endDate: todayIso()
 };
 
+const session = {
+	id: 'w1',
+	calendar: 'workouts',
+	date: todayIso(),
+	startTime: '18:00',
+	endTime: null,
+	title: 'Run',
+	status: 'planned',
+	comment: null
+};
+
 function stubBackend() {
 	fetchStub.mockImplementation(async (url: string, init?: RequestInit) => {
 		const route = `${init?.method ?? 'GET'} ${new URL(url).pathname}`;
-		if (route === 'GET /calendar-events') return respond(200, []);
+		if (route === 'GET /calendar-events') {
+			const { searchParams } = new URL(url);
+			const isSessionMonth =
+				searchParams.get('calendar') === 'workouts' &&
+				searchParams.get('month') === todayIso().slice(0, 7);
+			return respond(200, isSessionMonth ? [session] : []);
+		}
 		if (route === 'GET /calendar-periods') return respond(200, [holidays]);
 		return respond(route === 'POST /calendar-periods' ? 201 : 204, { id: 'new' });
 	});
@@ -38,6 +55,39 @@ afterEach(() => {
 });
 
 describe('MonthlyOverview events', () => {
+	it('also loads the previous and the next month, whose days the grid shows', async () => {
+		render(MonthlyOverview);
+
+		await screen.findByRole('button', { name: /^Holidays/ });
+		const monthOf = (offset: number) => {
+			const day = new Date();
+			day.setDate(1);
+			day.setMonth(day.getMonth() + offset);
+			return `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}`;
+		};
+		const requestedMonths = fetchStub.mock.calls
+			.map(([url]) => new URL(url))
+			.filter(
+				(url) =>
+					url.pathname === '/calendar-events' && url.searchParams.get('calendar') === 'general'
+			)
+			.map((url) => url.searchParams.get('month'));
+		expect(requestedMonths.sort()).toEqual([monthOf(-1), monthOf(0), monthOf(1)].sort());
+	});
+
+	it('shows the workout sessions in the general calendar', async () => {
+		render(MonthlyOverview);
+
+		expect(await screen.findByRole('button', { name: /18:00 Run/ })).toBeInTheDocument();
+	});
+
+	it('shows the planned workout of the routine on each day of the workouts calendar', async () => {
+		const routine = [{ day: weekDayOf(), emoji: '💪', text: 'Push-ups' }];
+		render(MonthlyOverview, { calendar: 'workouts', title: 'Workouts', routine });
+
+		expect((await screen.findAllByText(/Push-ups/)).length).toBeGreaterThan(0);
+	});
+
 	it('adds an event with a start and an end time', async () => {
 		render(MonthlyOverview);
 

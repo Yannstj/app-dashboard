@@ -3,6 +3,7 @@
 	import { messageOf } from '#lib/shared/errors.svelte.ts';
 	import { Calendar } from 'bits-ui';
 	import { getLocalTimeZone, today, type DateValue } from '@internationalized/date';
+	import BarbellIcon from 'phosphor-svelte/lib/BarbellIcon';
 	import CaretLeftIcon from 'phosphor-svelte/lib/CaretLeftIcon';
 	import CaretRightIcon from 'phosphor-svelte/lib/CaretRightIcon';
 	import {
@@ -15,6 +16,8 @@
 		updateEvent,
 		updatePeriod
 	} from '#lib/planner/api.ts';
+	import { weekDayOf } from '#lib/shared/dates.ts';
+	import type { WorkoutDay } from '#lib/workout/types.ts';
 	import { chipClassOf } from '#lib/planner/event-status.ts';
 	import { cellClassOf, dotClassOf } from '#lib/planner/period-color.ts';
 	import type {
@@ -30,8 +33,10 @@
 
 	let {
 		calendar = 'general',
-		title = 'Monthly Overview'
-	}: { calendar?: CalendarKind; title?: string } = $props();
+		title = 'Monthly Overview',
+		// Weekly workout routine, shown on each day of the workouts calendar as the plan
+		routine = []
+	}: { calendar?: CalendarKind; title?: string; routine?: WorkoutDay[] } = $props();
 
 	const timeZone = getLocalTimeZone();
 
@@ -46,21 +51,42 @@
 	// date: the clicked day, proposed as the first day of a new period
 	let periodDialog = $state<{ date: DateValue; period: CalendarPeriod | null } | null>(null);
 
-	const month = $derived({ year: placeholder.year, month: placeholder.month });
 	const eventsByDate = $derived(Map.groupBy(events, (event) => event.date));
-	// Periods only exist in the general calendar
+	// Periods and workout sessions only come into the general calendar
 	const withPeriods = $derived(calendar === 'general');
+	const calendars = $derived<CalendarKind[]>(withPeriods ? [calendar, 'workouts'] : [calendar]);
+	const isSession = (event: CalendarEvent) => withPeriods && event.calendar === 'workouts';
+	const plannedWorkoutOf = (date: DateValue) =>
+		routine.find((workoutDay) => workoutDay.day === weekDayOf(date.toDate(timeZone)));
 	// Of the periods that cover a day, the one that starts last is shown
 	const periodOf = (date: DateValue) =>
 		periods.findLast(
 			(period) => period.startDate <= date.toString() && date.toString() <= period.endDate
 		);
+	// The grid also shows the last days of the previous month and the first days of the next one
+	const visibleMonths = $derived(
+		[-1, 0, 1].map((offset) => {
+			const day = placeholder.add({ months: offset });
+			return { year: day.year, month: day.month };
+		})
+	);
 	async function load(signal: AbortSignal) {
 		try {
-			[events, periods] = await Promise.all([
-				fetchEvents(calendar, month, signal),
-				withPeriods ? fetchPeriods(month, signal) : []
+			const [eventsByMonth, periodsByMonth] = await Promise.all([
+				Promise.all(
+					calendars.flatMap((kind) =>
+						visibleMonths.map((visible) => fetchEvents(kind, visible, signal))
+					)
+				),
+				Promise.all(
+					visibleMonths.map((visible) => (withPeriods ? fetchPeriods(visible, signal) : []))
+				)
 			]);
+			events = eventsByMonth.flat();
+			// A period that spans several months comes back once per month
+			periods = [
+				...new Map(periodsByMonth.flat().map((period) => [period.id, period])).values()
+			].sort((first, second) => first.startDate.localeCompare(second.startDate));
 			error = null;
 		} catch (cause) {
 			if (!signal.aborted) error = messageOf(cause);
@@ -234,16 +260,30 @@
 											</span>
 										</Calendar.Day>
 										<div class="relative z-10 mt-10 flex flex-col gap-0.5 px-1">
+											{#if plannedWorkoutOf(date)?.text}
+												{@const planned = plannedWorkoutOf(date)!}
+												<p class="truncate px-1.5 text-xs text-slate-400">
+													{planned.emoji}
+													{planned.text}
+												</p>
+											{/if}
 											{#each eventsByDate.get(date.toString()) ?? [] as event (event.id)}
 												<button
 													type="button"
 													onclick={() => (dialog = { date, event })}
 													class={[
-														'w-full truncate rounded px-1.5 py-0.5 text-left text-xs font-medium hover:opacity-80',
-														chipClassOf(event.status)
+														'flex w-full items-center gap-1 truncate rounded px-1.5 py-0.5 text-left text-xs font-medium hover:opacity-80',
+														isSession(event)
+															? 'bg-emerald-100 text-emerald-800'
+															: chipClassOf(event.status)
 													]}
 												>
-													{event.startTime ? `${event.startTime} ` : ''}{event.title}
+													{#if isSession(event)}
+														<BarbellIcon class="size-3 shrink-0" />
+													{/if}
+													<span class="truncate">
+														{event.startTime ? `${event.startTime} ` : ''}{event.title}
+													</span>
 												</button>
 											{/each}
 										</div>

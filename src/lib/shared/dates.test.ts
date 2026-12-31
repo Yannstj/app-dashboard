@@ -4,6 +4,8 @@ import {
 	daysInMonth,
 	mondayOf,
 	monthLabel,
+	monthOf,
+	shiftDay,
 	shiftMonth,
 	shiftWeek,
 	todayIso,
@@ -19,6 +21,17 @@ describe('formatting', () => {
 	it('pads month and day to two digits', () => {
 		expect(toIsoDate({ year: 2026, month: 3 }, 5)).toBe('2026-03-05');
 		expect(toMonthParam({ year: 2026, month: 12 })).toBe('2026-12');
+	});
+});
+
+describe('days', () => {
+	it('moves to the previous or next day across months and years', () => {
+		expect(shiftDay('2026-12-31', 1)).toBe('2027-01-01');
+		expect(shiftDay('2027-03-01', -1)).toBe('2027-02-28');
+	});
+
+	it('gives the month of a day', () => {
+		expect(monthOf('2026-12-30')).toEqual({ year: 2026, month: 12 });
 	});
 });
 

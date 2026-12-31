@@ -3,15 +3,18 @@
 	import PageBanner from '#lib/layout/PageBanner.svelte';
 	import SpotifyEmbed from '#lib/layout/SpotifyEmbed.svelte';
 	import WorkoutRoutine from '#lib/workout/WorkoutRoutine.svelte';
+	import type { WorkoutDay } from '#lib/workout/types.ts';
+
+	let routine = $state<WorkoutDay[]>([]);
 </script>
 
 <PageBanner title="Workouts" />
 
 <div class="mx-6 mt-8">
-	<WorkoutRoutine />
+	<WorkoutRoutine bind:workoutDays={routine} />
 </div>
 
-<MonthlyOverview calendar="workouts" title="Workouts" />
+<MonthlyOverview calendar="workouts" title="Workouts" {routine} />
 
 <div class="mx-6 mt-6 max-w-xl">
 	<SpotifyEmbed

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { messageOf } from '#lib/shared/errors.svelte.ts';
 	import { onMount } from 'svelte';
+	import ArrowCounterClockwiseIcon from 'phosphor-svelte/lib/ArrowCounterClockwiseIcon';
 	import { fetchWorkoutRoutine, saveWorkoutDay } from '#lib/workout/api.ts';
 	import type { WeekDay, WorkoutDay } from '#lib/workout/types.ts';
 
@@ -15,7 +16,8 @@
 		{ day: 'sunday', title: 'Sunday', cardClass: 'bg-pink-100' }
 	];
 
-	let workoutDays = $state<WorkoutDay[]>([]);
+	// Bound by the page: the workouts calendar shows the same routine
+	let { workoutDays = $bindable([]) }: { workoutDays?: WorkoutDay[] } = $props();
 	let error = $state<string | null>(null);
 
 	onMount(async () => {
@@ -46,7 +48,20 @@
 		{#each workoutDays as workoutDay (workoutDay.day)}
 			{@const { title, cardClass } = DAYS.find((candidate) => candidate.day === workoutDay.day)!}
 			<li class={['flex flex-col gap-2 rounded-xl p-4', cardClass]}>
-				<h3 class="font-semibold">{title}</h3>
+				<div class="flex items-center justify-between">
+					<h3 class="font-semibold">{title}</h3>
+					{#if workoutDay.emoji || workoutDay.text}
+						<button
+							type="button"
+							onclick={() => save(workoutDay, '', '')}
+							aria-label={`Reset ${title}`}
+							title="Reset to rest"
+							class="rounded p-1 text-slate-600 hover:bg-black/10"
+						>
+							<ArrowCounterClockwiseIcon class="size-4" />
+						</button>
+					{/if}
+				</div>
 				<!-- A text field is enough for the emoji: the system emoji picker fills it -->
 				<input
 					value={workoutDay.emoji}

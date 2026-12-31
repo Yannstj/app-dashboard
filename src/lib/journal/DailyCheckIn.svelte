@@ -6,7 +6,9 @@
 	import { fetchCheckIn, saveCheckIn } from '#lib/journal/api.ts';
 	import avatar from '#lib/assets/avatar.jpg';
 	import { customImage } from '#lib/image/images.svelte.ts';
-	import { todayIso } from '#lib/shared/dates.ts';
+	import CaretLeftIcon from 'phosphor-svelte/lib/CaretLeftIcon';
+	import CaretRightIcon from 'phosphor-svelte/lib/CaretRightIcon';
+	import { dayLabel, shiftDay, todayIso } from '#lib/shared/dates.ts';
 	import type { DailyCheckInData } from '#lib/journal/types.ts';
 	import RoutineChecklist from '#lib/habit/RoutineChecklist.svelte';
 
@@ -18,22 +20,36 @@
 		['snacks', 'Snacks']
 	] as const;
 
+	// The day shown: today, or an earlier one to read or complete
+	let date = $state(today);
 	let checkIn = $state<DailyCheckInData | null>(null);
 	let loadFailed = $state(false);
 
 	const autosave = createAutosave(
 		() => (checkIn ? JSON.stringify(checkIn) : null),
-		() => saveCheckIn(today, checkIn!)
+		() => saveCheckIn(date, checkIn!)
 	);
 
-	onMount(async () => {
+	async function load() {
+		loadFailed = false;
 		try {
-			checkIn = await fetchCheckIn(today);
+			checkIn = await fetchCheckIn(date);
 			autosave.markLoaded();
 		} catch {
 			loadFailed = true;
 		}
-	});
+	}
+
+	onMount(load);
+
+	async function goTo(day: string) {
+		// What was typed on the day we leave is saved first
+		await autosave.save();
+		if (autosave.error) return;
+		checkIn = null;
+		date = day;
+		await load();
+	}
 
 	const fieldClass = 'w-full resize-none bg-transparent text-sm outline-none';
 </script>
@@ -41,15 +57,37 @@
 <section class="mx-6 mt-6 overflow-hidden rounded-lg border border-slate-200">
 	<div class="flex items-center justify-between border-b border-slate-200 bg-slate-100 px-4 py-3">
 		<h2 class="text-lg font-bold">Daily Check-In</h2>
-		<span aria-live="polite" class="text-xs text-slate-400">
-			{#if loadFailed}<span class="text-red-700">Loading failed</span>
-			{:else if !checkIn}Loading…
-			{:else}{autosave.label}
-			{/if}
-		</span>
+		<div class="flex items-center gap-3">
+			<span aria-live="polite" class="text-xs text-slate-400">
+				{#if loadFailed}<span class="text-red-700">Loading failed</span>
+				{:else if !checkIn}Loading…
+				{:else}{autosave.label}
+				{/if}
+			</span>
+			<button
+				type="button"
+				onclick={() => goTo(shiftDay(date, -1))}
+				aria-label="Previous day"
+				class="rounded p-1 hover:bg-slate-200"
+			>
+				<CaretLeftIcon class="size-4" />
+			</button>
+			<span class="min-w-32 text-center text-sm font-medium">
+				{date === today ? 'Today' : dayLabel(date)}
+			</span>
+			<button
+				type="button"
+				onclick={() => goTo(shiftDay(date, 1))}
+				disabled={date === today}
+				aria-label="Next day"
+				class="rounded p-1 hover:bg-slate-200 disabled:opacity-30 disabled:hover:bg-transparent"
+			>
+				<CaretRightIcon class="size-4" />
+			</button>
+		</div>
 	</div>
 
-	<div class="flex flex-wrap items-start gap-8 p-5">
+	<div class="flex flex-wrap items-start gap-6 p-5">
 		<img
 			src={customImage('profile') ?? avatar}
 			alt=""
@@ -85,8 +123,11 @@
 			</div>
 		{/if}
 
-		<RoutineChecklist title="Morning Routine Checklist" category="morning" />
-		<RoutineChecklist title="Evening Routine Checklist" category="evening" />
+		<!-- Recreated when the day changes: each checklist reloads the entries of that day -->
+		{#key date}
+			<RoutineChecklist title="Morning Routine Checklist" category="morning" {date} />
+			<RoutineChecklist title="Evening Routine Checklist" category="evening" {date} />
+		{/key}
 
 		{#if checkIn}
 			<div class="min-w-52 flex-1">

@@ -25,6 +25,22 @@ export function todayIso(): string {
 	return toIsoDate({ year: now.getFullYear(), month: now.getMonth() + 1 }, now.getDate());
 }
 
+// The month of a YYYY-MM-DD day
+export function monthOf(isoDay: string): YearMonth {
+	const [year, month] = isoDay.split('-').map(Number);
+	return { year, month };
+}
+
+// The day before or after a YYYY-MM-DD day
+export function shiftDay(isoDay: string, delta: number): string {
+	const [year, month, day] = isoDay.split('-').map(Number);
+	const shifted = new Date(year, month - 1, day + delta);
+	return toIsoDate(
+		{ year: shifted.getFullYear(), month: shifted.getMonth() + 1 },
+		shifted.getDate()
+	);
+}
+
 export function shiftMonth({ year, month }: YearMonth, delta: number): YearMonth {
 	const index = year * 12 + (month - 1) + delta;
 	return { year: Math.floor(index / 12), month: (index % 12) + 1 };

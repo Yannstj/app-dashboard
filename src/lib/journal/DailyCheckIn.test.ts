@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { todayIso } from '#lib/shared/dates.ts';
+import { shiftDay, todayIso } from '#lib/shared/dates.ts';
 import DailyCheckIn from '#lib/journal/DailyCheckIn.svelte';
 
 const fetchStub = vi.fn();
@@ -39,6 +39,42 @@ afterEach(() => {
 	vi.useRealTimers();
 	fetchStub.mockReset();
 	vi.unstubAllGlobals();
+});
+
+describe('check-in day navigation', () => {
+	it('opens the previous day and goes back to today', async () => {
+		stubBackend();
+		render(DailyCheckIn);
+		await screen.findByLabelText('Breakfast');
+
+		await user.click(screen.getByRole('button', { name: 'Previous day' }));
+
+		expect(await screen.findByLabelText('Breakfast')).toBeInTheDocument();
+		const loadedDays = fetchStub.mock.calls
+			.map(([url]) => new URL(url).pathname)
+			.filter((path) => path.startsWith('/check-ins/'));
+		expect(loadedDays).toEqual([
+			`/check-ins/${todayIso()}`,
+			`/check-ins/${shiftDay(todayIso(), -1)}`
+		]);
+		expect(screen.getByRole('button', { name: 'Next day' })).toBeEnabled();
+
+		await user.click(screen.getByRole('button', { name: 'Next day' }));
+		expect(await screen.findByText('Today')).toBeInTheDocument();
+		expect(screen.getByRole('button', { name: 'Next day' })).toBeDisabled();
+	});
+
+	it('saves what was typed on a day before leaving it', async () => {
+		stubBackend();
+		render(DailyCheckIn);
+
+		await user.type(await screen.findByLabelText('Lunch'), 'Salade');
+		await user.click(screen.getByRole('button', { name: 'Previous day' }));
+		await screen.findByLabelText('Lunch');
+
+		expect(saveCalls()).toHaveLength(1);
+		expect(saveCalls()[0][0]).toBe(`http://api.test/check-ins/${todayIso()}`);
+	});
 });
 
 describe('check-in autosave', () => {

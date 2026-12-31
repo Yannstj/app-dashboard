@@ -19,10 +19,11 @@ const backend: Record<string, unknown> = {
 		],
 		highlights: [{ id: 'h1', day: 'monday', emoji: '🎯', text: 'Finish the report' }]
 	},
-	'/calendar-events': [
+	'/calendar-events?calendar=general': [
 		{ id: 'e1', calendar: 'general', date: '2026-12-14', title: 'Dentist', status: 'planned' },
 		{ id: 'e2', calendar: 'general', date: '2026-12-20', title: 'Later', status: 'planned' }
 	],
+	'/calendar-events?calendar=workouts': [] as unknown[],
 	'/workout-routine': [
 		{ day: 'monday', emoji: '💪', text: 'Push-ups' },
 		{ day: 'tuesday', emoji: '', text: '' }
@@ -60,6 +61,7 @@ beforeEach(() => {
 	vi.setSystemTime(MONDAY);
 });
 afterEach(() => {
+	backend['/calendar-events?calendar=workouts'] = [];
 	vi.useRealTimers();
 	fetchStub.mockReset();
 	vi.unstubAllGlobals();
@@ -81,11 +83,31 @@ describe('TodaySummary', () => {
 		expect(screen.getByText('2 of 3 done')).toBeInTheDocument();
 	});
 
+	it('shows the logged workout sessions instead of the routine plan', async () => {
+		backend['/calendar-events?calendar=workouts'] = [
+			{
+				id: 'w1',
+				calendar: 'workouts',
+				date: '2026-12-14',
+				startTime: '18:00',
+				title: 'Run',
+				status: 'done'
+			},
+			{ id: 'w2', calendar: 'workouts', date: '2026-12-20', title: 'Later run', status: 'planned' }
+		];
+		stubBackend();
+		render(TodaySummary);
+
+		expect(await screen.findByText(/18:00 Run/)).toBeInTheDocument();
+		expect(screen.queryByText('Later run')).not.toBeInTheDocument();
+		expect(screen.queryByText(/Push-ups/)).not.toBeInTheDocument();
+	});
+
 	it('reloads when another component signals a change', async () => {
 		stubBackend();
 		render(TodaySummary);
 		await screen.findByText('Dentist');
-		backend['/calendar-events'] = [
+		backend['/calendar-events?calendar=general'] = [
 			{ id: 'e3', calendar: 'general', date: '2026-12-14', title: 'Lunch', status: 'planned' }
 		];
 
