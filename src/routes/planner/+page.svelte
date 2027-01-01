@@ -55,7 +55,7 @@
 	</button>
 </div>
 
-<div class="mx-6 grid items-start gap-10 lg:grid-cols-[18rem_1fr]">
+<div class="mx-6 grid items-start gap-10 lg:grid-cols-[22rem_1fr]">
 	<MasterTodoList />
 	<WeekPlanner {weekStart} />
 </div>

@@ -66,6 +66,10 @@ export function updateMasterTodo(todoId: string, label: string, done: boolean): 
 	return request(`/master-todos/${todoId}`, { method: 'PUT', ...jsonBody({ label, done }) });
 }
 
+export function reorderMasterTodos(todoIds: string[]): Promise<void> {
+	return request('/master-todos/order', { method: 'PUT', ...jsonBody({ ids: todoIds }) });
+}
+
 export function deleteMasterTodo(todoId: string): Promise<void> {
 	return request(`/master-todos/${todoId}`, { method: 'DELETE' });
 }

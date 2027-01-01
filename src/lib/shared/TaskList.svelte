@@ -1,5 +1,6 @@
 <script lang="ts" generics="T extends MasterTodo">
 	import { tick } from 'svelte';
+	import DotsSixVerticalIcon from 'phosphor-svelte/lib/DotsSixVerticalIcon';
 	import PlusIcon from 'phosphor-svelte/lib/PlusIcon';
 	import TrashIcon from 'phosphor-svelte/lib/TrashIcon';
 	import type { MasterTodo } from '#lib/shared/types.ts';
@@ -11,10 +12,20 @@
 		ontoggle: (task: T, done: boolean) => void;
 		onrename: (task: T, label: string) => void;
 		onremove: (task: T) => void;
+		// Only lists whose order is saved pass it: it enables priority moves and inserting under a task
+		onreorder?: (ordered: T[]) => void | Promise<void>;
 		addLabel?: string;
 	};
 
-	let { tasks, onadd, ontoggle, onrename, onremove, addLabel = 'Add Task' }: Props = $props();
+	let {
+		tasks,
+		onadd,
+		ontoggle,
+		onrename,
+		onremove,
+		onreorder,
+		addLabel = 'Add Task'
+	}: Props = $props();
 
 	let list: HTMLUListElement;
 
@@ -51,6 +62,43 @@
 		});
 	}
 
+	// Tasks added since a snapshot stay at the end
+	const orderedLike = (snapshot: T[]) => [
+		...snapshot.filter(isListed),
+		...tasks.filter((task) => !snapshot.includes(task))
+	];
+
+	// Drag and drop: the handle starts the drag, the row under the cursor is the drop target
+	let dragged = $state<T>();
+	let dropTarget = $state<T>();
+
+	function startDrag(event: DragEvent, task: T) {
+		dragged = task;
+		event.dataTransfer?.setDragImage((event.currentTarget as HTMLElement).closest('li')!, 0, 0);
+	}
+
+	async function drop() {
+		const task = dragged;
+		const target = dropTarget;
+		dragged = dropTarget = undefined;
+		if (task && target && task !== target) await moveTo(task, tasks.indexOf(target));
+	}
+
+	async function moveTo(task: T, target: number) {
+		if (!onreorder || target < 0 || target >= tasks.length) return;
+		const before = [...tasks];
+		const after = [...tasks];
+		after.splice(tasks.indexOf(task), 1);
+		after.splice(target, 0, task);
+		await onreorder(after);
+		record({
+			undo: () => onreorder(orderedLike(before)),
+			redo: () => onreorder(orderedLike(after))
+		});
+		await tick();
+		inputs()[target]?.focus();
+	}
+
 	function toggle(task: T, done: boolean) {
 		const wasDone = task.done;
 		ontoggle(task, done);
@@ -81,12 +129,32 @@
 		});
 	}
 
-	// Enter on a filled task adds the next one and moves the focus to it
-	async function addNext(event: KeyboardEvent & { currentTarget: HTMLInputElement }) {
-		if (event.key !== 'Enter' || !event.currentTarget.value.trim()) return;
+	const inputs = () => [
+		...list.querySelectorAll<HTMLTextAreaElement>('textarea[aria-label="Task label"]')
+	];
+
+	// Labels wrap on several lines, so Enter never inserts a line break: on a filled task it adds
+	// the next one right under it (at the end if the order is not saved) and moves the focus to it.
+	// Alt+Up/Down moves the task.
+	async function onTaskKey(event: KeyboardEvent & { currentTarget: HTMLTextAreaElement }, task: T) {
+		if (event.altKey && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
+			event.preventDefault();
+			await moveTo(task, tasks.indexOf(task) + (event.key === 'ArrowUp' ? -1 : 1));
+			return;
+		}
+		if (event.key !== 'Enter') return;
+		event.preventDefault();
+		if (!event.currentTarget.value.trim()) return;
+		const position = tasks.indexOf(task) + 1;
 		await add();
+		if (onreorder) {
+			const created = tasks[tasks.length - 1];
+			const ordered = tasks.filter((candidate) => candidate !== created);
+			ordered.splice(position, 0, created);
+			await onreorder(ordered);
+		}
 		await tick();
-		list.querySelector<HTMLInputElement>('li:last-child input')?.focus();
+		inputs()[onreorder ? position : tasks.length - 1]?.focus();
 	}
 
 	// While a label is being typed, Ctrl/Cmd+Z stays the browser's own text undo
@@ -105,14 +173,39 @@
 <div onkeydown={undoRedo}>
 	<ul bind:this={list} class="mb-3 flex flex-col gap-1">
 		{#each tasks as task (task.id)}
-			<li class="group flex items-center gap-2">
+			<li
+				class={[
+					'group flex items-center gap-2 rounded',
+					dragged && dropTarget === task && dragged !== task && 'bg-slate-100',
+					dragged === task && 'opacity-40'
+				]}
+				ondragover={(event) => {
+					if (!dragged) return;
+					event.preventDefault();
+					dropTarget = task;
+				}}
+				ondrop={drop}
+			>
+				{#if onreorder}
+					<span
+						draggable="true"
+						role="presentation"
+						title="Drag to reorder (or Alt+Up/Down)"
+						ondragstart={(event) => startDrag(event, task)}
+						ondragend={() => (dragged = dropTarget = undefined)}
+						class="cursor-grab text-slate-400 opacity-0 group-hover:opacity-100"
+					>
+						<DotsSixVerticalIcon class="size-4" />
+					</span>
+				{/if}
 				<HabitCheckbox
 					checked={task.done}
 					label={task.label || 'Untitled task'}
 					onchange={(done) => toggle(task, done)}
 				/>
-				<input
+				<textarea
 					value={task.label}
+					rows="1"
 					maxlength="200"
 					placeholder="Task"
 					aria-label="Task label"
@@ -122,9 +215,11 @@
 						rename(task, event.currentTarget.value);
 					}}
 					onblur={() => (editing = false)}
-					onkeydown={addNext}
-					class={['w-full bg-transparent outline-none', task.done && 'text-slate-400 line-through']}
-				/>
+					onkeydown={(event) => onTaskKey(event, task)}
+					class={[
+						'field-sizing-content w-full resize-none bg-transparent outline-none',
+						task.done && 'text-slate-400 line-through'
+					]}></textarea>
 				<button
 					type="button"
 					onclick={() => remove(task)}
